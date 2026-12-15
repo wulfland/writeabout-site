@@ -46,4 +46,8 @@ const person = {
   .about-flow > :global(h2) { margin-block-start: 1.8em; }
   .about-flow > .about-photo + :global(*) { margin-block-start: 0; }
   .about-photo { float: right; width: min(14rem, 45%); height: auto; margin: 0 0 var(--space-s) var(--space-m); border-radius: var(--radius-lg); }
+  /* Narrow screens: stack the portrait above the text instead of squeezing the text beside it. */
+  @media (max-width: 30rem) {
+    .about-photo { float: none; display: block; width: min(12rem, 60%); margin: 0 0 var(--space-m); }
+  }
 </style>

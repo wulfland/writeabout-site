@@ -292,3 +292,39 @@ Re-tested interactions:
 - `migration/a9/round2-review/about_light_1280.png`: the regression, with the portrait on its own indented row.
 - `migration/a9/round2-review/keystrokes_light_360.png`: items 2, 3, 4 and 8 fixed (single meta line, compact header, body above the fold).
 - `migration/a9/round2-review/live_stale_keynotes_light_1280.png`: the live preview still serves the old build.
+
+---
+
+# Round 3 (live preview, after e018730)
+
+Verified on the **live** preview, https://writeabout.kaufmannm.workers.dev. It serves `/_astro/BaseLayout.C2jXzZgS.css`, so the deploy is current. Screenshots are in `migration/a9/round3/`.
+
+1. **About portrait: fixed.**
+   - At 1280 the photo (224 px wide, x=718) floats right. The bio starts beside it at x=339, with its top aligned at y=364 and its right edge at 942 (`about_light_1280.png`, `about_dark_1280.png`).
+   - At 360 the photo (147 px) floats right and the text wraps beside it, with tops aligned (`about_light_360.png`, `about_dark_360.png`).
+   - The text column beside the photo on mobile is narrow (about 165 px for the first five lines). A nice-to-have is to stack the photo above the text, or shrink it to about 112 px, below 400 px width.
+2. **Deploy spot-checks.** All three hold on the live site:
+   - Keynote filter shows 11 talks (`keynotes_light_1280.png`).
+   - Eyebrow, `h1`, meta and body all sit at x=339 (`myflow_light_1280.png`).
+   - Copy on `$ git commit --amend` puts `git commit --amend` on the clipboard. `pre` is 15.3 px.
+3. **Comments section (our part): good.**
+   - "Earlier comments (1)" shows a spaced author and date, a quiet read-only note, and a collapsed "Mentioned in 2 pages" list with decoded dashes and a rule on the left (`myflow_comments_light_1280.png`, `myflow_giscus_dark_360.png`).
+   - The "Comments" heading and intro follow cleanly.
+   - Giscus itself shows "An error occurred: giscus is not installed…". That is expected until the app is installed. The message is cut at the right edge on mobile inside the giscus iframe, which should disappear once giscus works.
+
+## Scores, round 3
+
+| # | Criterion | R1 | R2 | R3 |
+|---|-----------|:--:|:--:|:--:|
+| 1 | Horizon Problem family | 9 | 9 | **9** |
+| 2 | Reading comfort | 7 | 8 | **8** |
+| 3 | Code readability | 6 | 9 | **9** |
+| 4 | Mobile hierarchy and navigation | 6 | 8 | **8** |
+| 5 | Polish and consistency | 5 | 7 | **8** |
+
+**Remaining must-fix: none.** Every criterion is at 8 or above. These nice-to-haves remain open:
+- Code blocks break out even when short, so the left edge zigzags.
+- The About photo is cramped beside the text on mobile.
+- Topics are at the bottom of the home page.
+- Category pages have no count or description.
+- Re-check the comments section once giscus is installed.
