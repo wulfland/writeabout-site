@@ -1,0 +1,271 @@
+# Publications of Michael Kaufmann, rendered on /publications/.
+# Sources: Horizon/Doctorate/Publication_List.md (PL), research/publications/Books.md (BK) and Magazines.md (MG),
+# Horizon/Publish/AuthorCentral_Profile_Bio.md (AC), Publish/Marketing_Plan.md (MP), and the old
+# writeabout.net/publications/ page of 2021 (migration/reference/pages.jsonl line 3, OLD).
+# `source` gives file:line. `null` means "not in any source"; see migration/G1_review.md for the open questions.
+# `cover` is null everywhere: no cover images in the A4 sources (G1 question).
+
+books:
+  - id: the-horizon-problem
+    title: "The Horizon Problem"
+    subtitle: "Why Transformations Fail — and What Actually Works"
+    kind: business novel
+    year: 2026
+    published: "2026-09-22"
+    publisher: "Self-published (Michael Kaufmann, Zurich)"
+    authors: [Michael Kaufmann]
+    languages: [en, de, es]
+    editions:
+      - lang: en
+        title: "The Horizon Problem: Why Transformations Fail — and What Actually Works"
+        formats: [paperback, kindle, audiobook]
+        isbn: 978-3-9526655-0-3
+        audiobook_isbn: 978-3-9526655-6-5
+      - lang: de
+        title: "The Horizon Problem: Warum Transformationen scheitern — und was wirklich funktioniert"
+        formats: [paperback, kindle]
+        isbn: 978-3-9526655-1-0
+      - lang: es
+        title: "The Horizon Problem: Por qué fracasan las transformaciones — y qué funciona de verdad"
+        formats: [paperback, kindle]
+        isbn: 978-3-9526655-2-7
+    note: "Introduces the Three-Layer Transformation Model; technical appendix and assessment guide."
+    link: https://thehorizonproblem.com/book
+    audiobook_links:
+      spotify: https://open.spotify.com/show/1eb6XVgb8ofHrzTPrc5mD3
+      elevenreader: https://elevenreader.io/audiobooks/the-horizon-problem-audiobook/pj_Lq4EyNPKRVikhWHjaCON
+    cover: null
+    source: "PL:7, BK:10, AC:17/25/33, MP:67-69/570-584"
+
+  - id: github-actions-in-action
+    title: "GitHub Actions in Action"
+    subtitle: "Continuous integration and delivery for DevOps"
+    year: 2024 # print Oct–Dec 2024, copyright 2025 (BK:9)
+    publisher: Manning
+    authors: [Michael Kaufmann, Rob Bos, Marcel de Vries]
+    foreword: Scott Hanselman
+    languages: [en]
+    formats: [print, ebook, audiobook, video edition]
+    isbn: 978-1-63343-730-2
+    link: null # G1 question
+    cover: null
+    source: "PL:8, BK:9"
+
+  - id: github-actions-cookbook
+    title: "GitHub Actions Cookbook"
+    subtitle: "A practical guide to automating repetitive tasks and streamlining your development process"
+    year: 2024
+    published: "2024-04-30"
+    publisher: Packt
+    authors: [Michael Kaufmann]
+    languages: [en]
+    isbn: 978-1-83546-894-4
+    link: null # G1 question
+    cover: null
+    source: "PL:9, BK:8"
+
+  - id: accelerate-devops-with-github
+    title: "Accelerate DevOps with GitHub"
+    subtitle: "Enhance software delivery performance with GitHub Issues, Projects, Actions, and Advanced Security"
+    year: 2022
+    published: "2022-09-09"
+    publisher: Packt
+    authors: [Michael Kaufmann]
+    foreword: "Thomas Dohmke (GitHub) and Donovan Brown (Microsoft)"
+    languages: [en]
+    isbn: 978-1-80181-335-8
+    link: null # G1 question
+    cover: null
+    source: "PL:10, BK:7"
+
+  - id: git-fuer-dummies
+    title: "Git für Dummies"
+    subtitle: "Effiziente Softwareentwicklung mit der dezentralen Versionsverwaltung"
+    year: 2021
+    published: "2021-01"
+    publisher: Wiley-VCH
+    authors: [Michael Kaufmann]
+    languages: [de]
+    formats: [paperback, kindle]
+    isbn: 978-3-527-71697-5
+    link: https://www.amazon.de/Git-f%C3%BCr-Dummies-Michael-Kaufmann/dp/3527716971 # from OLD page (non-affiliate link)
+    cover: null
+    source: "PL:11, BK:6, OLD"
+
+magazine_articles:
+  - title: "Why Most Digital Transformations Fail – And How the Three-Layer Transformation Model Changes the Outcome"
+    magazine: "XPRT. Magazine (Xebia)"
+    issue: "No. 21"
+    year: 2026
+    language: en
+    link: https://xebia.com/articles/why-most-digital-transformations-fail/
+    source: "PL:21, MG:9"
+
+  - title: "Five reasons why digital transformations fail"
+    magazine: "XPRT. Magazine (Xebia/Xpirit)"
+    issue: "No. 14, pp. 6–10"
+    year: 2023
+    language: en
+    link: https://xebia.com/blog/5-reasons-why-digital-transformations-fail/
+    source: "PL:22, MG:10"
+
+  - title: "The value of your development toolchain"
+    title_note: "Online title; the printed title could not be extracted from the PDF (G1 question)."
+    magazine: "XPRT. Magazine (Xpirit)"
+    issue: "No. 12, pp. 46–49"
+    year: 2022
+    language: en
+    link: https://xebia.com/blog/the-value-of-your-development-toolchain/
+    source: "PL:23, MG:11"
+
+  - title: "Xpirit Germany"
+    coauthors: [Thomas Tomow, Tobias Mackenroth]
+    magazine: "XPRT. Magazine (Xpirit)"
+    issue: "No. 12, pp. 6–7"
+    year: 2022
+    language: en
+    link: null
+    source: "PL:24, MG:12"
+
+  - title: "Das versteckte Risiko – Sichere Softwarelieferketten durch DevSecOps mit GitHub"
+    magazine: "windows.developer (S&S Media)"
+    issue: "11/2022"
+    year: 2022
+    language: de
+    link: https://entwickler.de/security/devsecops-github-softwarelieferketten
+    source: "PL:25, MG:14/50"
+
+  - title: "Secure Software Supply Chains Through DevSecOps With GitHub – The hidden risks"
+    magazine: "DevOps Magazine (S&S Media)"
+    issue: "Vol. 1"
+    year: null # year of the issue OPEN (PL:26, MG:56); G1 question
+    language: en
+    link: https://entwickler.de/devops/github-security-devsecops
+    source: "PL:26, MG:15/56"
+
+  - title: "Eine Kultur der Sicherheit – Sicherheit in Zeiten von täglichen Deployments und DevOps"
+    magazine: "windows.developer (S&S Media)"
+    issue: "12/2021"
+    year: 2021
+    language: de
+    link: https://entwickler.de/security/eine-kultur-der-sicherheit
+    source: "PL:27, MG:16/53/57, OLD"
+
+  - title: "Unter der Haube – Wie Git intern funktioniert"
+    magazine: "Java Magazin (S&S Media)"
+    issue: "2/2021"
+    year: 2021
+    language: de
+    also_in: ["PHP Magazin 3/2021", "windows.developer 11/2021"]
+    link: https://kiosk.entwickler.de/java-magazin/java-magazin-2-2021/unter-der-haube/ # OLD page
+    link_online: https://entwickler.de/java/unter-der-haube-001
+    source: "PL:28, MG:17/51/52, OLD"
+
+  - title: "DevOps ist der Weg und nicht das Ziel"
+    magazine: "com! professional"
+    issue: "10/2019"
+    year: 2019
+    language: de
+    link: https://www.com-magazin.de/praxis/business-it/devops-weg-ziel-1750543.html
+    source: "PL:29, MG:18, OLD"
+
+  - title: "Fun With Flags – Feature-Flags richtig implementieren"
+    magazine: dotnetpro
+    issue: "7/2017"
+    year: 2017
+    language: de
+    link: http://www.dotnetpro.de/planung/fun-with-flags-1225829.html # OLD page; dotnetpro.de now redirects (MG:23), probably dead
+    source: "PL:30, MG:23, OLD"
+
+  - title: "Trickbetrüger 3 – TDD mit SharePoint 2013 und den SPEmulators"
+    magazine: dotnetpro
+    issue: null # OLD page says 10/2014, author PDF dated June 2015 (PL:31, MG:19); G1 question
+    year: null
+    language: de
+    link: http://www.dotnetpro.de/articles/onlinearticle4983.aspx # OLD page (mapped by list order); probably dead
+    source: "PL:31, MG:19, OLD"
+
+  - title: "Trickbetrüger 2 – Testgetriebene Entwicklung für SharePoint mit VS 2012 und SharePoint Emulators"
+    magazine: dotnetpro
+    issue: "9/2013"
+    year: 2013
+    language: de
+    link: http://www.dotnetpro.de/articles/onlinearticle4597.aspx # OLD page (mapped by list order); probably dead
+    source: "PL:32, MG:20, OLD"
+
+  - title: "Das Scrum-Reifegradmodell – Implementierung und Vertragsgestaltung mit Scrum in der Praxis"
+    title_on_old_page: "Das Reifegradmodell – Implementierung und Vertragsgestaltung mit Scrum und dem agilen Festpreis"
+    magazine: dotnetpro
+    issue: "7/2013"
+    year: 2013
+    language: de
+    link: http://www.dotnetpro.de/articles/onlinearticle4540.aspx # OLD page (mapped by list order); probably dead
+    source: "PL:33, MG:21, OLD"
+
+  - title: "Trickbetrüger – TDD für SharePoint 2010 mit Moles"
+    title_on_old_page: "Trickbetrüger – Testgetriebene Projekte für SharePoint 2010 mit Microsoft Moles"
+    magazine: dotnetpro
+    issue: "1/2013"
+    year: 2013
+    language: de
+    link: http://www.dotnetpro.de/articles/onlinearticle4331.aspx # OLD page (mapped by list order); probably dead
+    source: "PL:34, MG:22, OLD"
+
+online_articles:
+  - title: "Why Most Digital Transformations Fail – And How the Three-Layer Transformation Model Changes the Outcome"
+    outlet: xebia.com
+    date: "2026-06-12"
+    link: https://xebia.com/articles/why-most-digital-transformations-fail/
+    source: "PL:42, PL:21"
+  - title: "5 Reasons why Digital Transformations Fail"
+    outlet: xebia.com
+    date: "2023-05-15"
+    link: https://xebia.com/blog/5-reasons-why-digital-transformations-fail/
+    source: "PL:43, PL:22"
+  - title: "One year Xpirit Germany – our journey so far"
+    outlet: xebia.com
+    date: "2022-10-24"
+    link: null
+    source: "PL:44"
+  - title: "MyFlow: A git workflow for DevOps teams – Part 1"
+    outlet: xebia.com
+    date: "2022-02-15"
+    link: null
+    source: "PL:45"
+  - title: "The value of your development toolchain"
+    outlet: xebia.com
+    date: "2021-12-02"
+    link: https://xebia.com/blog/the-value-of-your-development-toolchain/
+    source: "PL:46, PL:23"
+  - title: "GitHub wird einmal DIE Development-Cloud sein (interview, GitHub Day)"
+    outlet: entwickler.de
+    date: "2022"
+    link: https://entwickler.de/programmierung/github-tipps-interview
+    source: "MG:13"
+  - title: "Interview with Michael Kaufmann (on Accelerate DevOps with GitHub)"
+    outlet: Packt (partnerships.packt.com)
+    date: "2022-06-13"
+    link: null
+    source: "PL:47"
+
+blog_and_newsletter:
+  - name: writeabout.net
+    since: 2011
+    description: "Michael's technical blog; German until 2014, English since. TFS and Azure DevOps, Git branching, feature flags, code quality, PowerShell DSC, SharePoint ALM; since 2026 also the Three-Layer Transformation Model."
+    link: https://writeabout.net
+    source: "PL:51"
+  - name: threelayermodel.substack.com
+    since: 2026
+    description: "Essays on the Three-Layer Transformation Model, including the 18-chapter serialisation of The Horizon Problem (May to September 2026)."
+    link: https://threelayermodel.substack.com
+    source: "PL:52"
+
+courses:
+  - title: "Application Security für Softwareentwickler"
+    kind: video course (four parts)
+    outlet: "entwickler.de / IT Security Summit tutorials"
+    language: de
+    parts: ["Developer Security", "Secret- und Code-Scanning", "Custom CodeQL Queries und Security Overview", "Software-Supply-Chain Sicherheit und Dependency-Management"]
+    year: null # recording dates OPEN (PL:99)
+    link: null
+    source: "PL:99"
