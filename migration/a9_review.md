@@ -201,3 +201,94 @@ Problems:
 - `migration/a9/myflow_light_1280.png`: title, eyebrow and meta are offset 115 px from the body column, with a large gap before the first paragraph.
 - `migration/a9/keystrokes_light_360.png`: meta dots wrap to line starts, the "Updated" date is earlier than the publish date, and the body is pushed below the fold.
 - `migration/a9/interact_keynotes_light_1280.png`: "Keynotes only" is active, yet a regular "Talk" is still listed (the filter is broken).
+
+---
+
+# Round 2 (re-review after a9f94af / 390f3cd)
+
+Reviewed 2026-12-15, about 19:40 CET. Screenshots are in `migration/a9/round2-review/` with the same naming as round 1, plus `fluent_*` (German 2013 post /2013/08/27/fluent-assertions/), `table_*`, `keystrokes_*`, `myflow_author_*` and `myflow_mentions_*`.
+
+## Important: the live preview is stale
+
+https://writeabout.kaufmannm.workers.dev still serves the **round-1 build**:
+- CSS bundle `BaseLayout.C5ZGLmDO.css`, with no `[hidden]` rule.
+- The post `h1` sits at x=224 and the body at x=339.
+- `pre` is 13.44 px.
+- Copy keeps the `$ ` prompt.
+- "Keynotes only" leaves 60 talks visible.
+- "Updated 2 March 2026" is still shown on the 4 March post.
+
+Evidence: `live_stale_myflow_light_1280.png` and `live_stale_keynotes_light_1280.png`. Cloudflare returned `cf-cache-status: HIT`.
+
+The local `dist/` (built 19:35 from HEAD 390f3cd, bundle `BaseLayout.C2jXzZgS.css`) contains the fixes. **All round-2 judgements below are therefore made on `dist/` served locally (static server on localhost:8799) with the same Playwright script, not on the live URL.** The 404 page was captured as `/404.html`. Giscus cannot load from localhost, so it was not re-tested. **The build must be deployed (`npm run deploy`) and the preview re-checked before sign-off.**
+
+Side note: commit 390f3cd contains some of *my* in-progress files from `migration/a9/round2-review/` (taken mid-run from the stale live site). They have since been overwritten with the local-build captures.
+
+## Scores, round 2 (local build of HEAD)
+
+| # | Criterion | R1 | R2 |
+|---|-----------|:--:|:--:|
+| 1 | Horizon Problem family | 9 | **9** |
+| 2 | Reading comfort, long posts | 7 | **8** |
+| 3 | Code readability | 6 | **9** |
+| 4 | Mobile hierarchy and navigation | 6 | **8** |
+| 5 | Polish and consistency | 5 | **7** |
+
+## Status of the 12 round-1 must-fix items
+
+| # | Item | Status | Evidence |
+|---|------|--------|----------|
+| 1 | Keynote filter | **Fixed** | 11 of 111 visible after clicking, 0 non-keynotes. "All talks" brings back 111. A fresh load of `/conferences/#keynotes` shows 11. `interact_keynotes_light_1280.png` |
+| 2 | Title column offset | **Fixed** | Eyebrow, `h1` and meta are at x=339, the same as the body (`h1` may run to 718 px wide). `myflow_light_1280.png`, `new2026_light_1280.png`, `search_light_1280.png`, `archive_light_1280.png` |
+| 3 | Meta dots and badge dot | **Fixed** | "24 February 2026 • 11 min read" on one line at 360 (`keystrokes_light_360.png`). The Deutsch pill has no dot (`de2013_dark_360.png`) |
+| 4 | "Updated" before the publish date | **Fixed** | Meta is now "4 March 2026 · 3 min read" and "24 February 2026 · 11 min read" |
+| 5 | Copy includes the prompt | **Fixed** | Clipboard after Copy: `git commit --amend` and `git reset --soft HEAD~3\ngit commit`. There is a "Copied" state. `myflow_code_light_1280.png` |
+| 6 | Code font size | **Fixed** | `pre` is 15.3 px / 24.5 px at desktop and 14.5 px on mobile. `myflow_code_*`, `fluent_code_light_1280.png` |
+| 7 | Code and table breakout | **Fixed** | `pre` is 832 px at x=224 on desktop and full-bleed 360 on mobile. `myflow_yaml_light_1280.png`, `myflow_code_dark_360.png` |
+| 8 | Mobile chrome above the fold | **Fixed** | The header is 90 px (was about 125). First body line: keystrokes y=397, new2026 y=335, fluent y=241 (on a 780 px viewport). The home page shows the first card above the fold (`home_light_360.png`) |
+| 9 | Search theming | **Fixed** | Serif result titles, "4 May 2018" dates, a quiet "Clear" button, and the same pill input on 404. `search_light_1280.png`, `search_dark_360.png`, `notfound_dark_1280.png` |
+| 10 | Earlier comments | **Fixed** | "Erik P. Ernst (@EPErnst)  29 December 2021" is spaced. Pingbacks sit in a collapsed "Mentioned in 2 pages" list with decoded en dashes. `myflow_tail3_light_1280.png`, `myflow_mentions_light_360.png` |
+| 11 | Mobile tables | **Fixed** | Cells wrap, so the table fits (scrollWidth 326 = clientWidth 326) and nothing is cut. `table_dark_360.png` |
+| 12 | Duplicate tag rows | **Fixed** | A single "FILED UNDER #DevOps #Git #GitHub" row with no "Featured". `myflow_tail0_light_1280.png`, `myflow_author_light_360.png` |
+
+Nice-to-haves also done:
+- 18 "text" blocks are now labelled bash (MyFlow: bash 16, yaml 2, text 4).
+- The prose "Note that I use the GitHub CLI…" is no longer a code block.
+- The German "Aus dem Archiv" callout is in amber (`de2013_dark_360.png`).
+- 2013 screenshots render at column width (`fluent_img_light_1280.png`).
+- The archive uses a date | title grid (`archive_light_1280.png`).
+- Talks has an invite link (`conferences_light_1280.png`).
+
+Re-tested interactions:
+- The theme toggle flips its `aria-label`, keeps the choice after a reload, and is 40×40.
+- Tab order is unchanged and correct, with a visible focus ring on every stop.
+- Search works.
+
+## Regressions and new issues
+
+1. **About page: the portrait no longer floats (regression, must-fix).**
+   - The prose container is now a CSS grid (`global.css`: `:where(.prose, .prose > [data-pagefind-body]) > * { grid-column: content }`). `float: right` on `.about-photo` (`src/pages/about.astro`) has no effect in a grid.
+   - The photo now sits alone on its own row, indented 24 px from the text edge by its `margin-left: var(--space-m)` (x=363 vs 339). The bio starts about 270 px lower: `about_light_1280.png`, `about_dark_360.png`. In round 1 it was floated right beside the text.
+   - Fix: wrap the photo and the first paragraphs in a non-grid flow box (the existing `.prose__flow` pattern looks meant for this), or place the photo as a grid item in the right part of the `wide` track. On mobile, drop the left margin so it aligns with the text.
+   - No posts use WordPress `alignleft`/`alignright`, so the regression is limited to About.
+2. **Zigzag left edge between prose and code (nice-to-have).** Every code block now breaks out to 832 px, including one-line commands. The left edge alternates 339 → 224 → 339 down MyFlow (`myflow_code_light_1280.png`, `fluent_code_light_1280.png`). Consider keeping the code's left edge on the prose line and extending only to the right, or breaking out only blocks wider than the measure.
+3. **The live deployment lags the repo** (see above). This is not a design defect, but every fix above is invisible to readers until the build is deployed.
+4. Unchanged nice-to-haves:
+   - The home "Topics" list is still at the very bottom (`home_light_1280_full.jpg`).
+   - Category pages have no count or description (`category_light_360.png`).
+   - Mobile nav text is 14 px (the targets are 38 px tall, which is acceptable).
+   - Giscus behaviour is unverified.
+
+## New must-fix (keeps a criterion below 8)
+
+1. **About portrait layout** (criterion 5).
+   - Where: `src/pages/about.astro` `.about-photo` vs the `.prose` grid in `src/styles/global.css`.
+   - Why: a visibly broken layout on a primary nav page.
+   - Effect: the bio starts at the top beside the photo again, and with this fixed criterion 5 reaches 8.
+2. **Deploy and re-verify on the live preview** (affects every criterion as readers see it). Run `npm run deploy`, then confirm that the live CSS bundle is no longer `C5ZGLmDO` and that the keynote filter shows 11.
+
+## Best evidence, round 2
+
+- `migration/a9/round2-review/about_light_1280.png`: the regression, with the portrait on its own indented row.
+- `migration/a9/round2-review/keystrokes_light_360.png`: items 2, 3, 4 and 8 fixed (single meta line, compact header, body above the fold).
+- `migration/a9/round2-review/live_stale_keynotes_light_1280.png`: the live preview still serves the old build.

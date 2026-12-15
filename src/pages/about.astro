@@ -22,6 +22,7 @@ const person = {
 <PageLayout title="About" description="About Michael Kaufmann: Head of GitHub Practice DACH at Eficode, Microsoft MVP and author of The Horizon Problem." canonical="/about/" eyebrow="Michael Kaufmann">
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(person)} />
   <div data-pagefind-body>
+    <div class="about-flow">
     <img
       class="about-photo"
       src={data.image_small}
@@ -33,9 +34,16 @@ const person = {
       decoding="async"
     />
     <Fragment set:html={html} />
+    </div>
   </div>
 </PageLayout>
 
 <style>
+  /* The prose column is a CSS grid; a float only works inside a normal block, so photo and text share one. */
+  .about-flow { grid-column: content; min-width: 0; display: flow-root; }
+  .about-flow > :global(*) { margin-block: 0; }
+  .about-flow > :global(* + *) { margin-block-start: 1.15em; }
+  .about-flow > :global(h2) { margin-block-start: 1.8em; }
+  .about-flow > .about-photo + :global(*) { margin-block-start: 0; }
   .about-photo { float: right; width: min(14rem, 45%); height: auto; margin: 0 0 var(--space-s) var(--space-m); border-radius: var(--radius-lg); }
 </style>
