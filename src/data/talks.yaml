@@ -1,0 +1,1346 @@
+# Talks and conferences, newest first. Single source for /conferences/.
+# Validate with: node scripts/check-talks.mjs
+# Optional fields beyond the brief: id (stable, unique), event_dates (ISO range of the whole event when it spans days).
+# City and country are omitted for online events and where the sources do not name them (see migration/talks_open.md).
+
+- id: "2026-11-24-net-developer-meet-your-new"
+  date: "2026-11-24"
+  event: ".NET Developer Conference '26 (DDC)"
+  city: "Cologne"
+  country: "Germany"
+  online: false
+  type: talk
+  title: "Meet Your New Teammates: Wie GitHub Copilot Agents die Softwareentwicklung neu definiert"
+  language: de
+  source: "Events.md row 9 (accepted on Sessionize, delivered per brief)"
+  confidence: verified
+
+- id: "2026-06-02-xebia-ai-where-software-delivery"
+  date: "2026-06-02"
+  event: "Xebia: AI Is Reshaping Software Delivery"
+  city: "Zurich"
+  country: "Switzerland"
+  online: false
+  type: keynote
+  title: "Where Software Delivery Is Heading"
+  language: en
+  source: "Publication_List.md §5; Online_Talks_Teaching.md (Conference talks 2026)"
+  confidence: verified
+
+- id: "2025-11-26-ddc-cologne-meet-your-new"
+  date: "2025-11-26"
+  event: "DDC Cologne 2025"
+  city: "Cologne"
+  country: "Germany"
+  online: false
+  type: track-keynote
+  title: "Meet Your New Teammates: Wie GitHub Copilot Agents die Softwareentwicklung neu definiert"
+  language: de
+  source: "Publication_List.md §5; MVP_Activities.md (Page 1, 2025-11-26)"
+  confidence: verified
+
+- id: "2025-11-26-ddc-cologne-track-chair-methodology"
+  date: "2025-11-26"
+  event: "DDC Cologne 2025"
+  city: "Cologne"
+  country: "Germany"
+  online: false
+  type: track-chair
+  title: "Track chair, methodology track"
+  language: en
+  source: "Publication_List.md §5 (Track chair); MVP_Activities.md (Page 1)"
+  confidence: verified
+
+- id: "2025-07-09-wearedevelopers-world-agentic-devops-how"
+  date: "2025-07-09"
+  event: "WeAreDevelopers World Congress"
+  city: "Berlin"
+  country: "Germany"
+  online: false
+  type: talk
+  title: "Agentic DevOps: How AI-Powered Automation Transforms Software Delivery on GitHub and Azure"
+  language: en
+  source: "Publication_List.md §5; Online_Talks_Teaching.md (Conference talks 2025); MVP_Activities.md (Page 1)"
+  confidence: verified
+
+- id: "2025-07-wearedevelopers-world-track-chair-leadership"
+  date: "2025-07"
+  event: "WeAreDevelopers World Congress"
+  city: "Berlin"
+  country: "Germany"
+  online: false
+  type: track-chair
+  title: "Track chair, leadership track"
+  language: en
+  source: "Publication_List.md §5 (Track chair); MVP_Activities.md (Page 1)"
+  confidence: verified
+
+- id: "2025-07-developer-week-unlocking-the-power"
+  date: "2025-07"
+  event: "Developer Week (DWX)"
+  city: "Nuremberg"
+  country: "Germany"
+  online: false
+  type: track-keynote
+  title: "Unlocking the Power of AI: Transforming Software Development"
+  language: en
+  source: "Publication_List.md §5; MVP_Activities.md (Page 1, 2025-07-01)"
+  confidence: verified
+
+- id: "2025-07-developer-week-track-chair-devops"
+  date: "2025-07"
+  event: "Developer Week (DWX)"
+  city: "Nuremberg"
+  country: "Germany"
+  online: false
+  type: track-chair
+  title: "Track chair, DevOps track"
+  language: en
+  source: "Publication_List.md §5 (Track chair); MVP_Activities.md (Page 1)"
+  confidence: verified
+
+- id: "2025-07-developer-week-deep-dive-into"
+  date: "2025-07"
+  event: "Developer Week (DWX)"
+  city: "Nuremberg"
+  country: "Germany"
+  online: false
+  type: workshop
+  title: "Deep Dive into Git"
+  language: en
+  source: "Publication_List.md §5 (Workshops); MVP_Activities.md (Page 1: 'Deep Dive into Git the next day')"
+  confidence: verified
+
+- id: "2025-05-21-devdays-europe-security-101-a"
+  date: "2025-05-21"
+  event: "DevDays Europe / DevOps Pro Europe / CyberWiseCon"
+  city: "Vilnius"
+  country: "Lithuania"
+  online: false
+  type: talk
+  title: "Security 101: A Beginner's Guide to Cybersecurity and Zero Trust for Developers"
+  language: en
+  source: "Publication_List.md §5; MVP_Activities.md (Page 1, 2025-05-21 and inferences)"
+  confidence: verified
+
+- id: "2025-04-04-entwickler-de-fortifying-cybersecurity-with"
+  date: "2025-04-04"
+  event: "entwickler.de / devm.io live event"
+  online: true
+  type: talk
+  title: "Fortifying Cybersecurity with OWASP Top Ten, AWS, and GitHub Actions"
+  language: en
+  source: "Publication_List.md §5; MVP_Activities.md (Page 1, 2025-04-04)"
+  confidence: verified
+
+- id: "2024-11-27-ddc-cologne-track-chair-tools"
+  date: "2024-11-27"
+  event: "DDC Cologne 2024"
+  city: "Cologne"
+  country: "Germany"
+  online: false
+  type: track-chair
+  title: "Track chair, tools and methods track"
+  language: en
+  source: "Publication_List.md §5 (Track chair); MVP_Activities.md (Page 1, 2024-11-27)"
+  confidence: verified
+
+- id: "2024-11-05-ekon-28-unlocking-the-power"
+  date: "2024-11-05"
+  event: "EKON 28"
+  city: "Düsseldorf"
+  country: "Germany"
+  online: false
+  type: keynote
+  title: "Unlocking the Power of AI: Transforming Software Development"
+  language: en
+  source: "Publication_List.md §5; Online_Talks_Teaching.md (entwickler.de cards, Tue 5 Nov 2024); MVP_Activities.md (Page 1, 2024-11-05)"
+  confidence: verified
+
+- id: "2024-11-ekon-28-from-0-to"
+  date: "2024-11"
+  event: "EKON 28"
+  city: "Düsseldorf"
+  country: "Germany"
+  online: false
+  type: workshop
+  title: "From 0 to hero: GitHub boot camp"
+  language: en
+  source: "Online_Talks_Teaching.md (entwickler.de cards); Publication_List.md §5 (Workshops)"
+  confidence: verified
+
+- id: "2024-11-ekon-28-sichere-anwendungen-und"
+  date: "2024-11"
+  event: "EKON 28"
+  city: "Düsseldorf"
+  country: "Germany"
+  online: false
+  type: talk
+  title: "Sichere Anwendungen und DevSecOps – von A bis Z"
+  language: de
+  source: "Publication_List.md §5; Online_Talks_Teaching.md (entwickler.de cards)"
+  confidence: verified
+
+- id: "2024-10-16-ndc-porto-application-security-and"
+  date: "2024-10-16"
+  event: "NDC Porto 2024"
+  city: "Porto"
+  country: "Portugal"
+  online: false
+  type: talk
+  title: "Application security and DevSecOps – end to end"
+  language: en
+  source: "Publication_List.md §5; MVP_Activities.md (Page 1, 2024-10-16)"
+  confidence: verified
+
+- id: "2024-10-16-ndc-porto-deep-dive-into"
+  date: "2024-10-16"
+  event: "NDC Porto 2024"
+  city: "Porto"
+  country: "Portugal"
+  online: false
+  type: workshop
+  title: "Deep Dive into Git"
+  language: en
+  source: "Publication_List.md §5 (Workshops); MVP_Activities.md (Page 1, 2024-10-16)"
+  confidence: verified
+
+- id: "2024-10-09-techorama-security-101-a"
+  date: "2024-10-09"
+  event: "Techorama"
+  online: false
+  type: talk
+  title: "Security 101: A Beginner's Guide to Cybersecurity and Zero Trust for Developers"
+  language: en
+  source: "Online_Talks_Teaching.md (MVP profile, Wed 9 Oct 2024); Publication_List.md §5; MVP_Activities.md (Page 1)"
+  confidence: verified
+
+- id: "2024-07-04-developer-week-track-chair-devops"
+  date: "2024-07-04"
+  event: "Developer Week (DWX)"
+  city: "Nuremberg"
+  country: "Germany"
+  online: false
+  type: track-chair
+  title: "Track chair, DevOps track"
+  language: en
+  source: "Publication_List.md §5 (Track chair); MVP_Activities.md (Page 1, 2024-07-04)"
+  confidence: verified
+
+- id: "2024-06-21-it-security-devsecops-intensivkurs-github"
+  date: "2024-06-21"
+  event: "IT Security Summit"
+  city: "Berlin"
+  country: "Germany"
+  online: false
+  type: workshop
+  title: "DevSecOps Intensivkurs: GitHub Advanced Security Bootcamp – Hands-on Workshop"
+  language: de
+  source: "Online_Talks_Teaching.md (entwickler.de cards, Fri 21 June 2024); Publication_List.md §5 (Workshops)"
+  confidence: verified
+
+- id: "2024-06-20-devopscon-berlin-github-advanced-security"
+  date: "2024-06-20"
+  event: "DevOpsCon Berlin 2024"
+  city: "Berlin"
+  country: "Germany"
+  online: false
+  type: workshop
+  title: "GitHub Advanced Security boot camp – hands-on Workshop"
+  language: en
+  source: "Online_Talks_Teaching.md (entwickler.de cards, Thu 20 June 2024); Publication_List.md §5 (Workshops)"
+  confidence: verified
+
+- id: "2024-06-18-it-security-software-supply-chain"
+  date: "2024-06-18"
+  event: "IT Security Summit"
+  city: "Berlin"
+  country: "Germany"
+  online: false
+  type: talk
+  title: "Software Supply Chain: Ein umfassender Leitfaden für Anwendungssicherheit und DevSecOps"
+  language: de
+  source: "Publication_List.md §5; Online_Talks_Teaching.md (entwickler.de cards, Tue 18 June 2024)"
+  confidence: verified
+
+- id: "2024-06-18-devopscon-berlin-revolutionizing-devops-harnessing"
+  date: "2024-06-18"
+  event: "DevOpsCon Berlin 2024"
+  city: "Berlin"
+  country: "Germany"
+  online: false
+  type: keynote
+  title: "Revolutionizing DevOps: Harnessing AI for Unprecedented Efficiency"
+  language: en
+  co_speakers: ["Thomas Tomow"]
+  source: "Publication_List.md §5; Online_Talks_Teaching.md (entwickler.de cards, Tue 18 June 2024; DevOpsCon section); MVP_Activities.md (Page 1)"
+  confidence: verified
+
+- id: "2023-12-06-devopscon-munich-revolutionizing-devops-harnessing"
+  date: "2023-12-06"
+  event: "DevOpsCon Munich 2023"
+  city: "Munich"
+  country: "Germany"
+  online: false
+  type: keynote
+  title: "Revolutionizing DevOps: Harnessing AI for Unprecedented Efficiency"
+  language: en
+  source: "Publication_List.md §5; Online_Talks_Teaching.md (DevOpsCon section); MVP_Activities.md (Page 1, 2023-12-06)"
+  confidence: verified
+
+- id: "2023-11-07-ekon-27-besser-zusammenarbeiten-mit"
+  date: "2023-11-07"
+  event: "EKON 27"
+  city: "Düsseldorf"
+  country: "Germany"
+  online: false
+  type: talk
+  title: "Besser zusammenarbeiten mit GitHub Projects"
+  language: de
+  source: "Publication_List.md §5; Online_Talks_Teaching.md (entwickler.de cards, Tue 7 Nov 2023); MVP_Activities.md (Page 1)"
+  confidence: verified
+
+- id: "2023-11-ekon-27-deep-dive-into"
+  date: "2023-11"
+  event_dates: "2023-11-06/2023-11-08"
+  event: "EKON 27"
+  city: "Düsseldorf"
+  country: "Germany"
+  online: false
+  type: workshop
+  title: "Deep Dive into Git"
+  language: en
+  source: "Publication_List.md §5 (Workshops); MVP_Activities.md (Page 1); Online_Talks_Teaching.md (EKON 29 speaker page)"
+  confidence: verified
+
+- id: "2023-11-ekon-27-zuruck-in-die"
+  date: "2023-11"
+  event_dates: "2023-11-06/2023-11-08"
+  event: "EKON 27"
+  city: "Düsseldorf"
+  country: "Germany"
+  online: false
+  type: keynote
+  title: "Zurück in die Zukunft – DevOps als Motor der Unternehmen von morgen"
+  language: de
+  source: "Publication_List.md §5 (corrected: EKON 27, 6–8 Nov 2023, not January 2023); Online_Talks_Teaching.md (Keynotes section, CORRECTED); MVP_Activities.md (Page 1, 2023-11-07)"
+  confidence: verified
+
+- id: "2023-09-25-basta-herbst-github-bootcamp"
+  date: "2023-09-25"
+  event: "BASTA! Herbst"
+  city: "Mainz"
+  country: "Germany"
+  online: false
+  type: workshop
+  title: "GitHub Bootcamp"
+  language: de
+  source: "Publication_List.md §5 (Workshops); Online_Talks_Teaching.md (entwickler.de cards, Mon 25 Sep 2023); MVP_Activities.md (Page 2)"
+  confidence: verified
+
+- id: "2023-08-24-github-day-devsecops-intensive-course"
+  date: "2023-08-24"
+  event: "GitHub Day (entwickler.de)"
+  online: true
+  type: workshop
+  title: "DevSecOps Intensive Course: GitHub Advanced Security"
+  language: en
+  co_speakers: ["Chris Reddington"]
+  source: "Publication_List.md §5 (Workshops, Teaching); Online_Talks_Teaching.md (Conference talks 2023)"
+  confidence: verified
+
+- id: "2023-06-23-kcdc-application-security-and"
+  date: "2023-06-23"
+  event: "KCDC"
+  city: "Kansas City"
+  country: "USA"
+  online: false
+  type: talk
+  title: "Application security and DevSecOps – end to end"
+  language: en
+  source: "Publication_List.md §5; MVP_Activities.md (Page 1, 2023-06-23); Online_Talks_Teaching.md (KCDC Jun 2023, title OPEN there, resolved by Publication_List)"
+  confidence: verified
+
+- id: "2023-06-15-devopscon-berlin-from-0-to"
+  date: "2023-06-15"
+  event: "DevOpsCon Berlin 2023"
+  city: "Berlin"
+  country: "Germany"
+  online: false
+  type: workshop
+  title: "From 0 to hero: GitHub Actions kick start"
+  language: en
+  source: "Publication_List.md §5 (Workshops); Online_Talks_Teaching.md (entwickler.de cards, Thu 15 June 2023); MVP_Activities.md (Page 1)"
+  confidence: verified
+
+- id: "2023-06-13-devopscon-berlin-devops-10-tools"
+  date: "2023-06-13"
+  event: "DevOpsCon Berlin 2023"
+  city: "Berlin"
+  country: "Germany"
+  online: false
+  type: talk
+  title: "DevOps: 10% Tools and Processes — 90% People"
+  language: en
+  source: "Publication_List.md §5; Online_Talks_Teaching.md (entwickler.de cards, Tue 13 June 2023); MVP_Activities.md (Page 1)"
+  confidence: verified
+
+- id: "2023-06-developer-week-microservices-the-cloud"
+  date: "2023-06"
+  event: "Developer Week (DWX)"
+  city: "Nuremberg"
+  country: "Germany"
+  online: false
+  type: workshop
+  title: "Microservices the cloud-native way"
+  language: en
+  source: "Publication_List.md §5 (Workshops); MVP_Activities.md (Page 1, 2023-06-26)"
+  confidence: verified
+
+- id: "2023-06-developer-week-to-sign-or"
+  date: "2023-06"
+  event: "Developer Week (DWX)"
+  city: "Nuremberg"
+  country: "Germany"
+  online: false
+  type: talk
+  title: "To Sign or not to sign"
+  language: en
+  source: "Publication_List.md §5 (Git and engineering practice); MVP_Activities.md (Page 1, 2023-06-26)"
+  confidence: verified
+
+- id: "2023-06-developer-week-accelerate-innovation-with"
+  date: "2023-06"
+  event: "Developer Week (DWX)"
+  city: "Nuremberg"
+  country: "Germany"
+  online: false
+  type: track-keynote
+  title: "Accelerate Innovation with DevOps"
+  language: en
+  source: "Publication_List.md §5; Online_Talks_Teaching.md (Conference talks 2023); MVP_Activities.md (Page 1, 2023-06-26)"
+  confidence: verified
+
+- id: "2023-06-developer-week-from-application-security"
+  date: "2023-06"
+  event: "Developer Week (DWX)"
+  city: "Nuremberg"
+  country: "Germany"
+  online: false
+  type: talk
+  title: "From Application Security to Developer Security"
+  language: en
+  source: "Publication_List.md §5 (Application security); MVP_Activities.md (Page 1, 2023-06-26)"
+  confidence: verified
+
+- id: "2023-06-developer-week-github-bootcamp"
+  date: "2023-06"
+  event: "Developer Week (DWX)"
+  city: "Nuremberg"
+  country: "Germany"
+  online: false
+  type: workshop
+  title: "GitHub Bootcamp"
+  language: en
+  source: "Publication_List.md §5 (Workshops); MVP_Activities.md (Page 1, 2023-06-26)"
+  confidence: verified
+
+- id: "2023-05-26-ndc-oslo-from-0-to"
+  date: "2023-05-26"
+  event: "NDC Oslo 2023"
+  city: "Oslo"
+  country: "Norway"
+  online: false
+  type: workshop
+  title: "From 0 to hero: GitHub Actions kick start"
+  language: en
+  source: "Publication_List.md §5 (Workshops); Online_Talks_Teaching.md (Conference talks 2023); MVP_Activities.md (Page 2)"
+  confidence: verified
+
+- id: "2023-05-25-devsum-2023-from-application-security"
+  date: "2023-05-25"
+  event: "DevSum 2023"
+  city: "Stockholm"
+  country: "Sweden"
+  online: false
+  type: talk
+  title: "From Application Security to Developer Security"
+  language: en
+  source: "Publication_List.md §5; MVP_Activities.md (Page 2, 2023-05-25)"
+  confidence: verified
+
+- id: "2023-05-22-it-security-devsecops-intensivkurs-github"
+  date: "2023-05-22"
+  event: "IT Security Summit"
+  city: "Berlin"
+  country: "Germany"
+  online: false
+  type: workshop
+  title: "DevSecOps Intensivkurs: GitHub Advanced Security Bootcamp"
+  language: de
+  source: "Publication_List.md §5 (Workshops); MVP_Activities.md (Page 2, 2023-05-22)"
+  confidence: verified
+
+- id: "2023-05-22-it-security-sichere-anwendungen-und"
+  date: "2023-05-22"
+  event: "IT Security Summit"
+  city: "Berlin"
+  country: "Germany"
+  online: false
+  type: talk
+  title: "Sichere Anwendungen und DevSecOps – von A bis Z"
+  language: de
+  source: "Publication_List.md §5; Online_Talks_Teaching.md (entwickler.de cards, Mon 22 May 2023); MVP_Activities.md (Page 2)"
+  confidence: verified
+
+- id: "2023-05-10-jax-2023-developer-security-statt"
+  date: "2023-05-10"
+  event: "JAX 2023"
+  online: false
+  type: talk
+  title: "Developer-Security statt Application-Security – Mit GitHub Advanced Security Sicherheit in den gesamten Prozess integrieren"
+  language: de
+  source: "Publication_List.md §5; Online_Talks_Teaching.md (entwickler.de cards, Wed 10 May 2023); MVP_Activities.md (Page 2, full title)"
+  confidence: verified
+
+- id: "2023-05-ndc-oslo-deep-dive-into"
+  date: "2023-05"
+  event: "NDC Oslo 2023"
+  city: "Oslo"
+  country: "Norway"
+  online: false
+  type: workshop
+  title: "Deep Dive into Git"
+  language: en
+  source: "Publication_List.md §5 (Workshops: 'NDC Oslo 2023'); Online_Talks_Teaching.md (Teaching evidence)"
+  confidence: verified
+
+- id: "2023-02-23-basta-spring-von-devops-zu"
+  date: "2023-02-23"
+  event: "BASTA! Spring"
+  city: "Frankfurt"
+  country: "Germany"
+  online: false
+  type: talk
+  title: "Von DevOps zu Rugged DevOps – schnell und mit Sicherheit built-in ausliefern #2ndEdition"
+  language: de
+  co_speakers: ["Nico Orschel"]
+  source: "Publication_List.md §5; Online_Talks_Teaching.md (entwickler.de cards, Thu 23 Feb 2023)"
+  confidence: verified
+
+- id: "2023-02-16-it-tage-developer-security-statt"
+  date: "2023-02-16"
+  event: "IT-Tage"
+  online: false
+  type: talk
+  title: "Developer-Security statt Application-Security"
+  language: de
+  source: "Online_Talks_Teaching.md (Keynotes section, 2024 conference list paragraph: 'IT-Tage 16 Feb 2023, verified on it-tage.org')"
+  confidence: verified
+
+- id: "2023-01-25-ndc-london-from-application-security"
+  date: "2023-01-25"
+  event_dates: "2023-01-23/2023-01-27"
+  event: "NDC London 2023"
+  city: "London"
+  country: "United Kingdom"
+  online: false
+  type: talk
+  title: "From Application Security to Developer Security – Shift left with GitHub Advanced Security"
+  language: en
+  video: "https://www.youtube.com/watch?v=qQScx1IckEc"
+  slides: "https://writeabout.net/wp-content/uploads/2023/01/ndc_appsec_to_devsec.pdf"
+  source: "Publication_List.md §5; Online_Talks_Teaching.md (Conference talks 2023); MVP_Activities.md (Page 2, 2023-01-25); reference snapshot of old /conferences/ page (23.-27.01.2023)"
+  confidence: verified
+
+- id: "2022-12-07-devopscon-munich-from-application-security"
+  date: "2022-12-07"
+  event: "DevOpsCon Munich 2022"
+  city: "Munich"
+  country: "Germany"
+  online: false
+  type: talk
+  title: "From Application Security to Developer Security – Shift Left with GitHub Advanced Security"
+  language: en
+  source: "Publication_List.md §5; Online_Talks_Teaching.md (entwickler.de cards, Wed 7 Dec 2022); MVP_Activities.md (Page 2, 2022-12-07)"
+  confidence: verified
+
+- id: "2022-11-30-devops-vancouver-accelerate-devops-what"
+  date: "2022-11-30"
+  event: "DevOps Vancouver Meetup"
+  online: true
+  type: meetup
+  title: "Accelerate DevOps – What I learned writing a book about GitHub"
+  language: en
+  source: "Publication_List.md §5 (DevOps culture); MVP_Activities.md (Page 1, 2022-11-30)"
+  confidence: verified
+
+- id: "2022-09-21-github-meetup-accelerate-devops-what"
+  date: "2022-09-21"
+  event: "GitHub Meetup and Azure Meetup Stuttgart"
+  city: "Stuttgart"
+  country: "Germany"
+  online: true
+  type: meetup
+  title: "Accelerate DevOps – What I learned writing a book about GitHub"
+  language: en
+  source: "Publication_List.md §5; Online_Talks_Teaching.md (Conference talks 2022); MVP_Activities.md (Page 2, 2022-09-21)"
+  confidence: verified
+
+- id: "2022-08-kcdc-application-security-from"
+  date: "2022-08"
+  event_dates: "2022-08-08/2022-08-10"
+  event: "KCDC"
+  city: "Kansas City"
+  country: "USA"
+  online: false
+  type: talk
+  title: "Application Security from start to finish"
+  language: en
+  source: "Publication_List.md §5 (Application security); Online_Talks_Teaching.md (Conference talks 2022); reference snapshot of old /conferences/ page (08.-10.08.2022)"
+  confidence: verified
+
+- id: "2022-08-kcdc-hands-on-code"
+  date: "2022-08"
+  event_dates: "2022-08-08/2022-08-10"
+  event: "KCDC"
+  city: "Kansas City"
+  country: "USA"
+  online: false
+  type: workshop
+  title: "Hands-on Code to Cloud with GitHub"
+  language: en
+  source: "Publication_List.md §5 (Workshops); Online_Talks_Teaching.md (Conference talks 2022); reference snapshot of old /conferences/ page (08.-10.08.2022)"
+  confidence: verified
+
+- id: "2022-07-developer-week-deep-dive-into"
+  date: "2022-07"
+  event_dates: "2022-07-04/2022-07-08"
+  event: "Developer Week (DWX) 2022"
+  city: "Nuremberg"
+  country: "Germany"
+  online: false
+  type: workshop
+  title: "Deep Dive into Git"
+  language: en
+  source: "reference snapshot of old /conferences/ page (04.-08.07.2022); Online_Talks_Teaching.md (Conference talks 2022)"
+  confidence: verified
+
+- id: "2022-07-developer-week-sichere-anwendungen-von"
+  date: "2022-07"
+  event_dates: "2022-07-04/2022-07-08"
+  event: "Developer Week (DWX) 2022"
+  city: "Nuremberg"
+  country: "Germany"
+  online: false
+  type: talk
+  title: "Sichere Anwendungen von A bis Z"
+  language: de
+  source: "reference snapshot of old /conferences/ page (04.-08.07.2022); Online_Talks_Teaching.md (Conference talks 2022)"
+  confidence: verified
+
+- id: "2022-07-developer-week-github-bootcamp"
+  date: "2022-07"
+  event_dates: "2022-07-04/2022-07-08"
+  event: "Developer Week (DWX) 2022"
+  city: "Nuremberg"
+  country: "Germany"
+  online: false
+  type: workshop
+  title: "GitHub Bootcamp"
+  language: en
+  source: "Publication_List.md §5 (Workshops); reference snapshot of old /conferences/ page (04.-08.07.2022); Online_Talks_Teaching.md (Conference talks 2022)"
+  confidence: verified
+
+- id: "2022-06-23-devopscon-berlin-github-bootcamp"
+  date: "2022-06-23"
+  event: "DevOpsCon Berlin 2022"
+  city: "Berlin"
+  country: "Germany"
+  online: false
+  type: workshop
+  title: "GitHub Bootcamp"
+  language: en
+  source: "Publication_List.md §5 (Workshops); Online_Talks_Teaching.md (entwickler.de cards, Thu 23 June 2022; DevOpsCon section); reference snapshot of old /conferences/ page (20.-23.06.2022)"
+  confidence: verified
+
+- id: "2022-06-21-devopscon-berlin-ama-ask-me"
+  date: "2022-06-21"
+  event: "DevOpsCon Berlin 2022"
+  city: "Berlin"
+  country: "Germany"
+  online: false
+  type: panel
+  title: "AMA (Ask Me Anything) Session: CI/CD, GitOps & Co."
+  language: en
+  co_speakers: ["Michael Dowden"]
+  source: "Publication_List.md §5 (DevOps culture); Online_Talks_Teaching.md (entwickler.de cards, Tue 21 June 2022)"
+  confidence: verified
+
+- id: "2022-05-24-microsoft-build-devsecops-sicherheit-in"
+  date: "2022-05-24"
+  event_dates: "2022-05-24/2022-05-26"
+  event: "Microsoft Build – Spotlight on Germany"
+  city: "Berlin"
+  country: "Germany"
+  online: false
+  type: talk
+  title: "DevSecOps: Sicherheit in Zeiten von täglichen Deployments"
+  language: de
+  source: "Publication_List.md §5 (Microsoft events); Online_Talks_Teaching.md (Conference talks 2022); MVP_Activities.md (Page 2, 2022-05-24); reference snapshot of old /conferences/ page (24.-26.05.2022)"
+  confidence: verified
+
+- id: "2022-05-16-it-security-sichere-anwendungen-von"
+  date: "2022-05-16"
+  event: "IT Security Summit"
+  city: "Munich"
+  country: "Germany"
+  online: false
+  type: talk
+  title: "Sichere Anwendungen von A bis Z"
+  language: de
+  source: "Publication_List.md §5; Online_Talks_Teaching.md (entwickler.de cards, Mon 16 May 2022); reference snapshot of old /conferences/ page (16.-18.05.2022)"
+  confidence: verified
+
+- id: "2022-04-ndc-porto-application-security-from"
+  date: "2022-04"
+  event_dates: "2022-04-25/2022-04-29"
+  event: "NDC Porto 2022"
+  city: "Porto"
+  country: "Portugal"
+  online: false
+  type: talk
+  title: "Application security from start to finish"
+  language: en
+  slides: "https://writeabout.net/2022/05/02/ndc-porto-2022/"
+  source: "Publication_List.md §5 (Application security); Online_Talks_Teaching.md (Conference talks 2022); reference snapshot of old /conferences/ page (25.-29.04.2022, Handout)"
+  confidence: verified
+
+- id: "2022-04-ndc-porto-deep-dive-into"
+  date: "2022-04"
+  event_dates: "2022-04-25/2022-04-29"
+  event: "NDC Porto 2022"
+  city: "Porto"
+  country: "Portugal"
+  online: false
+  type: workshop
+  title: "Deep Dive into Git"
+  language: en
+  source: "Publication_List.md §5 (Workshops); reference snapshot of old /conferences/ page (25.-29.04.2022)"
+  confidence: verified
+
+- id: "2022-04-ndc-porto-from-0-to"
+  date: "2022-04"
+  event_dates: "2022-04-25/2022-04-29"
+  event: "NDC Porto 2022"
+  city: "Porto"
+  country: "Portugal"
+  online: false
+  type: workshop
+  title: "From 0 to hero: GitHub Actions kick start"
+  language: en
+  source: "Publication_List.md §5 (Workshops); reference snapshot of old /conferences/ page (25.-29.04.2022)"
+  confidence: verified
+
+- id: "2022-02-24-basta-spring-besser-zusammenarbeiten-mit"
+  date: "2022-02-24"
+  event: "BASTA! Spring"
+  city: "Frankfurt"
+  country: "Germany"
+  online: false
+  type: talk
+  title: "Besser zusammenarbeiten mit GitHub Projects"
+  language: de
+  source: "Publication_List.md §5; Online_Talks_Teaching.md (entwickler.de cards, Thu 24 Feb 2022); reference snapshot of old /conferences/ page (21.-25.02.2022)"
+  confidence: verified
+
+- id: "2022-02-22-basta-spring-deep-dive-into"
+  date: "2022-02-22"
+  event: "BASTA! Spring"
+  city: "Frankfurt"
+  country: "Germany"
+  online: false
+  type: workshop
+  title: "Deep Dive into Git"
+  language: en
+  source: "Publication_List.md §5 (Workshops); Online_Talks_Teaching.md (entwickler.de cards, Tue 22 Feb 2022)"
+  confidence: verified
+
+- id: "2021-09-dotnetm-laga-entendamos-git"
+  date: "2021-09"
+  event: "dotnetMÁLAGA"
+  online: true
+  type: talk
+  title: "Entendamos Git"
+  language: es
+  source: "Online_Talks_Teaching.md (Conference talks 2021; Podcasts/webinars: online session)"
+  confidence: verified
+
+- id: "2021-07-07-microsoft-devops-devops-security-devsecops"
+  date: "2021-07-07"
+  event: "Microsoft DevOps Forum"
+  online: true
+  type: talk
+  title: "DevOps + Security = DevSecOps"
+  language: de
+  source: "reference snapshot of old /conferences/ page (7.07.21); Online_Talks_Teaching.md (Conference talks 2021)"
+  confidence: self-reported
+
+- id: "2021-06-developer-week-secure-devops-sicherheit"
+  date: "2021-06"
+  event_dates: "2021-06-28/2021-07-02"
+  event: "Developer Week (DWX) 2021"
+  online: true
+  type: talk
+  title: "Secure DevOps: Sicherheit in Zeiten von täglichen Deployments"
+  language: de
+  source: "reference snapshot of old /conferences/ page (28.6-2.07.2021); Online_Talks_Teaching.md (Conference talks 2021)"
+  confidence: self-reported
+
+- id: "2021-06-developer-week-git-verstehen-ein"
+  date: "2021-06"
+  event_dates: "2021-06-28/2021-07-02"
+  event: "Developer Week (DWX) 2021"
+  online: true
+  type: talk
+  title: "Git verstehen: ein Blick unter die Haube der Quellcodeverwaltung"
+  language: de
+  source: "reference snapshot of old /conferences/ page (28.6-2.07.2021); Online_Talks_Teaching.md (Conference talks 2021)"
+  confidence: self-reported
+
+- id: "2021-06-developer-week-zuruck-in-die"
+  date: "2021-06"
+  event_dates: "2021-06-28/2021-07-02"
+  event: "Developer Week (DWX) 2021"
+  online: true
+  type: talk
+  title: "Zurück in die Zukunft – DevOps als Motor der Unternehmen von morgen"
+  language: de
+  source: "reference snapshot of old /conferences/ page (28.6-2.07.2021); Online_Talks_Teaching.md (Keynotes section: deck Jul 2021)"
+  confidence: self-reported
+
+- id: "2021-06-developer-week-track-host-devops"
+  date: "2021-06"
+  event_dates: "2021-06-28/2021-07-02"
+  event: "Developer Week (DWX) 2021"
+  online: true
+  type: track-chair
+  title: "Track host, DevOps track"
+  language: de
+  source: "reference snapshot of old /conferences/ page (28.6-2.07.2021, 'Track-Host: DevOps'); Online_Talks_Teaching.md (Conference talks 2021)"
+  confidence: self-reported
+
+- id: "2021-02-25-devops-meetup-git-for-fun"
+  date: "2021-02-25"
+  event: "DevOps Meetup Stuttgart"
+  online: true
+  type: meetup
+  title: "Git for Fun – Git workflows for DevOps Teams"
+  language: en
+  source: "reference snapshot of old /conferences/ page (25.02.2021); Online_Talks_Teaching.md (Conference talks 2021)"
+  confidence: self-reported
+
+- id: "2021-02-19-my-coding-git-for-fun"
+  date: "2021-02-19"
+  event: "My Coding Zone"
+  online: true
+  type: talk
+  title: "Git for Fun – Git verstehen und produktiv einsetzen"
+  language: de
+  source: "reference snapshot of old /conferences/ page (19.02.2021, Twitch/YouTube); Online_Talks_Teaching.md (Conference talks 2021)"
+  confidence: self-reported
+
+- id: "2021-02-15-microsoft-devops-why-devops"
+  date: "2021-02-15"
+  event: "Microsoft DevOps Forum"
+  online: true
+  type: talk
+  title: "Why DevOps?"
+  language: de
+  source: "reference snapshot of old /conferences/ page (15.02.2021); Online_Talks_Teaching.md (Conference talks 2021)"
+  confidence: self-reported
+
+- id: "2020-11-25-ddc-net-zuruck-in-die"
+  date: "2020-11-25"
+  event: "DDC .NET Developer Conference 2020"
+  online: true
+  type: keynote
+  title: "Zurück in die Zukunft – DevOps als Motor der Unternehmen von morgen"
+  language: de
+  source: "Publication_List.md §5; Online_Talks_Teaching.md (Conference talks 2020, Keynotes); reference snapshot of old /conferences/ page (25.11.2020)"
+  confidence: verified
+
+- id: "2020-09-24-basta-2020-git-verstehen"
+  date: "2020-09-24"
+  event: "BASTA! 2020"
+  online: true
+  type: talk
+  title: "Git verstehen"
+  language: de
+  source: "Online_Talks_Teaching.md (Conference talks 2020: 'Git verstehen'); reference snapshot of old /conferences/ page (24.09.2020: 'Understanding Git')"
+  confidence: self-reported
+
+- id: "2020-07-09-digital-business-devops-in-enterprise"
+  date: "2020-07-09"
+  event: "Digital Business Week"
+  online: true
+  type: panel
+  title: "DevOps in Enterprise Companies"
+  language: de
+  source: "reference snapshot of old /conferences/ page (9.07.2020, 'Panel Discussion – DevOps in Enterprise Companies'); Online_Talks_Teaching.md (Conference talks 2020)"
+  confidence: self-reported
+
+- id: "2020-06-29-developer-week-kulturwandel"
+  date: "2020-06-29"
+  event: "Developer Week (DWX) 2020"
+  online: true
+  type: talk
+  title: "Kulturwandel"
+  language: de
+  source: "reference snapshot of old /conferences/ page (29.06.2020); Online_Talks_Teaching.md (Conference talks 2020)"
+  confidence: self-reported
+
+- id: "2019-11-14-devopsworld-conference-back-to-the"
+  date: "2019-11-14"
+  event: "DevOpsWorld Conference"
+  city: "Frankfurt"
+  country: "Germany"
+  online: false
+  type: keynote
+  title: "Back to the future: DevOps as the engine that drives tomorrow's companies"
+  language: en
+  source: "Publication_List.md §5; Online_Talks_Teaching.md (Conference talks 2019); reference snapshot of old /conferences/ page (14.11.2019, opening keynote)"
+  confidence: verified
+
+- id: "2019-10-net-developerdays-git-for-fun"
+  date: "2019-10"
+  event_dates: "2019-10-23/2019-10-25"
+  event: ".NET DeveloperDays 2019"
+  city: "Warsaw"
+  country: "Poland"
+  online: false
+  type: talk
+  title: "Git for Fun – Getting productive with Git"
+  language: en
+  source: "Publication_List.md §5 (Git and engineering practice); Online_Talks_Teaching.md (Conference talks 2019); reference snapshot of old /conferences/ page (23.-25.10.2019)"
+  confidence: verified
+
+- id: "2019-09-basta-mainz-technische-schulden-meistern"
+  date: "2019-09"
+  event_dates: "2019-09-24/2019-09-26"
+  event: "BASTA! Mainz 2019"
+  city: "Mainz"
+  country: "Germany"
+  online: false
+  type: talk
+  title: "Technische Schulden meistern – mit NDepend, Azure DevOps und SonarQube"
+  language: de
+  source: "Publication_List.md §5 (Git and engineering practice); Online_Talks_Teaching.md (Conference talks 2019, video); reference snapshot of old /conferences/ page (24.-26.09.2019: 'TechnicalDebt with SonarQube and NDepend')"
+  confidence: verified
+
+- id: "2019-06-30-azure-camp-git-for-fun"
+  date: "2019-06-30"
+  event: "Azure Camp Konstanz"
+  city: "Konstanz"
+  country: "Germany"
+  online: false
+  type: talk
+  title: "Git for Fun – Wie man mit Git richtig produktiv wird"
+  language: de
+  source: "reference snapshot of old /conferences/ page (30.06.2019); Online_Talks_Teaching.md (Conference talks 2019)"
+  confidence: self-reported
+
+- id: "2019-06-30-azure-camp-devops-from-0"
+  date: "2019-06-30"
+  event: "Azure Camp Konstanz"
+  city: "Konstanz"
+  country: "Germany"
+  online: false
+  type: talk
+  title: "DevOps – From 0 to Hero with Azure DevOps"
+  language: en
+  source: "reference snapshot of old /conferences/ page (30.06.2019); Online_Talks_Teaching.md (Conference talks 2019)"
+  confidence: self-reported
+
+- id: "2019-06-developer-week-technical-debt-with"
+  date: "2019-06"
+  event_dates: "2019-06-24/2019-06-27"
+  event: "Developer Week (DWX) 2019"
+  city: "Nuremberg"
+  country: "Germany"
+  online: false
+  type: talk
+  title: "Technical Debt with SonarQube and NDepend"
+  language: en
+  source: "Online_Talks_Teaching.md (Conference talks 2019); reference snapshot of old /conferences/ page (24.-27.06.2019: 'TechnicalDebt with SonarQube and NDepend')"
+  confidence: self-reported
+
+- id: "2019-05-28-net-day-git-for-fun"
+  date: "2019-05-28"
+  event: ".NET Day Switzerland 2019"
+  city: "Zurich"
+  country: "Switzerland"
+  online: false
+  type: talk
+  title: "Git for Fun – Getting productive with Git"
+  language: en
+  source: "Publication_List.md §5 (Git and engineering practice: May 2019); reference snapshot of old /conferences/ page (28.05.2019); Online_Talks_Teaching.md (Conference talks 2019)"
+  confidence: verified
+
+- id: "2019-03-29-wroc-2019-devops-from-0"
+  date: "2019-03-29"
+  event: "WROC# 2019"
+  city: "Wrocław"
+  country: "Poland"
+  online: false
+  type: keynote
+  title: "DevOps – From 0 to Hero with Azure DevOps"
+  language: en
+  video: "https://www.youtube.com/watch?v=Y-tXZPCoKt4"
+  source: "Publication_List.md §5; Online_Talks_Teaching.md (Conference talks 2019); reference snapshot of old /conferences/ page (29.03.2019)"
+  confidence: verified
+
+- id: "2019-02-basta-frankfurt-das-karriere-zen"
+  date: "2019-02"
+  event_dates: "2019-02-26/2019-02-28"
+  event: "BASTA! Frankfurt 2019"
+  city: "Frankfurt"
+  country: "Germany"
+  online: false
+  type: talk
+  title: "Das Karriere-Zen für Softwareentwickler"
+  language: de
+  source: "Online_Talks_Teaching.md (Conference talks 2019); reference snapshot of old /conferences/ page (26.-28.02.2019: 'The Career Zen for Software Developers')"
+  confidence: self-reported
+
+- id: "2019-02-basta-frankfurt-git-for-fun"
+  date: "2019-02"
+  event_dates: "2019-02-26/2019-02-28"
+  event: "BASTA! Frankfurt 2019"
+  city: "Frankfurt"
+  country: "Germany"
+  online: false
+  type: talk
+  title: "Git for Fun – Getting productive with Git"
+  language: en
+  source: "Publication_List.md §5 (Git and engineering practice: 'BASTA! Frankfurt, 2019'); Online_Talks_Teaching.md (Conference talks 2019); reference snapshot of old /conferences/ page (26.-28.02.2019)"
+  confidence: verified
+
+- id: "2018-10-17-azure-meetup-azure-devops"
+  date: "2018-10-17"
+  event: "Azure Meetup Stuttgart"
+  city: "Stuttgart"
+  country: "Germany"
+  online: false
+  type: meetup
+  title: "Azure DevOps"
+  language: de
+  co_speakers: ["Benjamin Abt"]
+  source: "reference snapshot of old /conferences/ page (17.10.2018, introduction to Azure DevOps); Online_Talks_Teaching.md (Conference talks 2018)"
+  confidence: self-reported
+
+- id: "2018-10-pm-forum-human-centered-devops"
+  date: "2018-10"
+  event_dates: "2018-10-23/2018-10-24"
+  event: "PM Forum"
+  city: "Nuremberg"
+  country: "Germany"
+  online: false
+  type: talk
+  title: "Human Centered DevOps"
+  language: de
+  source: "Publication_List.md §5 (DevOps culture, confirmed by author 2 Nov 2026); Online_Talks_Teaching.md (Conference talks 2018); reference snapshot of old /conferences/ page (23.-24.10.2018)"
+  confidence: verified
+
+- id: "2018-09-net-developerdays-continuous-delivery-with"
+  date: "2018-09"
+  event_dates: "2018-09-18/2018-09-19"
+  event: ".NET DeveloperDays 2018"
+  city: "Warsaw"
+  country: "Poland"
+  online: false
+  type: talk
+  title: "Continuous Delivery with FeatureFlags"
+  language: en
+  source: "reference snapshot of old /conferences/ page (18.-19.09.2018); Online_Talks_Teaching.md (Conference talks 2018)"
+  confidence: self-reported
+
+- id: "2018-09-net-developerdays-from-0-to"
+  date: "2018-09"
+  event_dates: "2018-09-18/2018-09-19"
+  event: ".NET DeveloperDays 2018"
+  city: "Warsaw"
+  country: "Poland"
+  online: false
+  type: talk
+  title: "From 0 to DevOps"
+  language: en
+  source: "reference snapshot of old /conferences/ page (18.-19.09.2018); Online_Talks_Teaching.md (Conference talks 2018)"
+  confidence: self-reported
+
+- id: "2018-06-developer-week-das-karriere-zen"
+  date: "2018-06"
+  event_dates: "2018-06-25/2018-06-28"
+  event: "Developer Week (DWX) 2018"
+  city: "Nuremberg"
+  country: "Germany"
+  online: false
+  type: talk
+  title: "Das Karriere-Zen für Softwareentwickler"
+  language: de
+  source: "reference snapshot of old /conferences/ page (25.-28.06.2018); Online_Talks_Teaching.md (Conference talks 2018)"
+  confidence: self-reported
+
+- id: "2018-06-clean-code-clean-code-is"
+  date: "2018-06"
+  event_dates: "2018-06-20/2018-06-21"
+  event: "Clean Code Days 2018"
+  city: "Munich"
+  country: "Germany"
+  online: false
+  type: talk
+  title: "Clean Code is Team Sport"
+  language: en
+  source: "reference snapshot of old /conferences/ page (20.-21.06.2018); Online_Talks_Teaching.md (Conference talks 2018)"
+  confidence: self-reported
+
+- id: "2018-04-17-azure-meetup-asp-net-core"
+  date: "2018-04-17"
+  event: "Azure Meetup Hamburg"
+  city: "Hamburg"
+  country: "Germany"
+  online: false
+  type: meetup
+  title: "ASP.NET Core Apps on Docker and Kubernetes from Code to production with VSTS"
+  language: de
+  co_speakers: ["Benjamin Abt"]
+  source: "reference snapshot of old /conferences/ page (17.04.2018; title taken from the description); Online_Talks_Teaching.md (Conference talks 2018)"
+  confidence: self-reported
+
+- id: "2017-09-basta-mainz-feature-flags-in"
+  date: "2017-09"
+  event_dates: "2017-09-25/2017-09-29"
+  event: "BASTA! Mainz 2017"
+  city: "Mainz"
+  country: "Germany"
+  online: false
+  type: talk
+  title: "Feature-Flags in der Praxis"
+  language: de
+  source: "Online_Talks_Teaching.md (Conference talks 2017); reference snapshot of old /conferences/ page (25.-29.09.2017)"
+  confidence: self-reported
+
+- id: "2017-07-04-azure-meetup-asp-net-core"
+  date: "2017-07-04"
+  event: "Azure Meetup Stuttgart"
+  city: "Stuttgart"
+  country: "Germany"
+  online: false
+  type: meetup
+  title: "ASP.NET Core Apps on Docker and Kubernetes from Code to production with VSTS"
+  language: de
+  co_speakers: ["Benjamin Abt"]
+  source: "reference snapshot of old /conferences/ page (04.07.2017; title taken from the description)"
+  confidence: self-reported
+
+- id: "2017-06-24-azure-saturday-continuous-delivery-with"
+  date: "2017-06-24"
+  event: "Azure Saturday"
+  city: "Munich"
+  country: "Germany"
+  online: false
+  type: talk
+  title: "Continuous Delivery with Feature Flags"
+  language: en
+  source: "Online_Talks_Teaching.md (Conference talks 2017); reference snapshot of old /conferences/ page (24.06.2017)"
+  confidence: self-reported
+
+- id: "2017-06-developer-week-asp-net-core"
+  date: "2017-06"
+  event_dates: "2017-06-26/2017-06-29"
+  event: "Developer Week (DWX) 2017"
+  city: "Nuremberg"
+  country: "Germany"
+  online: false
+  type: workshop
+  title: "ASP.NET Core Apps on Docker and Kubernetes from Code to production with VSTS"
+  language: de
+  co_speakers: ["Benjamin Abt"]
+  source: "reference snapshot of old /conferences/ page (26.-29.06.2017; title taken from the description); Online_Talks_Teaching.md (Conference talks 2017)"
+  confidence: self-reported
+
+- id: "2017-06-developer-week-continuous-delivery-with"
+  date: "2017-06"
+  event_dates: "2017-06-26/2017-06-29"
+  event: "Developer Week (DWX) 2017"
+  city: "Nuremberg"
+  country: "Germany"
+  online: false
+  type: talk
+  title: "Continuous Delivery with Feature Flags"
+  language: en
+  source: "Online_Talks_Teaching.md (Conference talks 2017); reference snapshot of old /conferences/ page (26.-29.06.2017)"
+  confidence: self-reported
+
+- id: "2017-06-clean-code-clean-code-und"
+  date: "2017-06"
+  event_dates: "2017-06-21/2017-06-22"
+  event: "Clean Code Days 2017"
+  city: "Munich"
+  country: "Germany"
+  online: false
+  type: talk
+  title: "Clean Code und technische Schuld"
+  language: de
+  source: "reference snapshot of old /conferences/ page (21.-22.06.2017; title taken from the session link); Online_Talks_Teaching.md (Conference talks 2017)"
+  confidence: self-reported
+
+- id: "2017-03-23-connect-it-devops-on-the"
+  date: "2017-03-23"
+  event: "connect.IT"
+  city: "Heilbronn"
+  country: "Germany"
+  online: false
+  type: talk
+  title: "DevOps on the Microsoft DevOps platform for any language and any platform"
+  language: en
+  source: "reference snapshot of old /conferences/ page (23.03.2017; title taken from the description); Online_Talks_Teaching.md (Conference talks 2017)"
+  confidence: self-reported
+
+- id: "2016-12-technical-summit-entwurf-und-bereitstellung"
+  date: "2016-12"
+  event_dates: "2016-12-06/2016-12-08"
+  event: "Technical Summit"
+  city: "Darmstadt"
+  country: "Germany"
+  online: false
+  type: talk
+  title: "Entwurf und Bereitstellung von Software für DevOps-Organisationen"
+  language: de
+  source: "reference snapshot of old /conferences/ page (06.-08.12.2016); Online_Talks_Teaching.md (talk-abstract catalogue 2016)"
+  confidence: self-reported
+
+- id: "2016-11-14-45-scrumtisch-agil-mit-devops"
+  date: "2016-11-14"
+  event: "45. ScrumTisch Stuttgart: Kanban & DevOps"
+  city: "Stuttgart"
+  country: "Germany"
+  online: false
+  type: meetup
+  title: "Agil mit DevOps – wie man kontinuierlich messbare Werte für das Unternehmen schafft"
+  language: de
+  source: "reference snapshot of old /conferences/ page (14.11.2016); Online_Talks_Teaching.md (Keynotes section: deck 8 Nov 2016)"
+  confidence: self-reported
+
+- id: "2016-11-manage-agile-der-agile-festpreis"
+  date: "2016-11"
+  event_dates: "2016-11-15/2016-11-18"
+  event: "Manage Agile"
+  city: "Berlin"
+  country: "Germany"
+  online: false
+  type: talk
+  title: "Der agile Festpreis mit Scrum und Prince2"
+  language: de
+  source: "reference snapshot of old /conferences/ page (15.-18.11.2016); Online_Talks_Teaching.md (talk-abstract catalogue 2016)"
+  confidence: self-reported
+
+- id: "2016-09-basta-mainz-entwurf-und-bereitstellung"
+  date: "2016-09"
+  event_dates: "2016-09-19/2016-09-23"
+  event: "BASTA! Mainz 2016"
+  city: "Mainz"
+  country: "Germany"
+  online: false
+  type: talk
+  title: "Entwurf und Bereitstellung von Software für DevOps-Organisationen"
+  language: de
+  source: "reference snapshot of old /conferences/ page (19.-23.09.2016); Online_Talks_Teaching.md (talk-abstract catalogue 2016)"
+  confidence: self-reported
+
+- id: "2016-06-developer-week-entwurf-und-bereitstellung"
+  date: "2016-06"
+  event_dates: "2016-06-20/2016-06-23"
+  event: "Developer Week (DWX) 2016"
+  city: "Nuremberg"
+  country: "Germany"
+  online: false
+  type: talk
+  title: "Entwurf und Bereitstellung von Software für DevOps-Organisationen"
+  language: de
+  source: "reference snapshot of old /conferences/ page (20.-23.06.2016); Online_Talks_Teaching.md (talk-abstract catalogue 2016)"
+  confidence: self-reported
+
+- id: "2016-04-13-alm-days-der-agile-festpreis"
+  date: "2016-04-13"
+  event_dates: "2016-04-13/2016-04-14"
+  event: "ALM Days 2016"
+  city: "Cologne"
+  country: "Germany"
+  online: false
+  type: talk
+  title: "Der agile Festpreis mit Scrum und Prince2"
+  language: de
+  video: "https://channel9.msdn.com/events/Visual-Studio/Alm-Days-2016/Der-agile-Festpreis-mit-Scrum-und-Prince2"
+  source: "reference snapshot of old /conferences/ page (13.-14.04.2016, recorded on Channel 9); Online_Talks_Teaching.md (talk-abstract catalogue 2016)"
+  confidence: self-reported
+
+- id: "2016-04-11-net-user-entwurf-und-bereitstellung"
+  date: "2016-04-11"
+  event: ".NET User Group Stuttgart"
+  city: "Stuttgart"
+  country: "Germany"
+  online: false
+  type: talk
+  title: "Entwurf und Bereitstellung von Software für DevOps-Organisationen"
+  language: de
+  source: "reference snapshot of old /conferences/ page (11.4.2016, first of two sessions); Online_Talks_Teaching.md (talk-abstract catalogue 2016)"
+  confidence: self-reported
+
+- id: "2016-04-11-net-user-entwicklung-von-powershell"
+  date: "2016-04-11"
+  event: ".NET User Group Stuttgart"
+  city: "Stuttgart"
+  country: "Germany"
+  online: false
+  type: talk
+  title: "Entwicklung von PowerShell im Zeitalter von DevOps"
+  language: de
+  source: "reference snapshot of old /conferences/ page (11.4.2016, second of two sessions: infrastructure as code); Online_Talks_Teaching.md (talk-abstract catalogue 2016)"
+  confidence: self-reported
+
+- id: "2016-02-02-microsoft-techtalk-alm-series-releasemanagement"
+  date: "2016-02-02"
+  event: "Microsoft TechTalk ALM Series (Channel 9)"
+  online: true
+  type: talk
+  title: "ALM Series: Releasemanagement mit Visual Studio Team Services"
+  language: de
+  video: "https://channel9.msdn.com/Blogs/TechTalk/Episode-66-ALM-Series-Releasemanagement-mit-Visual-Studio-Team-Services"
+  co_speakers: ["Daniel Meixner"]
+  source: "reference snapshot of old /conferences/ page (episode 66, released 2/2/2016; title taken from the page link); Online_Talks_Teaching.md (Conference talks 2016)"
+  confidence: self-reported
+
+- id: "2016-02-02-microsoft-techtalk-alm-series-build"
+  date: "2016-02-02"
+  event: "Microsoft TechTalk ALM Series (Channel 9)"
+  online: true
+  type: talk
+  title: "ALM Series: Build vNext aka Build in TFS 2015 und Visual Studio Team Services 2015"
+  language: de
+  video: "https://channel9.msdn.com/Blogs/TechTalk/Episode-65-ALM-Series-Build-VNext-aka-Build-in-TFS-2015-und-Visual-Studio-Team-Services-2015"
+  co_speakers: ["Daniel Meixner"]
+  source: "reference snapshot of old /conferences/ page (episode 65, released 2/2/2016; title taken from the page link); Online_Talks_Teaching.md (Conference talks 2016)"
+  confidence: self-reported
+
+- id: "2016-02-02-microsoft-techtalk-alm-series-professionelles"
+  date: "2016-02-02"
+  event: "Microsoft TechTalk ALM Series (Channel 9)"
+  online: true
+  type: talk
+  title: "ALM Series: Professionelles Entwickeln mit der Powershell"
+  language: de
+  video: "https://channel9.msdn.com/Blogs/TechTalk/Episode-64-Professionelles-Entwickeln-mit-der-Powershell"
+  co_speakers: ["Daniel Meixner"]
+  source: "reference snapshot of old /conferences/ page (episode 64, released 2/2/2016; title taken from the page link); Online_Talks_Teaching.md (Conference talks 2016)"
+  confidence: self-reported
