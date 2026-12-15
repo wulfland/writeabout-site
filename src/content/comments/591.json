@@ -1,0 +1,16 @@
+[
+  {
+    "id": 2487,
+    "parent": 0,
+    "author": "Luis",
+    "date": "2019-02-12T15:53:23+01:00",
+    "html": "<p>This is the less important plugin for Open Live Writer. There were lots of other useful plugins for WLW that nobody was interested to convert and even Open Live Writer is almost dead.<br>\nThat’s a real pity. WLW is obsolete and plugins as well, but without it I will close my 15+ years old blog for good.</p>"
+  },
+  {
+    "id": 2488,
+    "parent": 2487,
+    "author": "Mike Kaufmann",
+    "date": "2019-02-12T17:15:14+01:00",
+    "html": "<p>It’s a pity. OLW never worked stable with my blog. I now use the web editor. </p>"
+  }
+]

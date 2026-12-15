@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1059,
+    "parent": 0,
+    "author": "Develop next level PowerShell with Visual Studio and Pester | writeabout.net",
+    "date": "2016-01-02T10:33:58+00:00",
+    "html": "<p>[…] Part 3: Run your Pester tests in a VSTS build […]</p>"
+  },
+  {
+    "id": 1060,
+    "parent": 0,
+    "author": "Use Pester to author your PowerShell scripts | writeabout.net",
+    "date": "2016-01-02T10:35:47+00:00",
+    "html": "<p>[…] Part 3: Run your Pester tests in a VSTS build […]</p>"
+  },
+  {
+    "id": 1339,
+    "parent": 0,
+    "author": "wordpressuser",
+    "date": "2016-08-16T07:03:14+00:00",
+    "html": "<p>Thanks Kaufmann really helped me</p>"
+  },
+  {
+    "id": 1380,
+    "parent": 0,
+    "author": "Visual Studio Online (VSO) &#8211; Powershell \\ Pester \\ Invoke-ScriptAnalyzer &#8211; Hosted Build Agent &#8211; Ben Taylor",
+    "date": "2016-09-26T16:13:53+00:00",
+    "html": "<p>[…] used this great blog post (<a href=\"/2016/01/02/run-pester-tests-in-github-with-vsts-vso-build-badge/\" rel=\"nofollow ugc\">https://writeabout.net/2016/01/02/run-pester-tests-in-github-with-vsts-vso-build-badge/</a>) to get Pester running in a Visual Studio Online hosted build […]</p>"
+  },
+  {
+    "id": 1381,
+    "parent": 0,
+    "author": "Ben Taylor (@bentaylorwork)",
+    "date": "2016-09-26T16:22:47+00:00",
+    "html": "<p>Hi,</p>\n<p>Thanks for great article, it saved me a lot of time.</p>\n<p>I got PSScriptAnalyzer running through Pester in a VSO hosted build agent. See link below.</p>\n<p><a href=\"http://bentaylor.work/2016/09/visual-studio-online-vso-powershell-pester-invoke-scriptanalyzer-hosted-build-agent/\" rel=\"nofollow ugc\">http://bentaylor.work/2016/09/visual-studio-online-vso-powershell-pester-invoke-scriptanalyzer-hosted-build-agent/</a></p>\n<p>Thanks</p>\n<p>Ben</p>"
+  },
+  {
+    "id": 1382,
+    "parent": 1381,
+    "author": "Mike Kaufmann",
+    "date": "2016-09-26T18:31:25+00:00",
+    "html": "<p>Hi Ben. </p>\n<p>Good job. Thanks for the ping back!</p>\n<p>Mike</p>"
+  }
+]

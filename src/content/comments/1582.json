@@ -1,0 +1,16 @@
+[
+  {
+    "id": 2068,
+    "parent": 0,
+    "author": "Everything About Git Branching, Repo&#8217;s and DevOps Engineering Practices &#8211; mariuszdotnet &#9729;",
+    "date": "2018-05-18T18:43:37+01:00",
+    "html": "<p>[…] Git Branching Guidance for DevOps Teams […]</p>"
+  },
+  {
+    "id": 5456,
+    "parent": 0,
+    "author": "Git Branching Strategies For Your Team – How To Choose The Best?",
+    "date": "2020-12-03T20:33:51+01:00",
+    "html": "<p>[…] weigh in. Mike Kaufman, a Microsoft Regional Director, MVP and VP of Consulting Services for CGI discusses branching strategies for DevOps in detail. He […]</p>"
+  }
+]

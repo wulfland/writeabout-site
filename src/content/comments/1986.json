@@ -1,0 +1,9 @@
+[
+  {
+    "id": 6799,
+    "parent": 0,
+    "author": "jorlando4",
+    "date": "2022-02-19T01:57:03+01:00",
+    "html": "<p>Awesome writeup, thanks for taking the time to put this together!</p>\n<p>PS. If you haven’t already, you should check out Helm, might make managing variable substitutions a bit easier compared to envsubst 🙂</p>"
+  }
+]

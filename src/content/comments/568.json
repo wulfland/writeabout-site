@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1024,
+    "parent": 0,
+    "author": "Roman Rozinov",
+    "date": "2015-12-28T21:13:04+00:00",
+    "html": "<p>Really like what you have done with this library. I was wondering if you are planning to elaborate on how to use it in a bit more detail.  I commonly find that i need to extend the emulation of the SPSite/SPWeb/SPWebApplication objects, but there is no easy way to plug in to “Simulated API” method structure.  It’d be great to see some more examples.</p>"
+  },
+  {
+    "id": 1036,
+    "parent": 1024,
+    "author": "mkaufmannblog",
+    "date": "2015-12-31T15:19:03+00:00",
+    "html": "<p>Sorry for the late response. Everything that is not simulated by the API can be faked by using normal “Shims”. Are you familiar with Microsoft Fakes Framework? Look up in MSDN to which type or subtype the property or method that you want to fake belongs. Make sure it is in you fake file in Fakes/.fake. Create an instance of the shim and pass in the current object (like in <a href=\"/2014/06/21/spemulators-auf-nuget-verfgbar/\" rel=\"nofollow ugc\">http://writeabout.net/2014/06/21/spemulators-auf-nuget-verfgbar/</a> new ShimSPWebApplication(_context.Site.WebApplication){ MethodToFake = (p) =&gt; {… }};). If you do this over and over for the same method, then let me know and I will extend the API for that. If you need any further assistance let me know.</p>"
+  }
+]

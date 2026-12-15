@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1253,
+    "parent": 0,
+    "author": "Integrate SonarQube in your TFS or VSTS Build | writeabout.net",
+    "date": "2016-04-26T16:48:17+00:00",
+    "html": "<p>[…] in your Visual Studio CI process. If you don’t have a SonarQube instance running you can set up one in Azure in nearly no […]</p>"
+  },
+  {
+    "id": 1267,
+    "parent": 0,
+    "author": "Alexis",
+    "date": "2016-05-17T20:40:55+00:00",
+    "html": "<p>Great article! Just a suggestion, windows account must have required right on the folder otherwise the service is not starting</p>"
+  },
+  {
+    "id": 1269,
+    "parent": 1267,
+    "author": "Mike Kaufmann",
+    "date": "2016-05-18T07:34:47+00:00",
+    "html": "<p>Yes. I should have mentioned that I used the admin account. Thanks for your feedback and for pointing this out. </p>"
+  },
+  {
+    "id": 2077,
+    "parent": 0,
+    "author": "Tom Atwood",
+    "date": "2018-06-08T00:08:54+01:00",
+    "html": "<p>You set up a SonarQube service without securing it with HTTPS?</p>"
+  },
+  {
+    "id": 2079,
+    "parent": 2077,
+    "author": "Mike Kaufmann",
+    "date": "2018-06-08T09:13:53+01:00",
+    "html": "<p>For trainings and demos yes. For real projects we now use sonarcloud.io. But yes – I should have mentioned that. Do you have a good source that I can link to?</p>"
+  }
+]

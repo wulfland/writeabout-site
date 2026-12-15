@@ -1,0 +1,378 @@
+{
+  "posts": 144,
+  "commentFiles": 63,
+  "comments": 368,
+  "commentsSkipped": 1,
+  "uploadsReferenced": 809,
+  "uploadsCopied": 800,
+  "unknownLanguages": [],
+  "remoteImages": [
+    {
+      "post": "alm-days-2016-in-kln",
+      "url": "https://alm-days.de/assets/img/sponsor/alegri-logo.jpg"
+    },
+    {
+      "post": "myflow-a-successful-git-branching-model-for-devops-teams",
+      "url": "https://user-images.githubusercontent.com/5276337/136526942-2b6ebb28-bbe8-46df-84b3-ba02f76cbeb1.png"
+    },
+    {
+      "post": "releasing-github-npm-packages",
+      "url": "https://user-images.githubusercontent.com/5276337/136522864-04c1a503-d647-41f9-bd7e-1670170cdf2b.png"
+    },
+    {
+      "post": "releasing-github-npm-packages",
+      "url": "https://user-images.githubusercontent.com/5276337/136526942-2b6ebb28-bbe8-46df-84b3-ba02f76cbeb1.png"
+    },
+    {
+      "post": "releasing-github-npm-packages",
+      "url": "https://user-images.githubusercontent.com/5276337/136528558-b9283c83-4e9a-4320-b7b0-2bc7601174a6.png"
+    },
+    {
+      "post": "releasing-github-npm-packages",
+      "url": "https://user-images.githubusercontent.com/5276337/136528589-a25eed4f-6381-4b6d-b4c7-8e28ebc05a08.png"
+    },
+    {
+      "post": "unraveling-github-actions-runner-controller-a-developers-journey-with-terraform-and-kubernetes",
+      "url": "https://user-images.githubusercontent.com/53718047/183928236-ddf72c15-1d11-4304-ad6f-0a0ff251ca55.jpg"
+    }
+  ],
+  "missingImages": [],
+  "unknownShortcodes": [],
+  "unknownMarkup": {},
+  "emptyAltPosts": {
+    "tfs-2010-teambuild-fur-sharepoint-und-silverlight-projekte": 3,
+    "code-analysis-dictionary": 1,
+    "upgrade-mcpd-sharepoint-developer2010-to-mcsd-sharepoint-apps": 1,
+    "mcsd-is-back": 3,
+    "error-handling-part-4-fehlerbehandlung-auf-anwendungsebene": 1,
+    "error-handling-part-3-guidelines-nach-david-abrahams": 3,
+    "geloschte-dateien-in-team-explorer-anzeigen": 1,
+    "keine-angst-vor-dem-mergen": 9,
+    "error-handling-part-2-eigene-ausnahmen-werfen": 5,
+    "error-handling-part-1-grundlagen-bei-der-fehlerbehandlung": 6,
+    "private-full-trust-proxy": 1,
+    "system-object-tostring": 2,
+    "ifendif-vs-conditionalattribut": 2,
+    "cast-vs-asis-operator": 3,
+    "konstante-werte-const-vs-readonly": 2,
+    "ausgecheckte-gelockte-dateien-von-anderen-usern-im-tfs": 1,
+    "modeling-requirements-and-software-architecture-in-visual-studio-2010": 18,
+    "geschnitten-oder-am-stuck": 5,
+    "wichtiger-als-qualitat": 1,
+    "spemulators-available-on-nuget": 3,
+    "use-pull-request-decoration-in-azure-devops-with-sonarcloud": 6,
+    "net-core-code-coverage-done-right": 4,
+    "time-to-say-goodbye": 2,
+    "x509-certificate-signed-by-unknown-authority": 3,
+    "containerized-development-environments-with-docker-and-visual-studio-code": 3,
+    "there-is-a-security-issue-and-here-is-how-to-fix-it": 2,
+    "git-special-in-javamagazin-2-2021": 2,
+    "myflow-a-successful-git-branching-model-for-devops-teams": 2,
+    "releasing-github-npm-packages": 4,
+    "deploy-to-aws-ecs-using-github-actions": 2,
+    "deploy-to-google-kubernetes-engine-using-github-actions": 2,
+    "ndc-porto-2022": 1,
+    "should-you-require-all-developers-to-sign-all-local-commits": 1,
+    "devopscon-berlin-github-bootcamp-workshop": 1,
+    "developer-week-dwx-nuremberg": 1,
+    "speaking-at-kcdc": 2,
+    "accelerate-devops-what-i-learned-writing-a-book-about-github": 1,
+    "speaking-at-ndc-london": 1,
+    "integrating-sonarcloud-with-azure-devops": 16,
+    "elevate-your-git-security-signing-github-commits-with-1password-in-windows-wsl-and-containers": 14,
+    "effortless-github-account-management-mastering-ssh-agents-in-windows-wsl-and-containers": 4,
+    "unraveling-github-actions-runner-controller-a-developers-journey-with-terraform-and-kubernetes": 2,
+    "stop-counting-keystrokes-why-ai-isnt-making-developers-more-productive-yet-and-how-to-fix-your-measurement": 2
+  },
+  "emptyAltTotal": 149,
+  "droppedBlocks": {
+    "script": 48,
+    ".wp-block-post-author": 4
+  },
+  "internalUnmapped": [],
+  "germanPosts": [
+    {
+      "slug": "tfs-2010-teambuild-fur-sharepoint-und-silverlight-projekte",
+      "url": "http://writeabout.net/2011/11/21/tfs-2010-teambuild-fur-sharepoint-und-silverlight-projekte/",
+      "de": 132,
+      "en": 18
+    },
+    {
+      "slug": "code-analysis-dictionary",
+      "url": "http://writeabout.net/2011/12/02/code-analysis-dictionary/",
+      "de": 22,
+      "en": 9
+    },
+    {
+      "slug": "sandboxed-solutions-und-propertybags",
+      "url": "http://writeabout.net/2011/12/08/sandboxed-solutions-und-propertybags/",
+      "de": 30,
+      "en": 1
+    },
+    {
+      "slug": "entwickler-sind-die-schlechtesten-tester",
+      "url": "http://writeabout.net/2013/05/14/entwickler-sind-die-schlechtesten-tester/",
+      "de": 234,
+      "en": 13
+    },
+    {
+      "slug": "upgrade-mcpd-sharepoint-developer2010-to-mcsd-sharepoint-apps",
+      "url": "http://writeabout.net/2013/03/06/upgrade-mcpd-sharepoint-developer2010-to-mcsd-sharepoint-apps/",
+      "de": 19,
+      "en": 1
+    },
+    {
+      "slug": "internalsvisibleto-attribut",
+      "url": "http://writeabout.net/2013/01/17/internalsvisibleto-attribut/",
+      "de": 26,
+      "en": 2
+    },
+    {
+      "slug": "artikel-uber-tdd-mit-sharepoint-2010-in-dotnetpro",
+      "url": "http://writeabout.net/2012/12/17/artikel-uber-tdd-mit-sharepoint-2010-in-dotnetpro/",
+      "de": 7,
+      "en": 2
+    },
+    {
+      "slug": "posten-von-source-code-snippts-in-html-visual-studio-2010",
+      "url": "http://writeabout.net/2012/12/13/posten-von-source-code-snippts-in-html-visual-studio-2010/",
+      "de": 31,
+      "en": 7
+    },
+    {
+      "slug": "error-handling-part-4-fehlerbehandlung-auf-anwendungsebene",
+      "url": "http://writeabout.net/2012/12/12/error-handling-part-4-fehlerbehandlung-auf-anwendungsebene/",
+      "de": 323,
+      "en": 16
+    },
+    {
+      "slug": "error-handling-part-3-guidelines-nach-david-abrahams",
+      "url": "http://writeabout.net/2012/11/23/error-handling-part-3-guidelines-nach-david-abrahams/",
+      "de": 154,
+      "en": 12
+    },
+    {
+      "slug": "argument-validation",
+      "url": "http://writeabout.net/2012/11/23/argument-validation/",
+      "de": 127,
+      "en": 13
+    },
+    {
+      "slug": "geloschte-dateien-in-team-explorer-anzeigen",
+      "url": "http://writeabout.net/2012/11/22/geloschte-dateien-in-team-explorer-anzeigen/",
+      "de": 12,
+      "en": 2
+    },
+    {
+      "slug": "keine-angst-vor-dem-mergen",
+      "url": "http://writeabout.net/2012/11/20/keine-angst-vor-dem-mergen/",
+      "de": 119,
+      "en": 5
+    },
+    {
+      "slug": "error-handling-part-2-eigene-ausnahmen-werfen",
+      "url": "http://writeabout.net/2012/11/11/error-handling-part-2-eigene-ausnahmen-werfen/",
+      "de": 246,
+      "en": 51
+    },
+    {
+      "slug": "error-handling-part-1-grundlagen-bei-der-fehlerbehandlung",
+      "url": "http://writeabout.net/2012/11/15/error-handling-part-1-grundlagen-bei-der-fehlerbehandlung/",
+      "de": 240,
+      "en": 17
+    },
+    {
+      "slug": "sharepoint-listen-mit-cutsomschema-und-lokalisierung",
+      "url": "http://writeabout.net/2013/01/31/sharepoint-listen-mit-cutsomschema-und-lokalisierung/",
+      "de": 35,
+      "en": 2
+    },
+    {
+      "slug": "system-object-tostring",
+      "url": "http://writeabout.net/2012/10/17/system-object-tostring/",
+      "de": 66,
+      "en": 6
+    },
+    {
+      "slug": "boxing-and-unboxing",
+      "url": "http://writeabout.net/2012/09/26/boxing-and-unboxing/",
+      "de": 50,
+      "en": 9
+    },
+    {
+      "slug": "ifendif-vs-conditionalattribut",
+      "url": "http://writeabout.net/2012/09/17/ifendif-vs-conditionalattribut/",
+      "de": 67,
+      "en": 10
+    },
+    {
+      "slug": "cast-vs-asis-operator",
+      "url": "http://writeabout.net/2012/09/12/cast-vs-asis-operator/",
+      "de": 123,
+      "en": 20
+    },
+    {
+      "slug": "konstante-werte-const-vs-readonly",
+      "url": "http://writeabout.net/2012/09/10/konstante-werte-const-vs-readonly/",
+      "de": 111,
+      "en": 7
+    },
+    {
+      "slug": "ausgecheckte-gelockte-dateien-von-anderen-usern-im-tfs",
+      "url": "http://writeabout.net/2012/09/05/ausgecheckte-gelockte-dateien-von-anderen-usern-im-tfs/",
+      "de": 24,
+      "en": 1
+    },
+    {
+      "slug": "geschnitten-oder-am-stuck",
+      "url": "http://writeabout.net/2013/06/18/geschnitten-oder-am-stuck/",
+      "de": 302,
+      "en": 44
+    },
+    {
+      "slug": "wichtiger-als-qualitat",
+      "url": "http://writeabout.net/2013/06/24/wichtiger-als-qualitat/",
+      "de": 137,
+      "en": 16
+    },
+    {
+      "slug": "visual-studio-2012-update-3-erhaltlich",
+      "url": "http://writeabout.net/2013/06/28/visual-studio-2012-update-3-erhaltlich/",
+      "de": 2,
+      "en": 0
+    },
+    {
+      "slug": "artikel-uber-tdd-mit-sharepoint-in-dotnetpro",
+      "url": "http://writeabout.net/2013/08/13/artikel-uber-tdd-mit-sharepoint-in-dotnetpro/",
+      "de": 7,
+      "en": 2
+    },
+    {
+      "slug": "fluent-assertions",
+      "url": "http://writeabout.net/2013/08/27/fluent-assertions/",
+      "de": 153,
+      "en": 12
+    },
+    {
+      "slug": "strukturelle-integritt",
+      "url": "http://writeabout.net/2013/09/01/strukturelle-integritt/",
+      "de": 236,
+      "en": 37
+    },
+    {
+      "slug": "dependency-inversion-principle-dip-und-dependency-injection-di-in-c-net",
+      "url": "http://writeabout.net/2013/10/07/dependency-inversion-principle-dip-und-dependency-injection-di-in-c-net/",
+      "de": 452,
+      "en": 35
+    },
+    {
+      "slug": "codegenerierung-aus-modeling-projects-part-1",
+      "url": "http://writeabout.net/2013/09/18/codegenerierung-aus-modeling-projects-part-1/",
+      "de": 107,
+      "en": 5
+    },
+    {
+      "slug": "codegenerierung-aus-modeling-projects-part-2",
+      "url": "http://writeabout.net/2013/09/20/codegenerierung-aus-modeling-projects-part-2/",
+      "de": 142,
+      "en": 12
+    },
+    {
+      "slug": "codegenerierung-aus-modeling-projects-part-3",
+      "url": "http://writeabout.net/2013/09/23/codegenerierung-aus-modeling-projects-part-3/",
+      "de": 189,
+      "en": 14
+    },
+    {
+      "slug": "multitasking-mit-visual-studio-2013-mywork",
+      "url": "http://writeabout.net/2013/10/30/multitasking-mit-visual-studio-2013-mywork/",
+      "de": 192,
+      "en": 30
+    },
+    {
+      "slug": "code-lens-und-peek-definitions-in-visual-studio-2013",
+      "url": "http://writeabout.net/2013/11/08/code-lens-und-peek-definitions-in-visual-studio-2013/",
+      "de": 251,
+      "en": 18
+    },
+    {
+      "slug": "eigene-webservices-in-sharepoint-2010-und-2013-deep-dive",
+      "url": "http://writeabout.net/2013/12/04/eigene-webservices-in-sharepoint-2010-und-2013-deep-dive/",
+      "de": 414,
+      "en": 29
+    },
+    {
+      "slug": "der-scrum-reifegrad-und-der-agile-festpreis",
+      "url": "http://writeabout.net/2014/02/18/der-scrum-reifegrad-und-der-agile-festpreis/",
+      "de": 597,
+      "en": 43
+    },
+    {
+      "slug": "fosl-not-an-infopath-replacement-but-another-way-of-creating-forms",
+      "url": "http://writeabout.net/2014/03/05/fosl-not-an-infopath-replacement-but-another-way-of-creating-forms/",
+      "de": 13,
+      "en": 7
+    },
+    {
+      "slug": "agile-entwicklung-mit-tfs-2013-und-der-scrum-prozessvorlage-part-1",
+      "url": "http://writeabout.net/2014/03/24/agile-entwicklung-mit-tfs-2013-und-der-scrum-prozessvorlage-part-1/",
+      "de": 431,
+      "en": 26
+    },
+    {
+      "slug": "import-von-profilbildern-aus-einem-fileshare-direkt-in-den-sharepoint",
+      "url": "http://writeabout.net/2014/05/23/import-von-profilbildern-aus-einem-fileshare-direkt-in-den-sharepoint/",
+      "de": 103,
+      "en": 18
+    },
+    {
+      "slug": "spemulators-auf-nuget-verfgbar",
+      "url": "http://writeabout.net/2014/06/21/spemulators-auf-nuget-verfgbar/",
+      "de": 257,
+      "en": 11
+    },
+    {
+      "slug": "gartner-sieht-microsoft-als-einen-der-top-leader-bei-software-testing",
+      "url": "http://writeabout.net/2014/09/11/gartner-sieht-microsoft-als-einen-der-top-leader-bei-software-testing/",
+      "de": 11,
+      "en": 1
+    },
+    {
+      "slug": "alm-days-2016-in-kln",
+      "url": "http://writeabout.net/2016/03/11/alm-days-2016-in-kln/",
+      "de": 55,
+      "en": 4
+    },
+    {
+      "slug": "der-agile-festpreis-mit-scrum-und-prince2",
+      "url": "http://writeabout.net/2016/03/11/der-agile-festpreis-mit-scrum-und-prince2/",
+      "de": 60,
+      "en": 3
+    },
+    {
+      "slug": "nchstes-treffen-der-net-user-group-stuttgart",
+      "url": "http://writeabout.net/2016/04/03/nchstes-treffen-der-net-user-group-stuttgart/",
+      "de": 65,
+      "en": 9
+    },
+    {
+      "slug": "der-agile-festpreis-mit-scrum-und-prince2-2",
+      "url": "http://writeabout.net/2016/05/04/der-agile-festpreis-mit-scrum-und-prince2-2/",
+      "de": 20,
+      "en": 0
+    },
+    {
+      "slug": "alm-days-meet-technical-summit",
+      "url": "http://writeabout.net/2016/09/19/alm-days-meet-technical-summit/",
+      "de": 48,
+      "en": 6
+    },
+    {
+      "slug": "git-fur-dummies-verfugbar",
+      "url": "http://writeabout.net/2021/01/28/git-fur-dummies-verfugbar/",
+      "de": 22,
+      "en": 0
+    }
+  ],
+  "notes": []
+}

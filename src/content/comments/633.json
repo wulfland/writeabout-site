@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1054,
+    "parent": 0,
+    "author": "Develop next level PowerShell with Visual Studio and Pester | writeabout.net",
+    "date": "2016-01-02T09:22:19+00:00",
+    "html": "<p>[…] Part 2: Use Pester to author your PowerShell scripts using TDD/BDD […]</p>"
+  },
+  {
+    "id": 1058,
+    "parent": 0,
+    "author": "Run you Pester tests from GitHub in a VSTS/VSO build | writeabout.net",
+    "date": "2016-01-02T10:24:08+00:00",
+    "html": "<p>[…] Part 2: Use Pester to author your PowerShell scripts using TDD/BDD […]</p>"
+  },
+  {
+    "id": 1193,
+    "parent": 0,
+    "author": "Run your Pester tests from GitHub in a VSTS/VSO build | writeabout.net",
+    "date": "2016-02-23T10:47:12+00:00",
+    "html": "<p>[…] Part 2: Use Pester to author your PowerShell scripts using TDD/BDD […]</p>"
+  },
+  {
+    "id": 1455,
+    "parent": 0,
+    "author": "Mike Kaufmann",
+    "date": "2016-12-07T13:26:41+01:00",
+    "html": "<p>Nice introduction from PowerShell-District: <a href=\"http://powershelldistrict.com/pester-in-3-blog-posts-install-pester/\" rel=\"nofollow ugc\">http://powershelldistrict.com/pester-in-3-blog-posts-install-pester/</a></p>"
+  }
+]

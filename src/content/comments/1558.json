@@ -1,0 +1,16 @@
+[
+  {
+    "id": 2076,
+    "parent": 0,
+    "author": "campbellpeter",
+    "date": "2018-06-07T16:28:15+01:00",
+    "html": "<p>I would add Code Complete by Steve McConnell to the every developer must read list. He overlaps with Uncle Bob’s Clean Code, but has lots of really useful advice for new and old developers.</p>"
+  },
+  {
+    "id": 2078,
+    "parent": 2076,
+    "author": "Mike Kaufmann",
+    "date": "2018-06-08T09:10:21+01:00",
+    "html": "<p>I will add that to my personal list 🙂 Haven’t read ot yet.</p>"
+  }
+]

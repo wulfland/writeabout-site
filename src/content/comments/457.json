@@ -1,0 +1,37 @@
+[
+  {
+    "id": 226,
+    "parent": 0,
+    "author": "Pawel",
+    "date": "2014-09-17T13:54:53+00:00",
+    "html": "<p>Hi,</p>\n<p>Unfortunately it’s not working on Visual Studio 2013 Premium (it should, because Fakes are supported in this version).</p>\n<p>In tools/init.ps1 you should change:<br>\nif ($BuildNumber -ge “60315”){<br>\nto:<br>\nif ($BuildNumber -ge “60315” -or $DTE.Version -ge “12”){</p>\n<p>I would be thankful for upgrade of NuGet package.</p>\n<p>Regards,<br>\nPawel.</p>"
+  },
+  {
+    "id": 227,
+    "parent": 0,
+    "author": "Pawel",
+    "date": "2014-09-17T14:55:46+00:00",
+    "html": "<p>There is bug there too:<br>\nif (-not ($DTE.Edition -eq “Premium”) -or ($DTE.Edition -eq “Ultimate”)){<br>\nShould be:<br>\nif (-not (($DTE.Edition -eq “Premium”) -or ($DTE.Edition -eq “Ultimate”))){</p>"
+  },
+  {
+    "id": 228,
+    "parent": 227,
+    "author": "mkaufmannblog",
+    "date": "2014-09-17T16:19:18+00:00",
+    "html": "<p>I applied you changes and uploaded a new nuget package (1.1.0.1-pre). Please let me know if this works with you editions, so that I can create and publish a stable Version.  I can’t really test it since I have only installed Ultimate on all my machines…</p>"
+  },
+  {
+    "id": 229,
+    "parent": 228,
+    "author": "Pawel",
+    "date": "2014-09-17T16:59:53+00:00",
+    "html": "<p>Now it works with Visual Studio 2013 Premium. Thanks for fast reaction. 🙂</p>"
+  },
+  {
+    "id": 230,
+    "parent": 229,
+    "author": "mkaufmannblog",
+    "date": "2014-09-18T06:31:54+00:00",
+    "html": "<p>You’re welcome. Thanks for the help and feedback 🙂</p>"
+  }
+]

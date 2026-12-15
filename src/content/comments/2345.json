@@ -1,0 +1,44 @@
+[
+  {
+    "id": 9263,
+    "parent": 0,
+    "author": "Hema",
+    "date": "2023-08-08T06:31:30+01:00",
+    "html": "<p>Is there a way to fail build pipeline if the Sonar cloud quality gate fails?</p>"
+  },
+  {
+    "id": 9264,
+    "parent": 0,
+    "author": "Michael (Mike) Kaufmann",
+    "date": "2023-08-08T07:27:57+01:00",
+    "html": "<p>I think the better way is to add the Quality Gate as a required Status Check to the branch policy like explained in the post. You could fail the pipeline using the API  (see <a href=\"/2018/09/25/fail-your-azure-devops-pipeline-if-sonarqube-quality-gate-fails/\" rel=\"nofollow ugc\">https://writeabout.net/2018/09/25/fail-your-azure-devops-pipeline-if-sonarqube-quality-gate-fails/</a>) – but I think the better approach is pull request decoration and policies.</p>"
+  },
+  {
+    "id": 9265,
+    "parent": 9263,
+    "author": "Marius Boden",
+    "date": "2023-08-08T08:09:26+01:00",
+    "html": "<p>There are also extensions that might achieve what you want, for example the SonarCloud build breaker (see <a href=\"https://marketplace.visualstudio.com/items?itemName=SimondeLang.sonarcloud-buildbreaker\" rel=\"nofollow ugc\">https://marketplace.visualstudio.com/items?itemName=SimondeLang.sonarcloud-buildbreaker</a>). But as Michael mentioned, best practice would be the approach using the status checks.</p>"
+  },
+  {
+    "id": 9266,
+    "parent": 0,
+    "author": "Hema",
+    "date": "2023-08-08T10:17:36+01:00",
+    "html": "<p>Hi Michael/Marius,</p>\n<p>Thanks for the response.</p>\n<p>The issue I am facing is I have added sonar cloud analysis as build validation for pull requests and added Quality Gate as a required Status Check in branch policies. But When I run the build validation here quality gate is passing. When I run the build pipeline after merging the changes to the main branch, the quality gate is failing.</p>"
+  },
+  {
+    "id": 9539,
+    "parent": 0,
+    "author": "Frankwin Faber",
+    "date": "2023-10-19T11:10:20+01:00",
+    "html": "<p>Thanks for this update. Did you, by chance, found out how to show a different name for the PR decoration feedback than your own name?<br>\nI would prefer it to be “Sonarcloud” instead of my name, to see the difference with my personal comments.</p>"
+  },
+  {
+    "id": 9540,
+    "parent": 9539,
+    "author": "Marius Boden",
+    "date": "2023-10-19T11:55:34+01:00",
+    "html": "<p>Hi Frankwin,</p>\n<p>in this case you just need to replace your personal Azure DevOps PAT in SonarCloud with the one of a technical user.</p>\n<p>As the docs state:</p>\n<p>“We strongly encourage you to add a technical user to your organization, log in to SonarCloud using that technical user, and use the access token of that technical user to connect your Azure DevOps organization to SonarCloud.”</p>\n<p>See the microsoft docs (<a href=\"https://learn.microsoft.com/en-us/cli/azure/azure-cli-sp-tutorial-2\" rel=\"nofollow ugc\">https://learn.microsoft.com/en-us/cli/azure/azure-cli-sp-tutorial-2</a>) on how to create a service principal with username and password. This service principal has to be added to your organizations for sonarcloud and Azure DevOps. Afterwards you can login as the technical user and create PATs for SonarCloud and azure DevOps for that user.</p>"
+  }
+]

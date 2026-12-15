@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1978,
+    "parent": 0,
+    "author": "nere",
+    "date": "2017-12-29T22:17:48+01:00",
+    "html": "<p>please at least remove the obvious typos – otherwise good article 🙂</p>"
+  },
+  {
+    "id": 1981,
+    "parent": 1978,
+    "author": "Mike Kaufmann",
+    "date": "2017-12-31T19:20:11+01:00",
+    "html": "<p>Thanks for your feedback. I reviewed the post again and fixed some minor errors. If you find more errors please let me know and I will also fix them.</p>"
+  }
+]

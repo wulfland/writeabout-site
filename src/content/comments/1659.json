@@ -1,0 +1,170 @@
+[
+  {
+    "id": 2877,
+    "parent": 0,
+    "author": "Code Analysis with SonarCloud &#8211; Sam Learns Azure",
+    "date": "2019-06-07T18:02:35+01:00",
+    "html": "<p>[…] Integrating SonarCloud with Azure DevOps Pull Requests: <a href=\"/2019/04/18/use-pull-request-decoration-in-azure-devops-with-sonarcloud/\" rel=\"nofollow ugc\">https://writeabout.net/2019/04/18/use-pull-request-decoration-in-azure-devops-with-sonarcloud/</a> […]</p>"
+  },
+  {
+    "id": 4304,
+    "parent": 0,
+    "author": "Iván Sainz",
+    "date": "2019-12-27T16:44:41+01:00",
+    "html": "<p>Is this only possible for the master branch?</p>"
+  },
+  {
+    "id": 4305,
+    "parent": 4304,
+    "author": "Mike Kaufmann",
+    "date": "2019-12-27T17:46:30+01:00",
+    "html": "<p>No. Should work for all branches. </p>"
+  },
+  {
+    "id": 4660,
+    "parent": 0,
+    "author": "Ayan",
+    "date": "2020-04-10T06:52:47+01:00",
+    "html": "<p>If I update the code , should I have to build it again before raising the PR? If not, then how will Sonar know the static code analysis of the newly introduced code?</p>"
+  },
+  {
+    "id": 4661,
+    "parent": 4660,
+    "author": "Mike Kaufmann",
+    "date": "2020-04-10T08:03:32+01:00",
+    "html": "<p>You have to run the build that performs the analysis once on *master*, after you configure you PAT for Azure DevOps in SonarQube. After that the PR automatically triggers the build and runs the branch analysis. After the merge to master you should perform again a analysis in master. SonarQube is aware of the branches the analysis is preformed on.<br>\nDoes this answer your question?</p>"
+  },
+  {
+    "id": 5551,
+    "parent": 0,
+    "author": "Ali",
+    "date": "2020-12-10T17:34:09+01:00",
+    "html": "<p>I am not seeing the dropdown value “SonarCloud/quality gate” when added a status policy. I can see the Quality gate result on the Extensions tab on the job.<br>\nDoe any one know what I am missing?</p>"
+  },
+  {
+    "id": 5552,
+    "parent": 5551,
+    "author": "Mike Kaufmann",
+    "date": "2020-12-10T18:09:37+01:00",
+    "html": "<p>Look that you entered the PAT in SonarQube correctly and rerun the build. Then it should sho up. Sonar must send the status the first time so that you can see it as a policy.</p>"
+  },
+  {
+    "id": 5555,
+    "parent": 5552,
+    "author": "Ali",
+    "date": "2020-12-10T19:44:17+01:00",
+    "html": "<p>@Mike, Thank you for your reply. The PAT is configured correctly. I verified the PAT by making a REST call to ADO api. That works without any issue.<br>\nIn the dropdown I currently see sonar-sfdx/codecoverage ? (sonar-sfdx = project key/reponame)<br>\nDoes that mean SonarCloud already has access and push codecoverage status?<br>\nAlso note we are using ADO repos not github if that makes any difference.</p>"
+  },
+  {
+    "id": 5557,
+    "parent": 5555,
+    "author": "Mike Kaufmann",
+    "date": "2020-12-10T19:48:13+01:00",
+    "html": "<p>Looks good. I have to check if something has changed in Sonar. Does your pull request fail if the gate fails?</p>"
+  },
+  {
+    "id": 5558,
+    "parent": 0,
+    "author": "Ali",
+    "date": "2020-12-10T19:56:53+01:00",
+    "html": "<p>PR is not failing but under the extensions I can see the quality gate failed. I am using scannerMode: ‘CLI’ if that makes any difference.</p>"
+  },
+  {
+    "id": 5559,
+    "parent": 5552,
+    "author": "Ali",
+    "date": "2020-12-10T19:57:36+01:00",
+    "html": "<p>PR is not failing but under the extensions I can see the quality gate failed. I am using scannerMode: ‘CLI’ if that makes any difference.</p>"
+  },
+  {
+    "id": 5609,
+    "parent": 0,
+    "author": "crispin owuor",
+    "date": "2020-12-17T22:13:34+01:00",
+    "html": "<p>Works on SonarQube DC version too!!! great tutorial sir!!!!</p>"
+  },
+  {
+    "id": 5610,
+    "parent": 5609,
+    "author": "Mike Kaufmann",
+    "date": "2020-12-17T22:14:23+01:00",
+    "html": "<p>Thanks</p>"
+  },
+  {
+    "id": 5702,
+    "parent": 0,
+    "author": "Carlos",
+    "date": "2021-01-06T21:05:42+01:00",
+    "html": "<p>Is it possible to use pull request decoration as a boolean variable or something like that in yml code for the code of a pipeline?</p>"
+  },
+  {
+    "id": 5703,
+    "parent": 5702,
+    "author": "Mike Kaufmann",
+    "date": "2021-01-06T21:08:02+01:00",
+    "html": "<p>What do you want to achieve? I’m not really getting the question…</p>"
+  },
+  {
+    "id": 5713,
+    "parent": 5703,
+    "author": "Carlos",
+    "date": "2021-01-07T14:15:04+01:00",
+    "html": "<p>The objective is to stop the pipeline if the SonarCloud verification on the pull request fails, but to stop it at the code level, for example with a script using the information obtained from the pull request decoration.</p>"
+  },
+  {
+    "id": 5917,
+    "parent": 5558,
+    "author": "Lorenzo",
+    "date": "2021-03-11T18:36:32+01:00",
+    "html": "<p>Hi @Ali, I have exactly the same problem. Did you solve?</p>"
+  },
+  {
+    "id": 6522,
+    "parent": 0,
+    "author": "teja",
+    "date": "2021-10-18T13:29:15+01:00",
+    "html": "<p>Hi, Even I’m not able to get the  “SonarCloud/quality gate”  in the dropdown when i’m raising the PR the quality gates are failing on the sonarcloud dashboard but in the status checks its shows passed. How can I display that failed status in the PR?</p>"
+  },
+  {
+    "id": 9127,
+    "parent": 0,
+    "author": "venkateswar",
+    "date": "2023-07-06T15:56:43+01:00",
+    "html": "<p>Hi</p>\n<p>Can you please document how to inject azure pipelines task of sonarqube for node js projects. I see that we need to write the configurations of sonar.properties in root folder repository, Can you please elaborate what need to do for node js projects ?</p>\n<p>Thanks</p>"
+  },
+  {
+    "id": 9128,
+    "parent": 9127,
+    "author": "Michael (Mike) Kaufmann",
+    "date": "2023-07-06T16:19:21+01:00",
+    "html": "<p>I will try to set something up the next days.</p>"
+  },
+  {
+    "id": 9216,
+    "parent": 0,
+    "author": "Integrating SonarCloud with Azure DevOps &#8211; writeabout.net",
+    "date": "2023-08-01T07:11:34+01:00",
+    "html": "<p>[…] is working with Azure DevOps and wants to implement SonarCloud. My colleague <a href=\"/mentions/mkaufmannblog/\" rel=\"nofollow ugc\">@mkaufmannblog</a> had an article about that 4 years ago, but tools continue to evolve so here’s an update on […]</p>"
+  },
+  {
+    "id": 9217,
+    "parent": 9127,
+    "author": "Michael (Mike) Kaufmann",
+    "date": "2023-08-01T07:12:44+01:00",
+    "html": "<blockquote><p><a href=\"/2023/08/01/integrating-sonarcloud-with-azure-devops/\" rel=\"nofollow ugc\">Integrating SonarCloud with Azure DevOps</a></p></blockquote>\n<p></p>"
+  },
+  {
+    "id": 9230,
+    "parent": 0,
+    "author": "Integrating SonarCloud with Azure DevOps - Xebia | Xpirit",
+    "date": "2023-08-03T09:09:28+01:00",
+    "html": "<p>[…] working with Azure DevOps and wants to implement SonarCloud. My colleague Michael Kaufmann&nbsp;had an&nbsp;article&nbsp;about that 4 years ago, but tools continue to evolve so here’s an update on […]</p>"
+  },
+  {
+    "id": 9538,
+    "parent": 0,
+    "author": "Frankwin",
+    "date": "2023-10-19T11:02:19+01:00",
+    "html": "<p>Is it possible to show another name with the PR comments from SonarCloud? Or does it always show the name of the person that made the Project in SonarCloud?</p>"
+  }
+]

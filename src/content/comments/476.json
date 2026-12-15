@@ -1,0 +1,86 @@
+[
+  {
+    "id": 348,
+    "parent": 0,
+    "author": "Michael Piendl",
+    "date": "2015-01-11T13:23:40+00:00",
+    "html": "<p>Like the idea! Great job mike!</p>"
+  },
+  {
+    "id": 350,
+    "parent": 348,
+    "author": "mkaufmannblog",
+    "date": "2015-01-12T09:31:47+00:00",
+    "html": "<p>Thanks 🙂</p>"
+  },
+  {
+    "id": 399,
+    "parent": 0,
+    "author": "Extend xSharePointAdministration Desired State Configuration (DSC) with custom resources | writeabout.net",
+    "date": "2015-02-13T08:02:20+00:00",
+    "html": "<p>[…] got a lot of positive feedback about the DSC module xSharePointAdministration – but there was not a lot of activity in git hub. The reason might be, that developers do not use […]</p>"
+  },
+  {
+    "id": 479,
+    "parent": 0,
+    "author": "svangulick",
+    "date": "2015-03-26T15:50:51+00:00",
+    "html": "<p>Great job Mike, This seems promising. I am looking forward to look into it!</p>"
+  },
+  {
+    "id": 480,
+    "parent": 479,
+    "author": "mkaufmannblog",
+    "date": "2015-03-26T19:47:40+00:00",
+    "html": "<p>Thanks. Please contact me if you have problems getting it to work. There are some gotchas regarding permissions (like SPShellAdmin, Policies etc.)</p>"
+  },
+  {
+    "id": 481,
+    "parent": 480,
+    "author": "svangulick",
+    "date": "2015-03-26T20:26:50+00:00",
+    "html": "<p>I will 🙂 </p>"
+  },
+  {
+    "id": 505,
+    "parent": 0,
+    "author": "Ash",
+    "date": "2015-04-08T06:33:38+00:00",
+    "html": "<p>Hi Mike, We are trying to create list using ALIS_xlist, but we always get error (Exception calling “Add” with “3” argument(s): “Access is denied. (Exception from HRESULT: 0x80070005 (E_ACCESSDENIED))” it is failing at the line $web.Lists.Add($ListName,$Description,$TemplateID) . Can you please let me know what and where I am going wrong</p>"
+  },
+  {
+    "id": 506,
+    "parent": 505,
+    "author": "mkaufmannblog",
+    "date": "2015-04-08T07:13:19+00:00",
+    "html": "<p>Under which account runs your winmgm service? If it is “Local System” you have to create a policy in the web application that allows the System account full access to all sites. You also have to make local system a SPShellAdmin. For provisioning lists and items you can also use xSharePointProvisioning (<a href=\"https://github.com/wulfland/xSharePointProvisioning\" rel=\"nofollow ugc\">https://github.com/wulfland/xSharePointProvisioning</a>) DSC module. This module uses CSOM instead of SharePoint PowerShell.</p>"
+  },
+  {
+    "id": 508,
+    "parent": 506,
+    "author": "Ashwini",
+    "date": "2015-04-09T06:37:22+00:00",
+    "html": "<p>Mike, winmgmt service is run using Local System account. We tried to create a policy and give full access to System Account and made System Account as SPShellAdmin , but still we are facing the Access Denied issue. </p>\n<p>Workaround we did was we added “Everyone” as “Site Collection Administrator” and we could get the list created. </p>\n<p>Please let me know if there are any other way to get this working other than adding Everyone as site collection administrator, Also I am trying to create list items for list using the xListItem resource, but I can add only one item. Is it how it is supposed to or am I missing anything.</p>\n<p>Thanks</p>"
+  },
+  {
+    "id": 509,
+    "parent": 508,
+    "author": "mkaufmannblog",
+    "date": "2015-04-09T07:19:32+00:00",
+    "html": "<p>I’m sorry that you’re having problems getting it to work. I will write a short post on SPAdministration and security today and add some screenshots how I set up my farms with the resource.<br>\nThe issue with xListItem is from the module <a href=\"https://github.com/wulfland/xSharePointProvisioning\" rel=\"nofollow ugc\">xSharePointProvisioning  </a>right? Do you pass in credentials or do you use it without credentials? (The credentials are currently set up for O365 and you would have to change this for on premise). I’m also writing on a post for that module – but I can’t promise that I’ll get it done toda. I’ll try.</p>"
+  },
+  {
+    "id": 510,
+    "parent": 0,
+    "author": "Ash",
+    "date": "2015-04-09T08:25:43+00:00",
+    "html": "<p>Thanks Mike, I got xListItems working. I have removed credentials part from xSharePointProvisioning, it is still working may be because of Everyone group in Administrator. I am able to add more than 1 list item.</p>"
+  },
+  {
+    "id": 511,
+    "parent": 508,
+    "author": "mkaufmannblog",
+    "date": "2015-04-09T10:47:55+00:00",
+    "html": "<p>As I pointed out in my new post – I can reproduce the error on a farm here. I’m trying somethings – but I had no luck so far. I let you know, if I figure out something. Please use xSharePointProvisioning for xWeb and XList in the meantime. I’ll create a branch and change the credentials to NetWorkCredentials so that you can use an explicit account.</p>"
+  }
+]

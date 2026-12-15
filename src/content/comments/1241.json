@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1438,
+    "parent": 0,
+    "author": "fred negrete",
+    "date": "2016-11-24T05:35:29+01:00",
+    "html": "<p>Have you tried the new TFS to VSTS migration process?  We have several internal teams that want to migrate so I’m planning on use it.  Wanted to know if there was anything outside the documentation that I needed to take into consideration.</p>"
+  },
+  {
+    "id": 1439,
+    "parent": 1438,
+    "author": "Mike Kaufmann",
+    "date": "2016-11-24T07:46:07+01:00",
+    "html": "<p>The private beta was sadly only for very big companies. I played around with the tooling in the boot camp. But I really advice you to take a partner with good connections to the product group. You can do al lot of work yourself – so you don’t need too much consulting time. And you may get fundings from msft.</p>"
+  }
+]

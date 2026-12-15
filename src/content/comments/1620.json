@@ -1,0 +1,247 @@
+[
+  {
+    "id": 2223,
+    "parent": 0,
+    "author": "Oliver Friedrich",
+    "date": "2018-10-05T21:57:37+01:00",
+    "html": "<p>Thanks for sharing!</p>\n<p>Your first sentence probably was meant to start by “Right now, there’s no way…” or “Currently, there’s no way…” 😉</p>"
+  },
+  {
+    "id": 2224,
+    "parent": 2223,
+    "author": "Mike Kaufmann",
+    "date": "2018-10-05T21:02:27+01:00",
+    "html": "<p>We Germans always put comas wrong in English 🙂 </p>"
+  },
+  {
+    "id": 2282,
+    "parent": 2224,
+    "author": "Jerry Joseph",
+    "date": "2018-11-03T19:37:13+01:00",
+    "html": "<p>It is not about the comma. It should be „Right now“ instead of „Write now“.<br>\nThanks for sharing.</p>"
+  },
+  {
+    "id": 2283,
+    "parent": 0,
+    "author": "Adrian",
+    "date": "2018-11-03T21:25:56+01:00",
+    "html": "<p>Does the URL in the Powershell need to be:  <a href=\"http://alegrisource.westeurope.cloudapp.azure.com/api/qualitygates/project_status?projectKey=alegri-cockpit20\" rel=\"nofollow ugc\">http://alegrisource.westeurope.cloudapp.azure.com/api/qualitygates/project_status?projectKey=alegri-cockpit20</a> </p>\n<p>seems to be erroring at the moment if so?</p>"
+  },
+  {
+    "id": 2285,
+    "parent": 2282,
+    "author": "Mike Kaufmann",
+    "date": "2018-11-04T18:39:17+01:00",
+    "html": "<p>“Facepalm” 🙂</p>"
+  },
+  {
+    "id": 2286,
+    "parent": 2282,
+    "author": "Mike Kaufmann",
+    "date": "2018-11-04T18:39:39+01:00",
+    "html": "<p>Thanks for noticing me.</p>"
+  },
+  {
+    "id": 2287,
+    "parent": 2283,
+    "author": "Mike Kaufmann",
+    "date": "2018-11-04T18:42:24+01:00",
+    "html": "<p>You have to replace the URL with the URL of your SonarQube instance: <a href=\"https:///api/qualitygates/project_status?projectKey=\" rel=\"nofollow ugc\">https:///api/qualitygates/project_status?projectKey=</a></p>"
+  },
+  {
+    "id": 2288,
+    "parent": 2287,
+    "author": "Adrian",
+    "date": "2018-11-04T19:27:38+01:00",
+    "html": "<p>Thanks!</p>"
+  },
+  {
+    "id": 2727,
+    "parent": 0,
+    "author": "Owen Wan",
+    "date": "2019-04-18T05:24:16+01:00",
+    "html": "<p>Hi , I am using SonarCloud , do you know where I can get the api Url? Thanks</p>"
+  },
+  {
+    "id": 2728,
+    "parent": 2727,
+    "author": "Mike Kaufmann",
+    "date": "2019-04-18T07:03:35+01:00",
+    "html": "<p>You don’t need it. In SonarCoud you can use PullRequest decoration. </p>"
+  },
+  {
+    "id": 2729,
+    "parent": 2728,
+    "author": "Owen",
+    "date": "2019-04-18T07:25:18+01:00",
+    "html": "<p>Thank you, currently I am using DevOps, I want the same process as yours just change the SonarQube to SonarCloud. But I didn’t find the relevant API to get the projectStatus to validate.</p>"
+  },
+  {
+    "id": 2730,
+    "parent": 2729,
+    "author": "Mike Kaufmann",
+    "date": "2019-04-18T08:49:32+01:00",
+    "html": "<p>It’s better to use the status policy… Have you tried?</p>"
+  },
+  {
+    "id": 2731,
+    "parent": 0,
+    "author": "Use pull request decoration in Azure DevOps with SonarCloud &#8211; writeabout.net",
+    "date": "2019-04-18T15:38:37+01:00",
+    "html": "<p>[…] time ago I wrote about how to fail your Azure Pipeline, if your SonarQube quality gate fails. I often get the request how you can do the same thing with SonarCloud. But it’s much better […]</p>"
+  },
+  {
+    "id": 2732,
+    "parent": 2727,
+    "author": "Mike Kaufmann",
+    "date": "2019-04-18T15:39:23+01:00",
+    "html": "<p>Is this what you want? Or do you really want to do it the other way? <a href=\"/2019/04/18/use-pull-request-decoration-in-azure-devops-with-sonarcloud/\" rel=\"nofollow ugc\">https://writeabout.net/2019/04/18/use-pull-request-decoration-in-azure-devops-with-sonarcloud/</a></p>"
+  },
+  {
+    "id": 2781,
+    "parent": 0,
+    "author": "crispin owuor",
+    "date": "2019-05-06T08:32:15+01:00",
+    "html": "<p>Hi, great approach for Continuous Integration!!! i keep getting 401 unauthorized message, im new to powershell does someone have an idea on this?</p>"
+  },
+  {
+    "id": 2782,
+    "parent": 2781,
+    "author": "Mike Kaufmann",
+    "date": "2019-05-06T16:37:08+01:00",
+    "html": "<p>Have you tried the script directly in PowerShell? </p>"
+  },
+  {
+    "id": 2835,
+    "parent": 2782,
+    "author": "crispin owuor",
+    "date": "2019-05-22T18:26:14+01:00",
+    "html": "<p>Ive tried that, i placed the script on a remote server, and still an issue 😦  im still getting a 401 from the remote server, it seems the Uri is ok but i do not know why its not getting the quality gate,</p>"
+  },
+  {
+    "id": 2836,
+    "parent": 0,
+    "author": "crispin owuor",
+    "date": "2019-05-22T19:01:19+01:00",
+    "html": "<p>i think i got it working now, i missed a step lol ,</p>"
+  },
+  {
+    "id": 2837,
+    "parent": 2836,
+    "author": "Mike Kaufmann",
+    "date": "2019-05-22T19:06:05+01:00",
+    "html": "<p>👍 What step did you miss? </p>"
+  },
+  {
+    "id": 2838,
+    "parent": 2837,
+    "author": "crispin owuor",
+    "date": "2019-05-22T20:18:47+01:00",
+    "html": "<p>the environment variable was not set under the task properly. i had a question. how would you configure it in tfs 2018? the script seems not to fit the dialog box for the powershell task. the one above is in AzureDevOps, thats working fine 🙂</p>"
+  },
+  {
+    "id": 2839,
+    "parent": 2838,
+    "author": "Mike Kaufmann",
+    "date": "2019-05-22T20:20:53+01:00",
+    "html": "<p>If the script is too long you can add it in a file and include it in your repo…</p>"
+  },
+  {
+    "id": 2840,
+    "parent": 0,
+    "author": "crispin owuor",
+    "date": "2019-05-22T20:26:06+01:00",
+    "html": "<p>currently im using a remote server to host my script ” *.ps1 ” for TFS so the powershell script is being shared for the task but i get this error , or what arguments do i need?<br>\n WS-Management could not connect to the specified destination:xxxx.xx:5986</p>"
+  },
+  {
+    "id": 2841,
+    "parent": 2840,
+    "author": "Mike Kaufmann",
+    "date": "2019-05-22T20:27:36+01:00",
+    "html": "<p>Put the script in the repo and use the normal PowerShell task. There is no need to host the script remote – you are only calling an API…</p>"
+  },
+  {
+    "id": 2842,
+    "parent": 2841,
+    "author": "crispin owuor",
+    "date": "2019-05-22T20:35:39+01:00",
+    "html": "<p>Ah thanks, i think i over-complicated things, thanks for the explanation</p>"
+  },
+  {
+    "id": 2859,
+    "parent": 0,
+    "author": "Rubinho Santos",
+    "date": "2019-05-31T14:42:47+01:00",
+    "html": "<p>Hi Mike, great article. Thank you for sharing.</p>\n<p>I just have a question about this approach. The source code will be sent to SonarQube right? If the quality gate fails, Sonar will maintain the previous state or will mantain with the failed status?</p>\n<p>Thanks in advance.</p>"
+  },
+  {
+    "id": 2860,
+    "parent": 2859,
+    "author": "Mike Kaufmann",
+    "date": "2019-05-31T17:24:38+01:00",
+    "html": "<p>Not the source code – but the analysis results. Yes. If you want support for branches (and pull requests) you need the developer edition or go to SonarCoud. </p>"
+  },
+  {
+    "id": 2903,
+    "parent": 0,
+    "author": "crispin owuor",
+    "date": "2019-06-19T21:31:50+01:00",
+    "html": "<p>Hi Mike, quick update, improvised how to show the write-method message on the build logs and summary, but its still a work-in-progress 🙂<br>\nBuild pipeline failed<br>\n2 error(s) / 11 warning(s)<br>\n<br>\nSonarqube Quality gate failed<br>\n At C:\\BuildAgents\\DevOpsVidlyBuild\\devopsvidly\\_temp\\5246b10d-a13f-4709-984e-06<br>\n da31fb0fb9.ps1:13 char:1</p>\n<p> + throw “Sonarqube Quality gate failed”</p>\n<p> + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~</p>\n<p> + CategoryInfo : OperationStopped: (Sonarqube Quality gate failed </p>\n<p> :String) [], RuntimeException</p>\n<p> + FullyQualifiedErrorId : Sonarqube Quality gate failed</p>"
+  },
+  {
+    "id": 4039,
+    "parent": 0,
+    "author": "Azhar",
+    "date": "2019-10-16T16:20:05+01:00",
+    "html": "<p>Hi mike,<br>\nI have setup a Community Sonar Qube setup. I have analysed a project its has “E” grade for 3 of sonarway  quality gate (default one). why in sonar qube server dashboard it is showing a status of “Passed” when actually it is getting “Worsed ” grade for some metrics.?? Failing the build in Azure dev-ops build is secondary to me in this case.  First it should show that quality gates have failed.</p>"
+  },
+  {
+    "id": 4040,
+    "parent": 0,
+    "author": "azharme",
+    "date": "2019-10-16T15:20:52+01:00",
+    "html": "<p>Hi mike,<br>\nI have setup a Community Sonar Qube setup. I have analysed a project its has “E” grade for 3 of sonarway quality gate (default one). why in sonar qube server dashboard it is showing a status of “Passed” when actually it is getting “Worsed ” grade for some metrics.?? Failing the build in Azure dev-ops build is secondary to me in this case. First it should show that quality gates have failed.</p>"
+  },
+  {
+    "id": 4770,
+    "parent": 2841,
+    "author": "crispin owuor",
+    "date": "2020-05-05T14:23:19+01:00",
+    "html": "<p>Hi i was able to even go further with what you taught me, now we focus on new_security_rating to get new vulnerabilities<br>\n$security |<br>\nForEach-Object {<br>\nif ($_ -eq “new_security_rating”)<br>\n {<br>\n    $security = $_<br>\n    $status = ($result.projectStatus.conditions | where { $_.metricKey -eq $security}).status<br>\n    echo $status<br>\n    if ($status -eq “OK”)</p>"
+  },
+  {
+    "id": 4771,
+    "parent": 4770,
+    "author": "Mike Kaufmann",
+    "date": "2020-05-05T14:59:43+01:00",
+    "html": "<p>Nice</p>"
+  },
+  {
+    "id": 6309,
+    "parent": 0,
+    "author": "anandhu",
+    "date": "2021-06-30T06:09:05+01:00",
+    "html": "<p>What is this alegrisource??</p>\n<p> <a href=\"http://alegrisource.westeurope.cloudapp.azure.com/api/qualitygates/project_status?projectKey=alegri-cockpit20\" rel=\"nofollow ugc\">http://alegrisource.westeurope.cloudapp.azure.com/api/qualitygates/project_status?projectKey=alegri-cockpit20</a><br>\nThis request if failing for me</p>"
+  },
+  {
+    "id": 6310,
+    "parent": 6309,
+    "author": "Mike Kaufmann",
+    "date": "2021-06-30T07:03:50+01:00",
+    "html": "<p>That’s the url of my SonarQube server in azure. Replace it with your server.</p>"
+  },
+  {
+    "id": 6525,
+    "parent": 0,
+    "author": "Alf",
+    "date": "2021-10-19T12:00:12+01:00",
+    "html": "<p>Hello,</p>\n<p>I am getting this error:</p>\n<p>char:188<br>\n+ … Basic {0}”, $base64), $headers = @{Authorization= $basicAuth}, $resul …<br>\n+                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~<br>\nThe assignment expression is not valid. The input to an assignment operator<br>\nmust be an object that is able to accept assignments, such as a variable or a<br>\nproperty.<br>\n    + CategoryInfo          : ParserError: (:) [], ParseException<br>\n    + FullyQualifiedErrorId : InvalidLeftHandSide</p>\n<p>##[error]PowerShell exited with code ‘1’.<br>\n##[section]Finishing: PowerShell</p>\n<p>the url that i’m using is this one:</p>\n<p>$result = Invoke-RestMethod -Method Get -Uri <a href=\"http://xx.xxx.xxx.xxx/api/qualitygates/project_status?projectKey=Test\" rel=\"nofollow ugc\">http://xx.xxx.xxx.xxx/api/qualitygates/project_status?projectKey=Test</a> -Headers $headers</p>\n<p>i just modified some parts of the link but i am not sure from where i can find the real link that we are using in the powershell script.</p>"
+  },
+  {
+    "id": 9543,
+    "parent": 0,
+    "author": "Mohammad",
+    "date": "2023-12-12T10:06:10+01:00",
+    "html": "<p>will this work with community edition ?</p>"
+  }
+]

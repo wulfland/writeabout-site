@@ -1,0 +1,9 @@
+[
+  {
+    "id": 1357,
+    "parent": 0,
+    "author": "Restore your nuget packages on build server | writeabout.net",
+    "date": "2016-09-02T09:03:39+00:00",
+    "html": "<p>[…] time ago I wrote about how you can manage your dependencies with nuget. What I left out is how you configure Visual Studio to not check in the packages but to restore […]</p>"
+  }
+]

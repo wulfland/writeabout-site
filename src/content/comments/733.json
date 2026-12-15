@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1179,
+    "parent": 0,
+    "author": "Joseph Van Wagner",
+    "date": "2016-02-16T20:31:10+00:00",
+    "html": "<p>I would like to know how to do with with a SharePoint hosted app. (Automate the deployment of the SharePoint hosted app)</p>"
+  },
+  {
+    "id": 1180,
+    "parent": 1179,
+    "author": "mkaufmannblog",
+    "date": "2016-02-17T10:07:22+00:00",
+    "html": "<p>To build the package you just need to add /p:IsPublishing=True<br>\nTo deploy the app you have to enable side loading:<br>\n<code><br>\nfunction Install-App($clientContext, $appPackage)<br>\n{<br>\n    $appName = [System.IO.Path]::GetFileNameWithoutExtension($appPackage)<br>\n    $web = $clientContext.Web</code></p><code>\n<p>    Write-Verbose \"Start to install app $appName...\"</p>\n<p>    $productId = Get-ProductId $appPackage<br>\n    if (!$productId)<br>\n    {<br>\n        Write-Error \"Cannot find product Id of app $appName.\"<br>\n        return<br>\n    }</p>\n<p>    # Try to uninstall any existing app instances first.<br>\n    Uninstall-App $clientContext $productId</p>\n<p>    Write-Verbose \"Installing app $appName...\"<br>\n    $appInstance = $web.LoadAndInstallAppInSpecifiedLocale(([System.IO.FileInfo]$appPackage).OpenRead(), $web.Language)<br>\n    $clientContext.Load($appInstance)<br>\n    $clientContext.ExecuteQuery()</p>\n<p>    $appInstance = WaitForAppOperationComplete $clientContext $appInstance.Id</p>\n<p>    if (!$appInstance -Or $appInstance.Status -ne [Microsoft.SharePoint.Client.AppInstanceStatus]::Installed)<br>\n    {<br>\n        if ($appInstance -And $appInstance.Id)<br>\n        {<br>\n            Write-Error \"App installation failed. To check app details, go to '$($web.Url.TrimEnd('/'))/_layouts/15/AppMonitoringDetails.aspx?AppInstanceId=$($appInstance.Id)'.\"<br>\n        }</p>\n</code><p><code>        throw \"App installation failed.\"<br>\n    }<br>\n}<br>\n</code></p>"
+  },
+  {
+    "id": 1181,
+    "parent": 1179,
+    "author": "mkaufmannblog",
+    "date": "2016-02-17T10:23:27+00:00",
+    "html": "<p>Here is a full script to deploy an app: <a href=\"https://github.com/wulfland/ScriptRepository/blob/master/Apps/Apps/Install-SPAddIn/Install-SPAddIn.ps1\" rel=\"nofollow ugc\">https://github.com/wulfland/ScriptRepository/blob/master/Apps/Apps/Install-SPAddIn/Install-SPAddIn.ps1</a><br>\nI also have scripts to trust the app using ie Automation. If your intrested, then let me know. But ie automation is pretty fragile. It’s to easy to get it running.</p>"
+  },
+  {
+    "id": 1220,
+    "parent": 0,
+    "author": "How to deploy SharePoint Apps with VSTS Release Management | writeabout.net",
+    "date": "2016-03-23T17:03:30+00:00",
+    "html": "<p>[…] /p:PublishProfile=Package. This will result in two packages getting created. I’ve already written about that. To make sure the correct package is published you can force it to go to the staging directory with […]</p>"
+  }
+]

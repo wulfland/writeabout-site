@@ -1,0 +1,65 @@
+[
+  {
+    "id": 139,
+    "parent": 0,
+    "author": "Matthew",
+    "date": "2014-07-01T15:21:25+00:00",
+    "html": "<p>My coworker and I are trying this out for Web Part Unit Testing, but there seems to be some flaw in the setup.  We are both getting the error:<br>\n“Type or namespace name “SPEmulators” could not be found.”</p>\n<p>Intellisense is showing its there and the classes are being recognized.  But nothing we’ve been able to do has fixed it.</p>"
+  },
+  {
+    "id": 140,
+    "parent": 0,
+    "author": "Matthew",
+    "date": "2014-07-01T16:53:19+00:00",
+    "html": "<p>It looks like SPEmulators does not function with .Net 4.5, so we had to resort to installing .Net Framework 4.5.1<br>\n<a href=\"http://support.microsoft.com/kb/2878632\" rel=\"nofollow ugc\">http://support.microsoft.com/kb/2878632</a></p>"
+  },
+  {
+    "id": 141,
+    "parent": 140,
+    "author": "mkaufmannblog",
+    "date": "2014-07-01T17:05:49+00:00",
+    "html": "<p>I can create a new build with 4.5. I will publish it until next week.</p>"
+  },
+  {
+    "id": 142,
+    "parent": 139,
+    "author": "mkaufmannblog",
+    "date": "2014-07-01T17:07:00+00:00",
+    "html": "<p>Could this also be a Problem of the .net framwork Version? The current build is on 4.5.1. I will create a new package for 4.5 this week.</p>"
+  },
+  {
+    "id": 143,
+    "parent": 141,
+    "author": "Matthew",
+    "date": "2014-07-01T17:23:55+00:00",
+    "html": "<p>That would certainly be helpful.  Or state the testing must be done in .Net Framework 4.5.1</p>"
+  },
+  {
+    "id": 144,
+    "parent": 143,
+    "author": "mkaufmannblog",
+    "date": "2014-07-02T05:13:34+00:00",
+    "html": "<p>I tried to change the framework to 4.5. But it seems all my dev machines on azure are on 4.5.1 and I get a build error, if I try to change the framework version of the project. I will spend some time on it this weekend.</p>"
+  },
+  {
+    "id": 146,
+    "parent": 140,
+    "author": "mkaufmannblog",
+    "date": "2014-07-03T13:53:23+00:00",
+    "html": "<p>I created a package for .net 4.5: <a href=\"https://www.nuget.org/packages/SPEmulators/1.0.0.1-pre\" rel=\"nofollow ugc\">https://www.nuget.org/packages/SPEmulators/1.0.0.1-pre</a></p>\n<p>Since I had no time to test itproperly I added it as a prerelease to nuget.org.</p>"
+  },
+  {
+    "id": 285,
+    "parent": 0,
+    "author": "Microsoft Fakes: building a shim for the SharePoint 2013 SSOM | SharePoint Dragons",
+    "date": "2014-10-30T19:17:33+00:00",
+    "html": "<p>[…] and switch back to x64, and more stuff like that. But apparently it can be done, according to: <a href=\"/2014/06/21/spemulators-available-on-nuget/\" rel=\"nofollow ugc\">http://writeabout.net/2014/06/21/spemulators-available-on-nuget/</a> , so don’t let us stop you from checking it […]</p>"
+  },
+  {
+    "id": 770,
+    "parent": 0,
+    "author": "New Version of SPEmulators available on nuget | writeabout.net",
+    "date": "2015-09-02T08:46:28+00:00",
+    "html": "<p>[…] installing and using the package please refer to my original post. If you have any questions, issues or feature requests, please create an issue on the project page […]</p>"
+  }
+]

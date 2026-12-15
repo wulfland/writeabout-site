@@ -1,0 +1,30 @@
+[
+  {
+    "id": 2062,
+    "parent": 0,
+    "author": "Git Branching Guidance for DevOps Teams &#8211; writeabout.net",
+    "date": "2018-05-04T09:08:31+01:00",
+    "html": "<p>[…] Feature Flags (aka Feature Toggles, Feature Switches) are a design pattern, that decuples the rollout of functionality from the deployment of code. This is done by changing the runtime behavior of an application. This allows even big changes to be checked into master before activating them. The pattern is basically this: […]</p>"
+  },
+  {
+    "id": 6681,
+    "parent": 0,
+    "author": "MyFlow: A successful git branching model for DevOps teams &#8211; writeabout.net",
+    "date": "2021-12-21T11:33:44+01:00",
+    "html": "<p>[…] you should at least merge your changes back to main and delete the topic branch once a day using feature flags (aka feature toggles). If the changes are simple and can be easily rebased onto main, you can leave […]</p>"
+  },
+  {
+    "id": 6801,
+    "parent": 0,
+    "author": "A successful git branching model for DevOps teams &#8211; Devclan",
+    "date": "2022-02-21T13:33:53+01:00",
+    "html": "<p>[…] should at least merge your changes back to main and delete the topic branch once a day using&nbsp;feature flags&nbsp;(aka feature toggles). If the changes are simple and can be easily rebased onto main, you can […]</p>"
+  },
+  {
+    "id": 9542,
+    "parent": 0,
+    "author": "MyFlow: A git workflow for DevOps teams - Part 1 - Xebia | Xpirit",
+    "date": "2023-12-07T11:15:08+01:00",
+    "html": "<p>[…] you should at least merge your changes back to main and delete the topic branch once a day using&nbsp;feature flags&nbsp;(aka feature toggles). If the changes are simple and can be easily rebased onto main, you can […]</p>"
+  }
+]

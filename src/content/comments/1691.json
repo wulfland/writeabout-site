@@ -1,0 +1,58 @@
+[
+  {
+    "id": 2764,
+    "parent": 0,
+    "author": ".NET Core, SonarQube and Code Coverage &#8211; writeabout.net",
+    "date": "2019-04-29T09:20:49+01:00",
+    "html": "<p>[…] on Windows and Linux ans also displays a nice report in Azure DevOps and is a yml build file. See .NET Core Code Coverage Done Right for […]</p>"
+  },
+  {
+    "id": 3111,
+    "parent": 0,
+    "author": "chriswhitts",
+    "date": "2019-07-28T13:09:55+01:00",
+    "html": "<p>Hi Mike,</p>\n<p>I’ve followed the above but still not getting any coverage in SonarCloud 😦</p>\n<p>I have multiple test projects in my case and so in the dotnet test task my parameters look like this: /p:CollectCoverage=true /p:CoverletOutputFormat=opencover /p:CoverletOutput=$(Build.SourcesDirectory)\\coverage\\tests</p>\n<p>And then my script looks like: dotnet tool install dotnet-reportgenerator-globaltool –tool-path .<br>\n    .\\reportgenerator.exe “-reports:$(Build.SourcesDirectory)\\coverage\\tests.opencover.xml” “-targetdir:coverage\\Cobertura” “-reporttypes:Cobertura;HTMLInline;HTMLChart”</p>\n<p>When the SonarCloud Run Code Analysis task runs it does find the files and adds them to the cache for later use:<br>\nINFO: Sensor C# Tests Coverage Report Import [csharp]<br>\nINFO: Parsing the OpenCover report D:\\TfsBuildAgents\\Agent4\\_work\\60\\s\\coverage\\tests.opencover.xml<br>\nINFO: Adding this code coverage report to the cache for later reuse: D:\\TfsBuildAgents\\Agent4\\_work\\60\\s\\coverage\\tests.opencover.xml<br>\nINFO: Sensor C# Tests Coverage Report Import [csharp] (done) | time=0ms</p>\n<p>But im still seeing 0.00% in sonar cloud. I’ve tried so much to get this right but no luck. Would love some help!</p>"
+  },
+  {
+    "id": 3112,
+    "parent": 3111,
+    "author": "Mike Kaufmann",
+    "date": "2019-07-28T12:36:05+01:00",
+    "html": "<p>Have you set the the parameter of the sonar task correct?<br>\nextraProperties: ‘sonar.cs.opencover.reportsPaths=$(Build.SourcesDirectory)/coverage/coverage.opencover.xml’</p>"
+  },
+  {
+    "id": 3117,
+    "parent": 3111,
+    "author": "Mike Kaufmann",
+    "date": "2019-07-29T10:34:10+01:00",
+    "html": "<p>Any luck with the settings?</p>"
+  },
+  {
+    "id": 5960,
+    "parent": 0,
+    "author": "Peter Marius Balzer",
+    "date": "2021-03-30T18:05:28+01:00",
+    "html": "<p>great article! works like a charm</p>"
+  },
+  {
+    "id": 5961,
+    "parent": 5960,
+    "author": "Mike Kaufmann",
+    "date": "2021-03-30T18:45:44+01:00",
+    "html": "<p>Thanks!</p>"
+  },
+  {
+    "id": 6116,
+    "parent": 0,
+    "author": "Robert",
+    "date": "2021-05-19T17:42:36+01:00",
+    "html": "<p>Excellent article – but there is one problem. You are not merging results of code coverage, so if you have multiple test projects, coverage.opencover.xml is being overwritten, and you get coverage only on the last test project that completed.</p>\n<p>This can be fixed by merging test results as described here: <a href=\"https://github.com/coverlet-coverage/coverlet/blob/master/Documentation/Examples/MSBuild/MergeWith/HowTo.md\" rel=\"nofollow ugc\">https://github.com/coverlet-coverage/coverlet/blob/master/Documentation/Examples/MSBuild/MergeWith/HowTo.md</a></p>\n<p>If anyone is interested, I’ve created an example project where this merging is implemented: <a href=\"https://github.com/kurtanr/CodeCoverageExample\" rel=\"nofollow ugc\">https://github.com/kurtanr/CodeCoverageExample</a>.</p>"
+  },
+  {
+    "id": 6117,
+    "parent": 6116,
+    "author": "Mike Kaufmann",
+    "date": "2021-05-19T17:45:37+01:00",
+    "html": "<p>Thanks Robert. I’ll look into that. </p>"
+  }
+]

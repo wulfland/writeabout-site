@@ -1,0 +1,79 @@
+[
+  {
+    "id": 1251,
+    "parent": 0,
+    "author": "arvind",
+    "date": "2016-04-26T12:43:57+00:00",
+    "html": "<p>Hi Michael,</p>\n<p>I am trying to update the build definition which is very similar to creating the build definition. I am using PUT to update the build definition as per the documentation – <a href=\"https://www.visualstudio.com/integrate/api/build/definitions\" rel=\"nofollow ugc\">https://www.visualstudio.com/integrate/api/build/definitions</a>.</p>\n<p>It is not working for me – It throws an error –<br>\nInvoke-RestMethod : {“$id”:”1″,”innerException”:null,”message”:”The collection must contain at least one<br>\nelement.\\r\\nParameter name: definition.Options.Inputs”,”typeName”:”System.ArgumentException, mscorlib,<br>\nVersion=4.0.0.0, Culture=neutral,<br>\nPublicKeyToken=b77a5c561934e089″,”typeKey”:”ArgumentException”,”errorCode”:0,”eventId”:0}<br>\nAt C:\\vnext\\getbd.ps1:17 char:1<br>\n+ Invoke-RestMethod -uri “http://alm:8080/tfs/boc_projects/Build/_apis/bu …<br>\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~<br>\n    + CategoryInfo          : InvalidOperation: (System.Net.HttpWebRequest:HttpWebRequest) [Invoke-RestMethod], WebExc<br>\n   eption<br>\n    + FullyQualifiedErrorId : WebCmdletWebResponseException,Microsoft.PowerShell.Commands.InvokeRestMethodCommand</p>\n<p>Unable to figure out the cause for this issue. Appreciate your help on this!</p>\n<p>Thanks!</p>"
+  },
+  {
+    "id": 1252,
+    "parent": 1251,
+    "author": "mkaufmannblog",
+    "date": "2016-04-26T13:13:57+00:00",
+    "html": "<p>Do you get the build first with GET, update it and then post it back with PUT?</p>"
+  },
+  {
+    "id": 1313,
+    "parent": 1252,
+    "author": "Daniel",
+    "date": "2016-07-14T13:17:55+00:00",
+    "html": "<p>Hi,<br>\nI have the same problem: getting an existing build definition using REST API then trying to post it back with PUT.</p>\n<p>Narrowing down the problem it seems something wrong with the “options” object from the returned json; I can update the build definition only by removing it.</p>"
+  },
+  {
+    "id": 1314,
+    "parent": 1313,
+    "author": "Mike Kaufmann",
+    "date": "2016-07-15T06:00:00+00:00",
+    "html": "<p>Did you have a look at the Extension <a href=\"https://marketplace.visualstudio.com/items?itemName=onlyutkarsh.ExportImportBuildDefinition\" rel=\"nofollow ugc\">ExportImportBuildDefinition</a>? Maybe this is what you need. I havn’t tried PUT yet – only POST. But I would start with the sample json from <a href=\"https://www.visualstudio.com/en-us/docs/integrate/api/build/definitions\" rel=\"nofollow ugc\">the REST API reference</a> and then build on top of that. </p>"
+  },
+  {
+    "id": 1482,
+    "parent": 0,
+    "author": "Frank van Eykelen (@stereoparty)",
+    "date": "2016-12-28T11:31:39+01:00",
+    "html": "<p>I think that Michael &amp; Daniel’s problem is this: the ConvertTo-Json method needs a -Depth argument with a minimum value of 3. See: <a href=\"http://stackoverflow.com/a/38488448/533460\" rel=\"nofollow ugc\">http://stackoverflow.com/a/38488448/533460</a></p>"
+  },
+  {
+    "id": 1870,
+    "parent": 0,
+    "author": "John Sivertsen",
+    "date": "2017-10-05T10:25:43+01:00",
+    "html": "<p>Can be automated like this: </p>\n<p>Set-StrictMode -Version Latest</p>\n<p>## DECLARATIONS ##<br>\n$Server = “http://tfs:8080/tfs”;<br>\n$ProjectSource = “ProjectSrc”;<br>\n$ProjectDestination = “ProjectDst”;</p>\n<p>## IMPLEMENTATION ##<br>\n$Url = “$Server/DefaultCollection/$ProjectSource/_apis/build/definitions?api-version=2.0&amp;type=build”;<br>\n$BuildDefinitions = Invoke-RestMethod -Uri $Url -Method Get -UseDefaultCredentials -ContentType application/json;</p>\n<p>foreach ($BuildDefinition in $BuildDefinitions.value) {<br>\n    foreach ($id in $BuildDefinition.id) {<br>\n        $urlget = “$Server/DefaultCollection/$ProjectSource/_apis/build/definitions/$id”;<br>\n        $json = Invoke-RestMethod -Uri $urlget -Method Get -UseDefaultCredentials -ContentType application/json;<br>\n        $json.PSObject.Properties.Remove(‘_links’);<br>\n        $json.PSObject.Properties.Remove(‘createdDate’);<br>\n        $json.PSObject.Properties.Remove(‘authoredBy’);<br>\n        $json.PSObject.Properties.Remove(‘uri’);<br>\n        $json.PSObject.Properties.Remove(‘revision’);<br>\n        $json.PSObject.Properties.Remove(‘id’);<br>\n        $json.PSObject.Properties.Remove(‘url’);<br>\n        $json.PSObject.Properties.Remove(‘project’);<br>\n        $postJson = ($json | ConvertTo-Json -Depth 3).Replace($ProjectSource, $ProjectDestination);<br>\n        $urlpost = “$Server/DefaultCollection/$ProjectDestination/_apis/build/definitions?api-version=2.0”<br>\n        $response =<br>\n            try {<br>\n                Invoke-RestMethod -Uri $urlpost -Method Post -UseDefaultCredentials -Body $postJson -ContentType application/json<br>\n            }<br>\n            Catch<br>\n            {<br>\n                $result = $_.Exception.Response.GetResponseStream()<br>\n                $reader = New-Object System.IO.StreamReader($result)<br>\n                $reader.BaseStream.Position = 0<br>\n                $reader.DiscardBufferedData()<br>\n                $responseBody = $reader.ReadToEnd();<br>\n                [System.Tuple]::Create($_.Exception.Response ,$responseBody)<br>\n            };<br>\n        if ([int]$response.Item1.StatusCode -ne 200) {<br>\n            $responseStatusCode = [int]$response.Item1.StatusCode;<br>\n            $responseMessage = ($response.Item2 | ConvertFrom-Json).message;<br>\n            Write-Error “Failed to import build with id $id.<br>\n                Response status code: $responseStatusCode.<br>\n                Message: $responseMessage.”;<br>\n        }<br>\n    }<br>\n}</p>"
+  },
+  {
+    "id": 2066,
+    "parent": 1870,
+    "author": "Walter Mansur",
+    "date": "2018-05-14T20:42:25+01:00",
+    "html": "<p>Good information, John (and Mike also, for the original blog info).  Tried your code out and with just a few modifications, it worked well for me.<br>\nThanks!<br>\n-Walter</p>"
+  },
+  {
+    "id": 2138,
+    "parent": 0,
+    "author": "Alan Hazell",
+    "date": "2018-08-14T00:23:23+01:00",
+    "html": "<p>I am trying to use this approach to create a build in another project which I can get to work if I also remove the queue section, however my build now does not have a queue unless I manually add it.<br>\nIs there a way to get a list of Agent Queues for my new project as I have noticed the following in the Build Definition json’s:<br>\nOriginal Project:<br>\n\t\t„id“: 46,<br>\n\t\t„name“: „Hosted VS2017“,<br>\n\t\t„url“: <a href=\"https://\" rel=\"nofollow ugc\">https://</a>{account}.visualstudio.com/_apis/build/Queues/46<br>\nNew Project:<br>\n\t\t„id“: 142,<br>\n\t\t„name“: „Hosted VS2017“,<br>\n\t\t„url“: <a href=\"https://\" rel=\"nofollow ugc\">https://</a>{account}.visualstudio.com/_apis/build/Queues/142<br>\nHowever when I query <a href=\"https://\" rel=\"nofollow ugc\">https://</a>{account}.visualstudio.com/_apis/build/Queues neither 46 or 142 are listed?<br>\nAny help would be appreciated.</p>"
+  },
+  {
+    "id": 2140,
+    "parent": 2138,
+    "author": "Mike Kaufmann",
+    "date": "2018-08-14T18:19:32+01:00",
+    "html": "<p>Have you tried specifying the queue only by name?<br>\n    “queue”:  {<br>\n                  “name”:  “Hosted VS2017”,<br>\n                  “pool”:  {<br>\n                               “id”:  4,<br>\n                               “name”:  “Hosted VS2017”,<br>\n                               “isHosted”:  true<br>\n                           }<br>\n              },<br>\nI’m still experimenting – but my definition has another problem.</p>"
+  },
+  {
+    "id": 2141,
+    "parent": 2140,
+    "author": "Alan Hazell",
+    "date": "2018-08-16T19:38:43+01:00",
+    "html": "<p>Yes I have tried that but it still complains. I do now have a solution which is clunky but works.</p>\n<p>Essentially, if you call <a href=\"https://\" rel=\"nofollow ugc\">https://</a>{account}.visualstudio.com/{project}/_apis/distributedtask/queues you get back the specific instances of each Agent Queue for the specified project.</p>\n<p>After parsing you get then set the queue you need base on this data.</p>\n<p>like I said clunky but works.</p>"
+  },
+  {
+    "id": 2142,
+    "parent": 0,
+    "author": "Alan Hazell",
+    "date": "2018-08-16T19:44:12+01:00",
+    "html": "<p>I do now have another problem when updating a project I keep getting the following error:</p>\n<p>{“The project update is invalid.\\r\\nParameter name: projectUpdate”}</p>\n<p>Below is my code</p>\n<p>ProjectHttpClient vssProjectClient = vssConnection.GetClient();</p>\n<p>TeamProject teamProject = GetProject(projectGuid, false, false);</p>\n<p>teamProject.Name = “New project name”;</p>\n<p>OperationReference vssOperation = vssProjectClient.UpdateProject(teamProject.Id, projectUpdate: teamProject).Result;</p>\n<p>Any help would be appreciated.</p>"
+  }
+]

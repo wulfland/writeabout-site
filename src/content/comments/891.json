@@ -1,0 +1,212 @@
+[
+  {
+    "id": 1390,
+    "parent": 0,
+    "author": "All",
+    "date": "2016-10-05T08:01:42+00:00",
+    "html": "<p>Where I can obtain data for connection?</p>"
+  },
+  {
+    "id": 1391,
+    "parent": 1390,
+    "author": "Mike Kaufmann",
+    "date": "2016-10-05T08:07:13+00:00",
+    "html": "<p>To your Sonar instance? It’s the same URL you would use to connect to the web interface (port 9000 is the default).</p>"
+  },
+  {
+    "id": 1392,
+    "parent": 0,
+    "author": "Rajeev",
+    "date": "2016-10-05T13:01:55+00:00",
+    "html": "<p>Bind option is not enabled. What should I do??</p>"
+  },
+  {
+    "id": 1393,
+    "parent": 1392,
+    "author": "Mike Kaufmann",
+    "date": "2016-10-05T15:38:40+00:00",
+    "html": "<p>What URL do you use? Can you access it with your browser?</p>"
+  },
+  {
+    "id": 1910,
+    "parent": 0,
+    "author": "Sarah",
+    "date": "2017-11-09T02:50:04+01:00",
+    "html": "<p>Hello, if I created a VM in Azure with SonarQube on it, and integrated it with my VSTS build definition, do I also need to integrate SonarLint with Visual Studio to make the build definition run successfully? Or can the build definition succeed without SonarLint being integrated with Visual Studio?</p>"
+  },
+  {
+    "id": 1911,
+    "parent": 0,
+    "author": "sanana30",
+    "date": "2017-11-09T02:52:13+01:00",
+    "html": "<p>Hello, can SonarQube be installed on my VM, and then integrated with VSTS, without having to install SonarLint on my VS project? Or do I have to install SonarLint on my Visual studio project for the build definition on VSTS to run successfully and show my SonarQube results?</p>"
+  },
+  {
+    "id": 1913,
+    "parent": 1910,
+    "author": "Mike Kaufmann",
+    "date": "2017-11-09T06:46:30+01:00",
+    "html": "<p>You don’t need SonarLint. You can use SobarQube without it. But it’s nice to have the same errors in VisualStudio…</p>"
+  },
+  {
+    "id": 1914,
+    "parent": 1911,
+    "author": "Mike Kaufmann",
+    "date": "2017-11-09T09:03:36+01:00",
+    "html": "<p>SonarLint is only a tool for the client integration of the SonarQube quality profile in VisualStudio. You don’t need this for SonarQube to work. And you don’t need it for the VSTS integration. You can use <a href=\"https://sonarcloud.io/\" rel=\"nofollow ugc\">https://sonarcloud.io/</a> to test the integration. It’s free for open source projects.</p>"
+  },
+  {
+    "id": 1915,
+    "parent": 1914,
+    "author": "Sana",
+    "date": "2017-11-09T17:38:25+01:00",
+    "html": "<p>Great, thanks! Awesome tutorials by the way!</p>"
+  },
+  {
+    "id": 1916,
+    "parent": 1915,
+    "author": "Mike Kaufmann",
+    "date": "2017-11-09T19:08:14+01:00",
+    "html": "<p>Thanks 🙂</p>"
+  },
+  {
+    "id": 2016,
+    "parent": 0,
+    "author": "sdobbi",
+    "date": "2018-02-10T02:13:08+01:00",
+    "html": "<p>This is an awesome tutorial.  Thank you for putting this together.  Very helpful.</p>"
+  },
+  {
+    "id": 2048,
+    "parent": 0,
+    "author": "jignesh",
+    "date": "2018-03-31T13:26:52+01:00",
+    "html": "<p>after successful each and everything not able to see any data, issues or even code on locally installed sonarqube using sonarlint in visual studio 2015 update3.<br>\nsonarqube version “sonarqube-6.7.2”<br>\nEx Url: <a href=\"http://localhost:9000\" rel=\"nofollow ugc\">http://localhost:9000</a></p>\n<p>any idea?</p>"
+  },
+  {
+    "id": 5015,
+    "parent": 0,
+    "author": "Pradeepa",
+    "date": "2020-07-16T13:53:08+01:00",
+    "html": "<p>I am not able to view issues in sonarcloud even afer binding.. any idea why it is not ?</p>"
+  },
+  {
+    "id": 5016,
+    "parent": 5015,
+    "author": "Mike Kaufmann",
+    "date": "2020-07-16T12:57:46+01:00",
+    "html": "<p>The binding is only to run the analysis locally in Visual studio. The results do not get uploaded automatically. You have to run the analysis locally – or better in the CI build. </p>"
+  },
+  {
+    "id": 5017,
+    "parent": 5016,
+    "author": "Pradeepa",
+    "date": "2020-07-16T13:26:04+01:00",
+    "html": "<p>Thanks MIke… How can i get results in sonarcloud?</p>"
+  },
+  {
+    "id": 5018,
+    "parent": 5017,
+    "author": "Mike Kaufmann",
+    "date": "2020-07-16T13:53:22+01:00",
+    "html": "<p>Use a pipeline like this <a href=\"/2019/04/18/use-pull-request-decoration-in-azure-devops-with-sonarcloud/\" rel=\"nofollow ugc\">https://writeabout.net/2019/04/18/use-pull-request-decoration-in-azure-devops-with-sonarcloud/</a></p>"
+  },
+  {
+    "id": 5019,
+    "parent": 5017,
+    "author": "Mike Kaufmann",
+    "date": "2020-07-16T13:54:12+01:00",
+    "html": "<p>Or here an example with YAML <a href=\"/2019/04/27/net-core-code-coverage-done-right/\" rel=\"nofollow ugc\">https://writeabout.net/2019/04/27/net-core-code-coverage-done-right/</a></p>"
+  },
+  {
+    "id": 5020,
+    "parent": 0,
+    "author": "Pradeepa",
+    "date": "2020-07-16T14:01:47+01:00",
+    "html": "<p>Okay..Thanks a lot for that update..  I do not have a pipeline set up now. is there any other way other than that to show results in sonar cloud?</p>"
+  },
+  {
+    "id": 5021,
+    "parent": 5020,
+    "author": "Mike Kaufmann",
+    "date": "2020-07-16T14:08:42+01:00",
+    "html": "<p>Yes. But it’s not recommended. Create a pipeline. It’s free! If not you can run the analysis locally from the command line <a href=\"https://docs.sonarqube.org/plugins/servlet/mobile?contentId=6954799#content/view/6954799\" rel=\"nofollow ugc\">https://docs.sonarqube.org/plugins/servlet/mobile?contentId=6954799#content/view/6954799</a></p>"
+  },
+  {
+    "id": 5022,
+    "parent": 0,
+    "author": "Pradeepa",
+    "date": "2020-07-16T16:05:14+01:00",
+    "html": "<p>Thanks a lot…I update my sonar.host.url to sonarcloud.io… still when i run  “dotnet sonarscanner begin /k:”AMD””   I get this error ” Failed to request and parse ‘http://localhost:9000/api/server/version’:”</p>"
+  },
+  {
+    "id": 5023,
+    "parent": 5022,
+    "author": "Mike Kaufmann",
+    "date": "2020-07-16T16:41:52+01:00",
+    "html": "<p>This might be case sensitive. Have you checked that? </p>"
+  },
+  {
+    "id": 5024,
+    "parent": 5022,
+    "author": "Pradeepa",
+    "date": "2020-07-16T17:04:42+01:00",
+    "html": "<p>it is not picking the URL from “SonarQube.Analysis”…I updated the URL correcty</p>"
+  },
+  {
+    "id": 5025,
+    "parent": 5024,
+    "author": "Mike Kaufmann",
+    "date": "2020-07-16T21:32:31+01:00",
+    "html": "<p>You can set it as a parameter with /d:sonar.host.url=… You also need the PAT. But I still recommend doing it in a pipeline…</p>"
+  },
+  {
+    "id": 5026,
+    "parent": 0,
+    "author": "Pr",
+    "date": "2020-07-17T07:01:03+01:00",
+    "html": "<p>Thanks a lot… it worked for me,,,, I ran start, analysis and End statements.. I am still seein project not configured in sonarcloud… do i need to do anything in sonarcloud to make it visible</p>"
+  },
+  {
+    "id": 5027,
+    "parent": 5026,
+    "author": "Mike Kaufmann",
+    "date": "2020-07-17T07:32:55+01:00",
+    "html": "<p>No – the project is created automatically. Only the project key must be unique. If it is not showing up there is something wrong with the analysis. I always run it in the pipeline – so I don’t have a working example that runs locally, sorry.</p>"
+  },
+  {
+    "id": 5031,
+    "parent": 0,
+    "author": "PR",
+    "date": "2020-07-17T15:57:52+01:00",
+    "html": "<p>Thanks…I have not  configured a pipeline yet… so need more time to do that … I thought i will set up this way first. however I can not see that project in sonar…</p>"
+  },
+  {
+    "id": 5032,
+    "parent": 5031,
+    "author": "Mike Kaufmann",
+    "date": "2020-07-17T19:19:10+01:00",
+    "html": "<p>It’s 5 minutes for .NET if you use the template! It’s worth the time… </p>"
+  },
+  {
+    "id": 5176,
+    "parent": 0,
+    "author": "Maxcom",
+    "date": "2020-09-30T19:00:21+01:00",
+    "html": "<p>Hello Mike, I am new to SonarQube. I connected to SonarQube server from Visual Studio 2017 and bound the solution to project from SonarQube server. This action generated .ruleset files for each project and .sonarlint folder and modified .proj files.<br>\nMy question is, do I need to check-in all the .ruleset files and other changes? Is there a way to get the same issues on the development machine without doing all these changes (adding .ruleset files)?<br>\nThank you in advance.</p>"
+  },
+  {
+    "id": 5177,
+    "parent": 5176,
+    "author": "Mike Kaufmann",
+    "date": "2020-10-01T11:06:31+01:00",
+    "html": "<p>The analysis on the client is optional. Just run the it on the server – that’s more important. Just add .rulese and .sonarlint/ to your .gitignore file (I think in the VisualStudio template this sould already be the case). SonarLint helps to run the same rules (from the server) on all clients. </p>"
+  },
+  {
+    "id": 8324,
+    "parent": 0,
+    "author": "Haley",
+    "date": "2022-12-11T06:54:41+01:00",
+    "html": "<p>Thank you for writingg this</p>"
+  }
+]

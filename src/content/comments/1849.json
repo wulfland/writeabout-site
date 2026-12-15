@@ -1,0 +1,23 @@
+[
+  {
+    "id": 6705,
+    "parent": 0,
+    "author": "Erik P. Ernst (@EPErnst)",
+    "date": "2021-12-29T16:18:32+01:00",
+    "html": "<p>Thank you for putting a word on the setup we have been using for the last year or so. It allows us to keep our master branch clean, we deploy directly from master once a day. If it pass all the automatic tests in the test environments, then it goes straight into production.<br>\nSomething one could only dream about a couple of years ago. 🙂</p>"
+  },
+  {
+    "id": 6759,
+    "parent": 0,
+    "author": "Git Branching Guidance for DevOps Teams &#8211; writeabout.net",
+    "date": "2022-01-18T08:00:56+01:00",
+    "html": "<p>[…] Here you can find a detailed description of MyFlow – the best workflow for DevOps teams. […]</p>"
+  },
+  {
+    "id": 7287,
+    "parent": 0,
+    "author": "Should you require all developers to sign all local commits? &#8211; writeabout.net",
+    "date": "2022-05-13T11:29:43+01:00",
+    "html": "<p>[…] be a big help with that. What you should do code wise is picking a branching workflow – like MyFlow – that has protected branches and relies on pull requests and code reviews. If you merge or […]</p>"
+  }
+]

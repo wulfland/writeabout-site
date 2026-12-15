@@ -1,0 +1,65 @@
+[
+  {
+    "id": 4598,
+    "parent": 0,
+    "author": "Dominic",
+    "date": "2020-03-25T17:10:25+01:00",
+    "html": "<p>Thanks for sharing the solution!<br>\nI tried it but ran into the error: </p>\n<p>DecodeFile returned The system cannot find the path specified. 0x80070003 (WIN32: 3 ERROR_PATH_NOT_FOUND)<br>\nCertUtil: -addstore command FAILED: 0x80070003 (WIN32: 3 ERROR_PATH_NOT_FOUND)<br>\nCertUtil: The system cannot find the path specified.</p>\n<p>My test yaml is as below. Am I missing something? Thanks a lot for your help!</p>\n<p>pool:<br>\n  vmImage: ‘windows-latest’</p>\n<p>steps:<br>\n– script: |<br>\n    certutil -f -addstore root certs\\quovadis_rca_der.cer<br>\n    certutil -f -addstore root certs\\quovadis_rca2_der.cer<br>\n    certutil -f -addstore root certs\\quovadis_rca3_der.cer<br>\n    certutil -f -addstore root certs\\quovadis_rcag3_der.cer<br>\n    certutil -f -addstore root certs\\quovadis_rca2g3_der.cer<br>\n    certutil -f -addstore root certs\\quovadis_rca3g3_der.cer<br>\n  displayName: ‘Install Quo Vadis Root CA’</p>"
+  },
+  {
+    "id": 4599,
+    "parent": 0,
+    "author": "Mike Kaufmann",
+    "date": "2020-03-25T17:13:07+01:00",
+    "html": "<p>Does the file quovadis_rca_der.cer exist in the folder certs in the root of your sources folder? This  error message occurs, if certutil cannot find the specified file. Check that the file exists.</p>"
+  },
+  {
+    "id": 4600,
+    "parent": 4599,
+    "author": "Dominic",
+    "date": "2020-03-26T09:30:18+01:00",
+    "html": "<p>Thanks! I missed one step in your original post. Now the installation of the certificates is working, but I am still getting the x509 error. Did you run your example with your own artifactory server? And that’s why it works with Quo Vadis certificates?</p>"
+  },
+  {
+    "id": 4601,
+    "parent": 0,
+    "author": "Mike Kaufmann",
+    "date": "2020-03-26T10:10:38+01:00",
+    "html": "<p>Yes. Exactly. What server do you use? Open your Artifactory URL in a browser (i.e. Chrome). If you right click the lock next to the URL and select “Cetificate” you see the certificate that is used. On the “Certification Path” tab you see the root and intermediate certificate. Export the root CA or go to the website of the issuer and download it there.</p>"
+  },
+  {
+    "id": 4602,
+    "parent": 4601,
+    "author": "Mike Kaufmann",
+    "date": "2020-03-26T10:34:17+01:00",
+    "html": "<p>I updated the post with instructions on how to find your issuing authority.</p>"
+  },
+  {
+    "id": 4605,
+    "parent": 4602,
+    "author": "Dominic",
+    "date": "2020-03-26T16:45:31+01:00",
+    "html": "<p>Thanks again for your help, Mike!<br>\nMy final issue was that I ran the script in an inital step of my orchestrating yaml. I didn’t realize that the agent machine switched with every step. Once I ran the installation script in each of the inline yaml files it worked.</p>"
+  },
+  {
+    "id": 4758,
+    "parent": 0,
+    "author": "Mike Kaufmann",
+    "date": "2020-04-27T18:58:37+01:00",
+    "html": "<p>The issue should be resolved: <a href=\"https://github.com/actions/virtual-environments/issues/628\" rel=\"nofollow ugc\">https://github.com/actions/virtual-environments/issues/628</a> You can try again without installing the certificates.</p>"
+  },
+  {
+    "id": 7537,
+    "parent": 0,
+    "author": "Shai",
+    "date": "2022-07-31T07:56:55+01:00",
+    "html": "<p>Hi,<br>\nI’ve followed the instructions above but this solution didn’t work for me.<br>\nI’m using a Windows 2016 system.</p>"
+  },
+  {
+    "id": 7538,
+    "parent": 7537,
+    "author": "Michael (Mike) Kaufmann",
+    "date": "2022-07-31T09:09:37+01:00",
+    "html": "<p>What root-CA certificate is missing in your case?</p>"
+  }
+]

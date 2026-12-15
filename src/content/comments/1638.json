@@ -1,0 +1,86 @@
+[
+  {
+    "id": 2413,
+    "parent": 0,
+    "author": "Top Stories from the Microsoft DevOps Community – 2019.01.11 – Microsoft DevOps Blog &#8211; Art2Dec SoftLab",
+    "date": "2019-01-12T11:57:21+01:00",
+    "html": "<p>[…] Alexa, open Azure DevOps This. Is. Incredible. Mike Kaufmann demonstrates the MVP of integration between Alexa and Azure DevOps. Do you want to assign a work item to him? Just ask. You’ve got to watch this video – once I did, I realized that I wanted an Alexa. […]</p>"
+  },
+  {
+    "id": 2442,
+    "parent": 0,
+    "author": "Top Stories from the Microsoft DevOps Community – 2019.01.11 - Windows Admins",
+    "date": "2019-01-16T10:00:06+01:00",
+    "html": "<p>[…] Alexa, open Azure DevOpsThis. Is. Incredible. Mike Kaufmann demonstrates the MVP of integration between Alexa and Azure DevOps. Do you want to assign a work item to him? Just ask. You’ve got to watch this video – once I did, I realized that I wanted an Alexa. […]</p>"
+  },
+  {
+    "id": 2452,
+    "parent": 0,
+    "author": "TWC9: Alexa Azure DevOps Skills, Hacking Your Career, ML.NET 0.9, 6502 Assembly in VS Code, and more | This Week On Channel 9 &#8211; The Engineering of Conscious Experience",
+    "date": "2019-01-19T03:15:52+01:00",
+    "html": "<p>[…] [01:07]&nbsp;Azure DevOps Alexa Skill […]</p>"
+  },
+  {
+    "id": 2453,
+    "parent": 0,
+    "author": "TWC9: Alexa Azure DevOps Skills, Hacking Your Career, ML.NET 0.9, 6502 Assembly in VS Code, and more | This Week On Channel 9 &#8211; MyIT101",
+    "date": "2019-01-19T08:24:32+01:00",
+    "html": "<p>[…] [01:07]&nbsp;Azure DevOps Alexa Skill […]</p>"
+  },
+  {
+    "id": 2457,
+    "parent": 0,
+    "author": "Aniket Shintre",
+    "date": "2019-01-26T13:55:45+01:00",
+    "html": "<p>This is pure awesomeness! Cheers to the team behind the curtains. </p>\n<p>I am actually working on similar story where I can use my Alexa in the entire CI/ CD pipeline, including Ops.</p>"
+  },
+  {
+    "id": 2458,
+    "parent": 2457,
+    "author": "Aniket Shintre",
+    "date": "2019-01-26T13:56:56+01:00",
+    "html": "<p>How can I stay connected with our team?</p>"
+  },
+  {
+    "id": 2459,
+    "parent": 2458,
+    "author": "Mike Kaufmann",
+    "date": "2019-01-26T14:22:01+01:00",
+    "html": "<p>We will open source the backend soon. I’ll post here the url to the github repo. </p>"
+  },
+  {
+    "id": 2462,
+    "parent": 0,
+    "author": "Top Stories from the Microsoft DevOps Community – 2019.01.11 – Microsoft DevOps Blog - Microsoft Today",
+    "date": "2019-01-28T16:05:33+01:00",
+    "html": "<p>[…] Alexa, open Azure DevOpsThis. Is. Incredible. Mike Kaufmann demonstrates the MVP of integration between Alexa and Azure DevOps. Do you want to assign a work item to him? Just ask. You’ve got to watch this video – once I did, I realized that I wanted an Alexa. […]</p>"
+  },
+  {
+    "id": 3034,
+    "parent": 0,
+    "author": "Rebecca",
+    "date": "2019-07-12T06:05:28+01:00",
+    "html": "<p>Was this ever posted to GitHub?</p>"
+  },
+  {
+    "id": 3036,
+    "parent": 3034,
+    "author": "Mike Kaufmann",
+    "date": "2019-07-12T08:05:47+01:00",
+    "html": "<p>It’s still work in progress. The backend is here: <a href=\"https://github.com/AzDOBridge/azure-devops-bridge\" rel=\"nofollow ugc\">https://github.com/AzDOBridge/azure-devops-bridge</a><br>\nWe wanted to move the backend from a azure function to the bot framework but still struggle with the authentication…</p>"
+  },
+  {
+    "id": 3218,
+    "parent": 0,
+    "author": "APTRON SOLUTIONS",
+    "date": "2019-08-23T08:43:08+01:00",
+    "html": "<p>Nice and good article.<br>\n<a href=\"https://it-course-training.wixsite.com/aptrondelhi/devops-training\" rel=\"nofollow ugc\">https://it-course-training.wixsite.com/aptrondelhi/devops-training</a></p>"
+  },
+  {
+    "id": 6578,
+    "parent": 0,
+    "author": "Addteq software",
+    "date": "2021-11-17T08:26:00+01:00",
+    "html": "<p>Thanks to sharing this information of ALEXA, OPEN AZURE DEVOPS  with us.</p>"
+  }
+]

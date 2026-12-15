@@ -1,0 +1,149 @@
+[
+  {
+    "id": 1614,
+    "parent": 0,
+    "author": "ducsi",
+    "date": "2017-05-26T09:19:53+01:00",
+    "html": "<p>Many Thanks! It was very helpfull, and solved my problem.</p>"
+  },
+  {
+    "id": 1615,
+    "parent": 1614,
+    "author": "Mike Kaufmann",
+    "date": "2017-05-26T09:20:55+01:00",
+    "html": "<p>You are welcome 🙂</p>"
+  },
+  {
+    "id": 1773,
+    "parent": 0,
+    "author": "schindelin",
+    "date": "2017-08-07T17:01:03+01:00",
+    "html": "<p>BTW good news! If you install a newer Git for Windows version and select “Secure Channel” as HTTPS backend instead of OpenSSL, it should work already after installing the certificate into your “Trusted Root Certification Authorities” Credential Store.</p>"
+  },
+  {
+    "id": 1834,
+    "parent": 0,
+    "author": "Use the VSTS Package Management Extension behind a Proxy &#8211; writeabout.net",
+    "date": "2017-09-12T19:12:44+01:00",
+    "html": "<p>[…] behind a proxy always has its challenges. I’ve already blogged about using git for windows behind a proxy. But the TFS server itself normally does not have to connect to the internet. This changes if you […]</p>"
+  },
+  {
+    "id": 1919,
+    "parent": 0,
+    "author": "Jin-Yeop Chang",
+    "date": "2017-11-10T12:32:26+01:00",
+    "html": "<p>Many many thanks for this.</p>\n<p>Minor typo:<br>\ngit config –global http.sslCAInfo C:/Users//ca-bundle.crt</p>\n<p>(web editor seems to change two minuses into a long hyphen)</p>"
+  },
+  {
+    "id": 1920,
+    "parent": 0,
+    "author": "Jin-Yeop Chang",
+    "date": "2017-11-10T12:33:55+01:00",
+    "html": "<p>Doh, anyways, don’t copy paste the above line, and make sure you type two minuses instead of the long hyphen there (though not a mistake seasoned git veterans would make 😉</p>"
+  },
+  {
+    "id": 1921,
+    "parent": 1919,
+    "author": "Mike Kaufmann",
+    "date": "2017-11-10T13:55:07+01:00",
+    "html": "<p>Thanks for the hint. I fixed it.</p>"
+  },
+  {
+    "id": 1944,
+    "parent": 0,
+    "author": "DioBrando",
+    "date": "2017-12-05T13:31:10+01:00",
+    "html": "<p>I’m sorry but it does not work to me.<br>\nI’m using a Corporate/Self Signed certificate that is placed under “Trusted Root Certification Authorities”.<br>\nI installed Git for Windows using “Windows Secure Channel Library” and I got “SSL certificate problem: unable to get local issuer certificate” error message.</p>\n<p>I followed this guide and proceeded but now with git config –global http.sslCAInfo C:/Users//ca-bundle.crt<br>\nI see two ../ca-bundle.crt<br>\nOne is there, and there is another one under C:\\Program Files\\Git\\mingw64\\ssl\\certs\\ca-bundle.crt.<br>\nI modified also this crt including the content of the extracted self-signed certificate.<br>\nSo basically they are the same file.<br>\nI also modified the crt under Visual Studio Git installation (path:  C:\\Program Files (x86)\\Microsoft Visual Studio\\2017\\Enterprise\\Common7\\IDE\\CommonExtensions\\Microsoft\\TeamFoundation\\Team Explorer\\Git\\mingw32\\ssl\\certs)</p>\n<p>But yet I wasn’t able to clone repository.<br>\nAny other ideas?</p>"
+  },
+  {
+    "id": 1945,
+    "parent": 1944,
+    "author": "Mike Kaufmann",
+    "date": "2017-12-06T07:40:59+01:00",
+    "html": "<p>Locate the .gitconfig in your user profile and check the sslCAInfo path in the http section. In this crt file your root certificate must be correct (with start and end section). This still works after updating git for windows. If this doesen’t work you can try the method of schindelin and reinstall git for windows and choose “Secure Channel”. I havn’t tried that yet.</p>"
+  },
+  {
+    "id": 1999,
+    "parent": 1773,
+    "author": "nnddcc",
+    "date": "2018-02-02T08:29:20+01:00",
+    "html": "<p>I installed git for windows version 2.16.1.windows.1 with “use the native windows secure channel library” selected and the self signed certs already pushed to trusted root certification authorities folder and intermediate certification authorities folder. Still got the same error when trying to clone with Visual Studio 2017 (not console or VS Code).</p>"
+  },
+  {
+    "id": 2097,
+    "parent": 0,
+    "author": "Antonio A",
+    "date": "2018-06-28T08:05:40+01:00",
+    "html": "<p>Another happy reader of this blog post 🙂</p>"
+  },
+  {
+    "id": 2161,
+    "parent": 1921,
+    "author": "Dan Cohen",
+    "date": "2018-08-31T22:07:19+01:00",
+    "html": "<p>awesome!<br>\nhow can I set up git to support the CA Root certificate for some repos, but not use it for repos on github.com?</p>"
+  },
+  {
+    "id": 2217,
+    "parent": 0,
+    "author": "Michael Peoni",
+    "date": "2018-09-28T03:39:58+01:00",
+    "html": "<p>I will be working on fixes in the am. Thank for you help<br>\nEveryone. Michael Peoni<br>\nHad to work security today<br>\nAnd how. Do i get email encrypted</p>"
+  },
+  {
+    "id": 2278,
+    "parent": 0,
+    "author": "Vale T.",
+    "date": "2018-11-01T00:47:35+01:00",
+    "html": "<p>Worked great, thanks!</p>"
+  },
+  {
+    "id": 2589,
+    "parent": 0,
+    "author": "Prakash",
+    "date": "2019-03-07T19:10:21+01:00",
+    "html": "<p>Thanks!  This fix was great!</p>"
+  },
+  {
+    "id": 3178,
+    "parent": 0,
+    "author": "tbmreza",
+    "date": "2019-08-14T11:55:20+01:00",
+    "html": "<p>Thanks for writing this.</p>"
+  },
+  {
+    "id": 3202,
+    "parent": 0,
+    "author": "How can I make git accept a self signed certificate? - 天府资讯",
+    "date": "2019-08-19T21:48:08+01:00",
+    "html": "<p>[…] answer is excerpted from this article authored by Michael […]</p>"
+  },
+  {
+    "id": 6327,
+    "parent": 0,
+    "author": "git이 자체 서명 된 인증서를 수락하도록하려면 어떻게해야합니까? - 질문답변",
+    "date": "2021-07-08T02:47:28+01:00",
+    "html": "<p>[…] 답변은 Michael Kauffman 이 작성한 이 기사 에서 발췌 한 것입니다 […]</p>"
+  },
+  {
+    "id": 6651,
+    "parent": 0,
+    "author": "Visual Studio 2017 Enterprise + TFS 2018 + Git Clone = Unable to get local issuer certificate - ErrorsFixing",
+    "date": "2021-12-02T21:43:48+01:00",
+    "html": "<p>[…] followed this guide to configure Git clients, because I was getting title fatal error. So basically I extracted content […]</p>"
+  },
+  {
+    "id": 7288,
+    "parent": 0,
+    "author": "Anmoldeep kaur",
+    "date": "2022-05-13T12:23:18+01:00",
+    "html": "<p>My certificate</p>"
+  },
+  {
+    "id": 7289,
+    "parent": 0,
+    "author": "Anmoldeep kaur",
+    "date": "2022-05-13T12:25:37+01:00",
+    "html": "<p>My certificate is OTP AVAILABLE</p>"
+  }
+]

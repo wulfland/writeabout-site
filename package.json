@@ -19,6 +19,11 @@
     "astro": "^6.4.8"
   },
   "devDependencies": {
-    "wrangler": "^4.173.1"
+    "cheerio": "^1.2.0",
+    "playwright": "1.60.0",
+    "turndown": "^7.2.5",
+    "turndown-plugin-gfm": "^1.0.2",
+    "wrangler": "^4.173.1",
+    "yaml": "^2.9.1"
   }
 }

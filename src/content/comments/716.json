@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1184,
+    "parent": 0,
+    "author": "suchja",
+    "date": "2016-02-18T10:32:04+00:00",
+    "html": "<p>Exactly what I was looking for. Thank You!</p>\n<p>One question. I assume you are using some kind of extension, right? Is this workflow possible without any extension in Visual Studio?</p>\n<p>Jan</p>"
+  },
+  {
+    "id": 1185,
+    "parent": 1184,
+    "author": "mkaufmannblog",
+    "date": "2016-02-18T11:05:05+00:00",
+    "html": "<p>This is pure Visual Studio 2015 Update 1. Everything is inculded in the Team Explorer. You don’t need any extensions.</p>"
+  },
+  {
+    "id": 1190,
+    "parent": 1185,
+    "author": "suchja",
+    "date": "2016-02-22T16:52:29+00:00",
+    "html": "<p>Great! Haven’t updated yet and wasn’t aware of this. Thanks a lot.</p>"
+  },
+  {
+    "id": 1191,
+    "parent": 1190,
+    "author": "mkaufmannblog",
+    "date": "2016-02-22T18:12:59+00:00",
+    "html": "<p>You’re welcome. There are so many Features coming – it’s hard to keep track of all of them.</p>"
+  },
+  {
+    "id": 1195,
+    "parent": 0,
+    "author": "suchja",
+    "date": "2016-02-23T22:55:59+00:00",
+    "html": "<p>A little bit off topic, but related: Is there a way to upload tags from local to remote repository via VisualStudio GUI? I know the command line version, but as you said: “once you find the trick, everything seems much more comfortable”.</p>\n<p>Thank you for your great work here!</p>"
+  },
+  {
+    "id": 1196,
+    "parent": 1195,
+    "author": "mkaufmannblog",
+    "date": "2016-02-25T09:14:21+00:00",
+    "html": "<p>I think this is still on the backlog. You can vote it up in user voice: <a href=\"https://visualstudio.uservoice.com/forums/330519-team-services/suggestions/10189500-support-the-ability-to-push-git-tags-to-remote\" rel=\"nofollow ugc\">https://visualstudio.uservoice.com/forums/330519-team-services/suggestions/10189500-support-the-ability-to-push-git-tags-to-remote</a> 🙂</p>"
+  },
+  {
+    "id": 1296,
+    "parent": 0,
+    "author": "Ryan O'Connor",
+    "date": "2016-06-18T11:09:56+00:00",
+    "html": "<p>Very helpful, thanks.</p>"
+  },
+  {
+    "id": 1356,
+    "parent": 0,
+    "author": "teak421 (@teak421)",
+    "date": "2016-09-01T22:55:14+00:00",
+    "html": "<p>Just wanted to say thanks..!  Works great.</p>"
+  },
+  {
+    "id": 1450,
+    "parent": 0,
+    "author": "UNG",
+    "date": "2016-12-02T08:29:31+01:00",
+    "html": "<p>Excellent!</p>"
+  }
+]

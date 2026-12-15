@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1288,
+    "parent": 0,
+    "author": "How to move build definitions in TFS to other projects using the REST API | writeabout.net",
+    "date": "2016-06-17T08:16:21+00:00",
+    "html": "<p>[…] this post if you want to use the script with VSTS. In this case you have to create a personal Access […]</p>"
+  },
+  {
+    "id": 2018,
+    "parent": 0,
+    "author": "Illan Rul-Da Cunha",
+    "date": "2018-02-12T15:25:19+01:00",
+    "html": "<p>Hello,</p>\n<p>Is there a way to filter releases by date and by environment (for example getting all releases of today and deployed to production)?</p>"
+  },
+  {
+    "id": 2019,
+    "parent": 2018,
+    "author": "Mike Kaufmann",
+    "date": "2018-02-12T17:46:26+01:00",
+    "html": "<p>You can filer the output with $releases | where { $_.Prop -eq ‘val’ } | sort-object… </p>\n<p>If you want to filter the release in the web request you can filter using request parameters (like definitionEnvironmentId or minCreatedTime).</p>\n<p>See <a href=\"https://www.visualstudio.com/en-us/docs/integrate/api/rm/releases\" rel=\"nofollow ugc\">https://www.visualstudio.com/en-us/docs/integrate/api/rm/releases</a> for more details.</p>"
+  },
+  {
+    "id": 2021,
+    "parent": 0,
+    "author": "Illan Rul-Da Cunha",
+    "date": "2018-02-13T09:42:13+01:00",
+    "html": "<p>Indeed, it’s a good solution. </p>\n<p>The problem is that I do not have the informations I want by simply calling “_apis/release/releases?api-version=2.2-preview.1”. In fact, I have to call “_apis/Release/releases/18” to get the value of “environment”… 😥</p>"
+  },
+  {
+    "id": 2024,
+    "parent": 2021,
+    "author": "Mike Kaufmann",
+    "date": "2018-02-22T13:52:02+01:00",
+    "html": "<p>Did you find a solution for your problem? You can expand i.e the environments like this: <a href=\"https://fabfiber-inc.vsrm.visualstudio.com/MyFirstProject/_apis/Release/definitions?%24expand=Environments\" rel=\"nofollow ugc\">https://fabfiber-inc.vsrm.visualstudio.com/MyFirstProject/_apis/Release/definitions?%24expand=Environments</a></p>"
+  },
+  {
+    "id": 5939,
+    "parent": 0,
+    "author": "KhauTinh",
+    "date": "2021-03-23T21:45:37+01:00",
+    "html": "<p>Hi there,<br>\ncan you provide me the example of $ProjectCollection?<br>\nThanks.</p>"
+  },
+  {
+    "id": 5940,
+    "parent": 5939,
+    "author": "KhauTinh",
+    "date": "2021-03-23T22:20:23+01:00",
+    "html": "<p>How can I get all releases?  ran your script I could get current month only.  Thanks.</p>"
+  },
+  {
+    "id": 5941,
+    "parent": 5939,
+    "author": "Mike Kaufmann",
+    "date": "2021-03-24T08:36:57+01:00",
+    "html": "<p>The project collection is the first part of the url: <a href=\"https://dev.azure.com/\" rel=\"nofollow ugc\">https://dev.azure.com/</a>{organization} for Azure DevOps or http[s]://{server[:port]}/tfs/{collection}.<br>\nCheck out the docu here:<br>\n<a href=\"https://docs.microsoft.com/en-us/rest/api/azure/devops/?view=azure-devops-rest-6.1\" rel=\"nofollow ugc\">https://docs.microsoft.com/en-us/rest/api/azure/devops/?view=azure-devops-rest-6.1</a></p>"
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "id": 7675,
+    "parent": 0,
+    "author": "Pedro Romero",
+    "date": "2022-09-10T13:07:33+01:00",
+    "html": "<p>Hi Mike.<br>\nCongratulations about your new book!<br>\nI like a lot how do you tell what you have learn and the way you compare DevOps with kitesurfing.</p>\n<p>I am an absolutely beginner to DevOps and the things I have done are made with  Azure DevOps, so surely I will continue using it. Do you think your book could be useful for me, with my Azure DevOps stack?</p>\n<p>Thank you and good luck with your book!</p>"
+  },
+  {
+    "id": 7679,
+    "parent": 7675,
+    "author": "Michael (Mike) Kaufmann",
+    "date": "2022-09-10T19:12:23+01:00",
+    "html": "<p>Hi Pedro. Absolutely. The DevOps part and the approach are tool agnostic. And everything I’m describing in the book can also be achieved with Azure DevOps. The more advanced things like Advanced Security are more specific. But you probably need some time if you are now at the beginning of your journey.</p>"
+  },
+  {
+    "id": 7687,
+    "parent": 7679,
+    "author": "Pedro Romero",
+    "date": "2022-09-11T11:38:38+01:00",
+    "html": "<p>Thank you Mike for your response.<br>\nFor sure, I will buy your book and accelerate my DevOps knowledge!</p>"
+  },
+  {
+    "id": 7688,
+    "parent": 7687,
+    "author": "Michael (Mike) Kaufmann",
+    "date": "2022-09-11T11:40:08+01:00",
+    "html": "<p>Let me know how you liked it and what you think could be improved 👌</p>"
+  }
+]

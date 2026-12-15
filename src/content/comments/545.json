@@ -1,0 +1,16 @@
+[
+  {
+    "id": 742,
+    "parent": 0,
+    "author": "Ray Linder (@RayLinder)",
+    "date": "2015-08-03T19:15:29+00:00",
+    "html": "<p>Should be using prefixes anyway, like RMS_ or Whatever1234-. Thanks for the tip!</p>"
+  },
+  {
+    "id": 744,
+    "parent": 742,
+    "author": "mkaufmannblog",
+    "date": "2015-08-05T20:07:12+00:00",
+    "html": "<p>I think they should use it internally so that the end user can use normal words. But since they don’t – we better do it ourselves.</p>"
+  }
+]

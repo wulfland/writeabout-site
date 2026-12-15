@@ -1,0 +1,16 @@
+[
+  {
+    "id": 5796,
+    "parent": 0,
+    "author": "Harald Binkle",
+    "date": "2021-01-28T12:24:31+01:00",
+    "html": "<p>Super, das freut mich auch!<br>\nEs hatte Spaß gemacht dir zusammen zu arbeiten!</p>\n<p>Gruß<br>\nHarry</p>"
+  },
+  {
+    "id": 5798,
+    "parent": 5796,
+    "author": "Mike Kaufmann",
+    "date": "2021-01-28T13:12:57+01:00",
+    "html": "<p>Vielen Dank. Und Danke nochmals für die gute Zusammenarbeit!</p>"
+  }
+]

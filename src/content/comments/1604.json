@@ -1,0 +1,135 @@
+[
+  {
+    "id": 2216,
+    "parent": 0,
+    "author": "Arash",
+    "date": "2018-09-24T20:15:46+01:00",
+    "html": "<p>Thank you mike it makes easer to understand the combination Sonar with .Net Core</p>"
+  },
+  {
+    "id": 2376,
+    "parent": 0,
+    "author": "kpc",
+    "date": "2019-01-04T01:34:03+01:00",
+    "html": "<p>Great find on the Analyse parameter!  I was up to building our current .NET Core (2.2) project in VSTS for Sonar code coverage and noticed an xml codecoverage.exe /analyze conversion would be required.  Was looking for ‘natural’ options or parameters to be included in-line.  This should do the trick!  Thx!</p>"
+  },
+  {
+    "id": 2494,
+    "parent": 0,
+    "author": "JamieTT",
+    "date": "2019-02-14T15:02:34+01:00",
+    "html": "<p>Worked like a champ, but I started getting the following messages in the quality gate step:</p>\n<p>[SQ] Error retrieving analysis: [SQ] API GET ‘/api/qualitygates/project_status’ failed, status code was: 404<br>\n[SQ] Could not fetch analysis for ID ‘AWjon3Y-mpDlC2QdzEVE’</p>\n<p>Using VSTS 2018.   The code coverage shows up now (awesome, thanks).  Would like to eliminate the reason why it can’t find the fetch analysis ?</p>"
+  },
+  {
+    "id": 2495,
+    "parent": 2494,
+    "author": "Mike Kaufmann",
+    "date": "2019-02-14T15:14:58+01:00",
+    "html": "<p>Do you use SonarCloud or SonarQube? Du you have the correct steps in the build?</p>"
+  },
+  {
+    "id": 2496,
+    "parent": 2495,
+    "author": "JamieTT",
+    "date": "2019-02-14T15:19:01+01:00",
+    "html": "<p>Hey Mike,   using SonarQube 6.7.6.   Running TFS 2018 (express).    Everything running on localhost.   Thanks again for the solution BTW…</p>"
+  },
+  {
+    "id": 2497,
+    "parent": 0,
+    "author": "Mike Kaufmann",
+    "date": "2019-02-14T15:38:41+01:00",
+    "html": "<p>Try to create a new SonarQube connection. Could this be a SSL issue? <a href=\"https://stackoverflow.com/questions/50906497/sonarqube-v-4-3-0-vsts-task-publish-analysis-result-throw-error-could-not-fet\" rel=\"nofollow ugc\">https://stackoverflow.com/questions/50906497/sonarqube-v-4-3-0-vsts-task-publish-analysis-result-throw-error-could-not-fet</a></p>"
+  },
+  {
+    "id": 2498,
+    "parent": 2497,
+    "author": "JamieTT",
+    "date": "2019-02-14T15:56:20+01:00",
+    "html": "<p>Possible..  I’m searching google and stumbled across some references to the SSL.   It is just kind of weird in that I did not get this when I ran build prior to implementing the fix for code coverage…     The 404 not found is kind of odd..<br>\n Thanks again…</p>"
+  },
+  {
+    "id": 2499,
+    "parent": 2498,
+    "author": "Mike Kaufmann",
+    "date": "2019-02-14T16:08:16+01:00",
+    "html": "<p>I went to SonarCloud.io – it’s absolutely worth the money. Keeping the SonarQube and all plugins up to date is a pain. If you don’t have legal issues I suggest you give it a try. Pull-Request-Decoration also works 😉</p>"
+  },
+  {
+    "id": 2758,
+    "parent": 0,
+    "author": ".NET Core Code Coverage done right &#8211; writeabout.net",
+    "date": "2019-04-27T17:31:15+01:00",
+    "html": "<p>[…] in .NET Core is tricky if you want to use it in a CI build and/or SonarQube. I blogged about .NET Core, SonarQube and Code Coverage – but this felt like a hack. I did a little more research and found a better way. My […]</p>"
+  },
+  {
+    "id": 3099,
+    "parent": 0,
+    "author": "Bikash",
+    "date": "2019-07-24T09:46:38+01:00",
+    "html": "<p>please post a blog on CI &amp; CD .</p>"
+  },
+  {
+    "id": 3100,
+    "parent": 3099,
+    "author": "Mike Kaufmann",
+    "date": "2019-07-24T08:48:57+01:00",
+    "html": "<p>What du you want to know?</p>"
+  },
+  {
+    "id": 3101,
+    "parent": 3100,
+    "author": "Bikash",
+    "date": "2019-07-24T08:52:54+01:00",
+    "html": "<p>Want to know more about the build pipeline and release pipeline using azure devops and tfs . I am bit confuse on the both. please help</p>"
+  },
+  {
+    "id": 3102,
+    "parent": 3101,
+    "author": "Mike Kaufmann",
+    "date": "2019-07-24T09:02:11+01:00",
+    "html": "<p>OK. I will try to deliver 🙂 </p>"
+  },
+  {
+    "id": 3103,
+    "parent": 0,
+    "author": "Bikash",
+    "date": "2019-07-24T09:22:57+01:00",
+    "html": "<p>Thanks a lot Mike.</p>"
+  },
+  {
+    "id": 3709,
+    "parent": 0,
+    "author": "Naveen Bathina",
+    "date": "2019-09-05T14:24:05+01:00",
+    "html": "<p>Can you give solution for Ubuntu 1608 Agent ?</p>"
+  },
+  {
+    "id": 3710,
+    "parent": 3709,
+    "author": "Mike Kaufmann",
+    "date": "2019-09-05T13:58:50+01:00",
+    "html": "<p>Have you tried the solution here: <a href=\"/2019/04/27/net-core-code-coverage-done-right/\" rel=\"nofollow ugc\">https://writeabout.net/2019/04/27/net-core-code-coverage-done-right/</a> </p>"
+  },
+  {
+    "id": 5868,
+    "parent": 0,
+    "author": "Amit",
+    "date": "2021-02-12T17:17:04+01:00",
+    "html": "<p>Hello MIke,<br>\nI am trying to follow the article to get test coverage on Sonar Cube server, However, I am not able to proceed correctly as the image links in above post are broken. Can you please help here. Thanks a lot.</p>"
+  },
+  {
+    "id": 5869,
+    "parent": 5868,
+    "author": "Mike Kaufmann",
+    "date": "2021-02-12T19:25:54+01:00",
+    "html": "<p>Did you check <a href=\"/2019/04/27/net-core-code-coverage-done-right/\" rel=\"nofollow ugc\">https://writeabout.net/2019/04/27/net-core-code-coverage-done-right/</a> ? Also – which link is broken?</p>"
+  },
+  {
+    "id": 6539,
+    "parent": 0,
+    "author": "poorani",
+    "date": "2021-10-25T15:57:10+01:00",
+    "html": "<p>Hi i used same steps but code coverage is showing in pipeline but code coverage is 0% in sonarqube server url. Please tell me what am missing.</p>"
+  }
+]

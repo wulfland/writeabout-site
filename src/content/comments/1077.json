@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1759,
+    "parent": 0,
+    "author": "0xDEEF (@DavidDeSloovere)",
+    "date": "2017-08-05T13:40:59+01:00",
+    "html": "<p>I’m wondering if the nuget.config with disableSourceControlIntegration=true in it is still needed. Especially with git and the .gitignore file. I never had any luck with the .tfignore file, that seemed like a hoax 😉</p>"
+  },
+  {
+    "id": 1760,
+    "parent": 0,
+    "author": "deef",
+    "date": "2017-08-05T13:41:21+01:00",
+    "html": "<p>I’m wondering if the nuget.config with disableSourceControlIntegration=true in it is still needed. Especially with git and the .gitignore file. I never had any luck with the .tfignore file, that seemed like a hoax 😉</p>"
+  },
+  {
+    "id": 1761,
+    "parent": 0,
+    "author": "Mike Kaufmann",
+    "date": "2017-08-05T13:46:47+01:00",
+    "html": "<p>I think this is the default now. You don’t have to do it manually now. But no – this was not a hoax. I did it in a lot of projects.</p>"
+  },
+  {
+    "id": 1762,
+    "parent": 1761,
+    "author": "deef",
+    "date": "2017-08-05T13:55:46+01:00",
+    "html": "<p>Thanks for the fast reply.<br>\nYou might be right that this is done automatically for TFVC now.<br>\nI think I’m gonna remove those .nuget/nuget.config files when migrating all our project from TFVC to GIT.<br>\nAlso, the template .gitignore file for ‘Visual Studio’ has all the right entries: <a href=\"https://github.com/github/gitignore/blob/master/VisualStudio.gitignore#L164\" rel=\"nofollow ugc\">https://github.com/github/gitignore/blob/master/VisualStudio.gitignore#L164</a></p>"
+  },
+  {
+    "id": 1763,
+    "parent": 1762,
+    "author": "Mike Kaufmann",
+    "date": "2017-08-05T14:02:08+01:00",
+    "html": "<p>Yes – I only use it if I have custom feeds or a proxy server… I f not you can remove them all.</p>"
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1464,
+    "parent": 0,
+    "author": "Roll out a service fabric application with LaunchDarkly and VSTS &#8211; writeabout.net",
+    "date": "2016-12-13T17:05:19+01:00",
+    "html": "<p>[…] showed you in one of my last posts, how easy it is to deploy a service fabric application with VSTS. I demoed this last week at my […]</p>"
+  },
+  {
+    "id": 1937,
+    "parent": 0,
+    "author": "totosan1",
+    "date": "2017-11-30T18:42:45+01:00",
+    "html": "<p>Hey Mike, maybe, I can support your article with this here: <a href=\"http://tomow.de/alm/deploy-application-into-azure-service-fabric-with-vsts-and-aad/\" rel=\"nofollow ugc\">http://tomow.de/alm/deploy-application-into-azure-service-fabric-with-vsts-and-aad/</a> It’s about getting AAD-Auth and Service Fabric Cluster from VSTS. 🙂</p>"
+  }
+]
