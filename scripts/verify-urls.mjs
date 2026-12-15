@@ -49,7 +49,7 @@ async function check(row) {
   if (status === 301 || status === 302 || status === 307 || status === 308) {
     const loc = absLoc(res, full);
     detail.location = loc;
-    if (status !== 301) fails.push(`redirect is ${status}, not 301`);
+    if (status !== 301 && !expected.includes(String(status))) fails.push(`redirect is ${status}, not 301`);
     const t = row.target;
     if (/^https?:\/\//.test(t)) {
       const want = toLocal(t);
@@ -62,7 +62,7 @@ async function check(row) {
     else if (row.type !== 'special') {
       const html = await hop.text();
       const cu = canonicalOf(html);
-      const want = new URL(loc.replace(base, ORIGIN)).toString();
+      const want = new URL(loc.replace(base, ORIGIN).replace(/[?#].*$/, '')).toString();
       if (cu && cu !== want) fails.push(`target canonical ${cu}, expected ${want}`);
     }
   } else if (status === 200) {
@@ -70,6 +70,10 @@ async function check(row) {
     detail.contentType = ct;
     if (row.note === 'rss') {
       if (!ct.includes('application/rss+xml')) fails.push(`feed content-type ${ct}`);
+    } else if (!ct.includes('text/html')) {
+      // assets such as /favicon.ico: must have a body and an image type
+      if (!(await res.arrayBuffer()).byteLength) fails.push('empty body');
+      if (!ct.includes('image/')) fails.push(`content-type ${ct}`);
     } else {
       const html = await res.text();
       const cu = canonicalOf(html);

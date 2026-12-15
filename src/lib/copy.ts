@@ -4,11 +4,29 @@ import path from 'node:path';
 import { parse } from 'yaml';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 
+/**
+ * Review markers such as "[G1]" or "[G1 Q3: ...]" are for the reviewer and never render. Table cells that only held a
+ * marker become empty; rows and lines left with nothing are dropped.
+ */
+export function stripReviewMarkers(text: string): string {
+  return text
+    .split('\n')
+    .map((line) => {
+      const had = /\[(?:G\d+|TODO|OPEN|CONFIRM)\b[^\]]*\](?!\()/.test(line);
+      if (!had) return line;
+      const clean = line.replace(/\[(?:G\d+|TODO|OPEN|CONFIRM)\b[^\]]*\](?!\()/g, '').replace(/ {2,}/g, ' ');
+      if (/^\s*\|/.test(line)) return clean.replace(/[|\s]/g, '') === '' ? null : clean;
+      return clean.trim() === '' ? null : clean;
+    })
+    .filter((l): l is string => l !== null)
+    .join('\n');
+}
+
 export async function readCopy(name: string) {
   const raw = fs.readFileSync(path.resolve('migration/copy', `${name}.md`), 'utf8');
   const m = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
   const data = m ? (parse(m[1]) as Record<string, string>) : {};
-  const body = (m ? m[2] : raw).replace(/<!--[\s\S]*?-->/g, '').trim();
+  const body = stripReviewMarkers((m ? m[2] : raw).replace(/<!--[\s\S]*?-->/g, '')).trim();
   const proc = await createMarkdownProcessor({ syntaxHighlight: false });
   const { code } = await proc.render(body);
   return { data, body, html: code };

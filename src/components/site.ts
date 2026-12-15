@@ -30,4 +30,7 @@ export const LINKS = {
   linkedin: { label: 'LinkedIn', href: 'https://www.linkedin.com/in/mikaufmann/' },
   github: { label: 'GitHub', href: 'https://github.com/wulfland' },
   rss: { label: 'RSS', href: '/feed/' },
+  // Legal pages live on the book site and cover this blog too (decided by Michael, 2026-12-15).
+  privacy: { label: 'Privacy', href: 'https://thehorizonproblem.com/privacy/' },
+  legal: { label: 'Legal', href: 'https://thehorizonproblem.com/legal/' },
 } as const;

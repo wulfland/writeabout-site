@@ -4,14 +4,36 @@
  * into view, and the giscus theme follows the site's light/dark toggle (postMessage).
  */
 interface Props { term?: string }
+
+// The giscus app must be installed on the repository, otherwise every post shows an error box.
+// Checked once per build (GET, 10 s timeout): no "error" field -> render. Network failure -> render (fail open).
+const REPO = 'wulfland/writeabout-site';
+const g = globalThis as { __giscusCheck?: Promise<boolean> };
+g.__giscusCheck ??= (async () => {
+  try {
+    const res = await fetch(`https://giscus.app/api/discussions/categories?repo=${REPO}`, { signal: AbortSignal.timeout(10_000) });
+    const body: { error?: unknown } = await res.json().catch(() => ({}));
+    if (body && body.error) {
+      console.warn(`[giscus] not rendering comments: ${String(body.error)} (install the giscus app on ${REPO})`);
+      return false;
+    }
+    return true;
+  } catch (e) {
+    console.warn(`[giscus] could not check the installation (${(e as Error).message}); rendering the section anyway`);
+    return true;
+  }
+})();
+const enabled = await g.__giscusCheck;
 ---
 
+{enabled && (
 <section class="giscus-section" aria-labelledby="giscus-title" data-giscus>
   <h2 id="giscus-title" class="giscus-section__title">Comments</h2>
   <p class="muted giscus-section__note">Comments use GitHub Discussions. Sign in with GitHub to take part.</p>
   <div class="giscus"></div>
   <noscript><p class="muted">Comments need JavaScript.</p></noscript>
 </section>
+)}
 
 <script>
   const section = document.querySelector<HTMLElement>('[data-giscus]');

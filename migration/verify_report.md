@@ -1,6 +1,6 @@
 # URL verification
 
-Base https://writeabout.kaufmannm.workers.dev, 2026-12-15T18:45:28.884Z. 945 checks, 945 passed, 0 failed.
+Base http://localhost:8787, 2026-12-15T20:02:55.301Z. 994 checks, 994 passed, 0 failed.
 
 ## Failures
 
@@ -20,5 +20,6 @@ None.
 | shortlink | 144 | 0 |
 | special | 4 | 0 |
 | sitemap-other | 1 | 0 |
+| variant | 49 | 0 |
 | post-noslash | 144 | 0 |
 | feed-content-type | 1 | 0 |

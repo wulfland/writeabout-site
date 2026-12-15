@@ -364,7 +364,21 @@ const missing = [];
 const handouts = [];
 let copied = 0;
 let optimized = 0;
-for (const rel of [...usedUploads].sort()) {
+// Unreferenced attachments: media attached to posts in WordPress but not used in any body. Copied (never PDFs)
+// so old hotlinks and image-search hits to writeabout.net/wp-content/uploads/... keep working.
+const unreferenced = new Set();
+const pagesJson = fs.existsSync(path.join(ROOT, '_import/api/pages.json')) ? readJson('pages.json') : [];
+for (const post of [...posts, ...(Array.isArray(pagesJson) ? pagesJson : [])]) {
+  for (const att of Object.values(post.attachments || {})) {
+    const m = String(att.URL || '').match(UP_RE);
+    if (!m) continue;
+    const rel = decodeURIComponent(m[1]);
+    if (usedUploads.has(rel) || path.extname(rel).toLowerCase() === '.pdf') continue;
+    if (fs.existsSync(path.join(IN_MEDIA, rel))) unreferenced.add(rel);
+  }
+}
+let copiedUnreferenced = 0;
+for (const rel of [...new Set([...usedUploads, ...unreferenced])].sort()) {
   let src = path.join(IN_MEDIA, rel);
   if (!fs.existsSync(src)) { missing.push(rel); continue; }
   const ext = path.extname(rel).toLowerCase();
@@ -384,11 +398,13 @@ for (const rel of [...usedUploads].sort()) {
   fs.mkdirSync(path.dirname(dst), { recursive: true });
   fs.copyFileSync(src, dst);
   copied++;
+  if (unreferenced.has(rel)) copiedUnreferenced++;
 }
 fs.writeFileSync(path.join(ROOT, 'migration/handouts.json'), JSON.stringify(handouts, null, 2) + '\n');
 log.missingImages = missing;
 log.handouts = handouts.length;
 log.optimizedImages = optimized;
+log.unreferencedAttachmentsCopied = copiedUnreferenced;
 
 const uniq = (a, f = JSON.stringify) => [...new Map(a.map((x) => [f(x), x])).values()];
 fs.writeFileSync(REPORT_JSON, JSON.stringify({
@@ -397,4 +413,4 @@ fs.writeFileSync(REPORT_JSON, JSON.stringify({
   unknownMarkup: log.unknownMarkup, emptyAltPosts: log.emptyAlt, emptyAltTotal: Object.values(log.emptyAlt).reduce((a, b) => a + b, 0),
   droppedBlocks: log.droppedBlocks, internalUnmapped: uniq(log.internalUnmapped, String), germanPosts: log.germanPosts, notes: log.notes,
 }, null, 2) + '\n');
-console.log(`posts=${sorted.length} comments=${commentCount} in ${byPost.size} files; uploads copied=${copied} missing=${missing.length}; log: migration/a1_import_log.json`);
+console.log(`posts=${sorted.length} comments=${commentCount} in ${byPost.size} files; uploads copied=${copied} (unreferenced attachments ${copiedUnreferenced}) missing=${missing.length}; log: migration/a1_import_log.json`);
