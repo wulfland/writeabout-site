@@ -1,0 +1,183 @@
+/*
+ * writeabout.net design tokens: "dawn over a city skyline".
+ *
+ * Every semantic colour is written as light-dark(<dawn>, <night>). The page follows the
+ * operating system through `color-scheme: light dark`; the theme toggle pins it by setting
+ * data-theme="light" | "dark" on <html> (see global.css).
+ *
+ * Naming contract (enforced by scripts/check-contrast.mjs):
+ *   --bg-*      backgrounds
+ *   --fg-*      text colours; each one must appear in a checked pair (AA 4.5:1)
+ *   --ui-*      non-text UI (focus rings, control borders, accent marks); 3:1 unless listed
+ *               as decorative in the script
+ *   --syntax-*  code token colours; each is checked against --bg-code (AA 4.5:1)
+ * Shiki themes are generated from the --syntax-* and --bg-code tokens (src/styles/shiki-themes.mjs),
+ * so this file is the single source of truth for code colours too.
+ */
+
+:root {
+  /* ------------------------------------------------------------------ */
+  /* Base palette: The Horizon Problem tokens (thehorizonproblem.com)   */
+  /* ------------------------------------------------------------------ */
+  --hz-navy: #11233f;
+  --hz-gold: #b5812c;
+  --hz-cream: #f7f4ed;
+  --hz-surface: #fffdf8;
+  --hz-blue: #2454a6;
+  --hz-ink: #101827;
+  --hz-muted: #5f6b7a;
+  --hz-line: #ded7ca;
+  --hz-gold-soft: #f1dfbd;
+
+  /* ------------------------------------------------------------------ */
+  /* New colours, each justified                                        */
+  /* ------------------------------------------------------------------ */
+  /* Night sky: the desaturated blue-gray of the book cover above the horizon. Needed for the
+     header band and for dark mode; navy alone is too saturated for large night areas. */
+  --night-950: #070d18; /* top of the band in dark mode, darkest point of the cover sky */
+  --night-900: #0b1322; /* dark-mode code background: one step deeper than the page */
+  --night-850: #0e1a2d; /* top of the band in light mode (navy, desaturated) */
+  --night-800: #111b2b; /* dark-mode page: "night before dawn" */
+  --night-750: #162235; /* dark-mode raised surface (cards, author box) */
+  --night-700: #1e2c42; /* bottom of the band near the horizon; dark-mode inline code */
+  --night-600: #2a3a52; /* dark-mode hairlines */
+  /* Dawn amber: the single warm accent of the cover (horizon glow). Brighter than --hz-gold
+     because it has to glow on night backgrounds; used for the horizon line and dark-mode accents. */
+  --dawn-amber: #e8a04a;
+  --dawn-amber-soft: #f0b977; /* amber as small text on night (AA on every night surface) */
+  /* Deep gold: --hz-gold darkened until small gold text passes AA on cream (gold itself is 3.0:1). */
+  --gold-deep: #835812;
+  /* Paper shades for code blocks and inline code: cream pushed one and two steps darker so code
+     reads as ink set into the page without leaving the warm palette. */
+  --paper-200: #efe9dd;
+  --paper-300: #e8e0d1;
+  /* Morning blue: --hz-blue lifted for links on night backgrounds (blue itself is 2.4:1 there). */
+  --blue-morning: #9dbdf5;
+  /* Mist: cool gray-blue for secondary text on the night band and in dark mode. */
+  --mist-300: #c0cada;
+  --mist-400: #9eabbe;
+  /* Ember: amber shifted toward red. Only for warnings and deletions, where gold would read as
+     "accent" instead of "attention". */
+  --ember-700: #9c3b22;
+  --ember-300: #f2a085;
+
+  /* ------------------------------------------------------------------ */
+  /* Semantic colours                                                    */
+  /* ------------------------------------------------------------------ */
+  --bg-page: light-dark(var(--hz-cream), var(--night-800));
+  --bg-surface: light-dark(var(--hz-surface), var(--night-750));
+  --bg-code: light-dark(var(--paper-200), var(--night-900));
+  --bg-inline-code: light-dark(var(--paper-300), var(--night-700));
+  --bg-band-top: light-dark(var(--night-850), var(--night-950));
+  --bg-band-bottom: light-dark(#203047, var(--night-800)); /* #203047: night-700 a touch lighter so the band brightens toward the horizon like the cover */
+  /* Skyline silhouette at the foot of the band: one step darker than --bg-band-bottom (decorative). */
+  --bg-skyline: light-dark(#172539, #0b1322);
+  /* Horizon haze: amber glow composited over --bg-band-bottom just above the horizon line. */
+  --bg-band-glow: rgb(232 160 74 / 0.16);
+  --bg-selection: light-dark(var(--hz-gold-soft), #3b3424); /* #3b3424: gold-soft dimmed for night, keeps the warm selection */
+  --bg-table-head: light-dark(var(--paper-200), var(--night-750));
+  --bg-callout-note: light-dark(#e7edf7, #15253d); /* blue tint of --hz-blue / of night */
+  --bg-callout-tip: light-dark(#f6ebd6, #261f14); /* gold-soft lightened / gold in night */
+  --bg-callout-warn: light-dark(#f7e4dc, #2a1914); /* ember tint, see --ember-* */
+  --bg-badge: light-dark(var(--paper-300), var(--night-700));
+  --bg-badge-keynote: light-dark(var(--hz-navy), var(--dawn-amber));
+  --bg-badge-workshop: light-dark(var(--hz-gold-soft), #2c3b55); /* #2c3b55: night-600 lifted, a cool counterpart to the amber keynote badge */
+  --bg-button: light-dark(var(--hz-navy), var(--dawn-amber));
+
+  --fg-text: light-dark(var(--hz-ink), #e3ddd1); /* #e3ddd1: cream dimmed so long reading at night does not glare */
+  --fg-heading: light-dark(var(--hz-navy), #f6f1e7);
+  --fg-muted: light-dark(#56616f, var(--mist-400)); /* #56616f: --hz-muted one step darker so it also passes on code/paper backgrounds */
+  --fg-link: light-dark(var(--hz-blue), var(--blue-morning));
+  --fg-link-hover: light-dark(var(--gold-deep), var(--dawn-amber-soft));
+  --fg-accent: light-dark(var(--gold-deep), var(--dawn-amber-soft));
+  --fg-inline-code: light-dark(#1a2b4a, #f1dcb8); /* navy on paper / warm cream on night */
+  --fg-band: var(--hz-cream);
+  --fg-band-muted: var(--mist-300);
+  --fg-band-accent: var(--dawn-amber-soft);
+  --fg-callout-note: light-dark(var(--hz-blue), var(--blue-morning));
+  --fg-callout-tip: light-dark(var(--gold-deep), var(--dawn-amber-soft));
+  --fg-callout-warn: light-dark(var(--ember-700), var(--ember-300));
+  --fg-badge: light-dark(var(--hz-navy), var(--mist-300));
+  --fg-badge-keynote: light-dark(var(--hz-cream), var(--night-950));
+  --fg-badge-workshop: light-dark(#6e4a10, #f6f1e7); /* gold-deep darkened for the gold-soft badge */
+  --fg-button: light-dark(var(--hz-cream), var(--night-950));
+
+  --ui-accent: light-dark(var(--hz-gold), var(--dawn-amber));
+  --ui-focus: light-dark(var(--hz-blue), var(--dawn-amber));
+  --ui-band-focus: var(--dawn-amber);
+  --ui-border-strong: light-dark(#737d8a, #6b7a90); /* control borders; muted grays that reach 3:1 */
+  --ui-band-border: #8496b2; /* toggle border on the band */
+  --ui-line: light-dark(var(--hz-line), var(--night-600)); /* decorative hairlines */
+  --ui-horizon: var(--dawn-amber); /* decorative horizon line */
+  --ui-shadow: light-dark(rgb(17 35 63 / 0.10), rgb(0 0 0 / 0.45));
+
+  /* ------------------------------------------------------------------ */
+  /* Syntax colours (derived from the palette, AA on --bg-code)         */
+  /* ------------------------------------------------------------------ */
+  --syntax-text: light-dark(#1a2436, #dcd6ca);
+  --syntax-comment: light-dark(#5d6573, #8f9bb0); /* muted, italic */
+  --syntax-keyword: light-dark(#2454a6, #93b6f2); /* horizon blue */
+  --syntax-string: light-dark(#7a5212, #e6b36b); /* gold */
+  --syntax-number: light-dark(#9c3b22, #f2a085); /* ember: constants, numbers, booleans */
+  --syntax-function: light-dark(#1f5f6e, #8fd0d6); /* steel teal: the glass of the cover */
+  --syntax-type: light-dark(#6a3d8f, #c9aef0); /* dusk violet: types, classes */
+  --syntax-property: light-dark(#11233f, #b9c7dc); /* navy / mist: keys, properties, variables */
+  --syntax-punctuation: light-dark(#4d5869, #9aa6b8);
+  --syntax-tag: light-dark(#1f5f6e, #8fd0d6);
+  --syntax-inserted: light-dark(#2f6b2f, #9fd49a); /* diff only; green is not otherwise used */
+  --syntax-deleted: light-dark(#9c3b22, #f2a085);
+
+  /* ------------------------------------------------------------------ */
+  /* Typography                                                          */
+  /* ------------------------------------------------------------------ */
+  --font-serif: 'Source Serif 4', 'Source Serif Fallback', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', 'Inter Fallback', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'JetBrains Mono Fallback', ui-monospace, 'SF Mono', Menlo, Consolas, 'Courier New', monospace;
+
+  --text-xs: 0.8125rem; /* 13px: badges, labels */
+  --text-sm: 0.9375rem; /* 15px: meta, captions, nav */
+  --text-base: clamp(1.0625rem, 1.03rem + 0.16vw, 1.125rem); /* 17-18px body */
+  --text-code: 0.875em; /* relative to the surrounding text */
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.3rem, 1.2rem + 0.45vw, 1.5rem); /* h3 */
+  --text-2xl: clamp(1.55rem, 1.35rem + 0.9vw, 2rem); /* h2 */
+  --text-3xl: clamp(2rem, 1.55rem + 2vw, 3rem); /* post title */
+  --text-4xl: clamp(2.4rem, 1.75rem + 2.9vw, 3.75rem); /* display */
+
+  --leading-body: 1.7;
+  --leading-snug: 1.35;
+  --leading-tight: 1.15;
+  --tracking-heading: -0.012em;
+  --tracking-caps: 0.12em;
+
+  /* 68-72 characters of Inter at body size (measured in scripts/screenshot.mjs). */
+  --measure: 33.5em;
+  --measure-wide: 52rem; /* code blocks, tables and figures may break out to this width */
+  --page-max: 72rem;
+
+  /* ------------------------------------------------------------------ */
+  /* Space, radius, shadow, motion                                      */
+  /* ------------------------------------------------------------------ */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4.5rem;
+  --space-3xl: 6rem;
+  --gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px var(--ui-shadow);
+  --shadow-md: 0 12px 32px -16px var(--ui-shadow), 0 2px 6px -2px var(--ui-shadow);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 120ms;
+  --duration-base: 220ms;
+}

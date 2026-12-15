@@ -1,0 +1,450 @@
+---
+// Design system reference for writeabout.net. noindex, excluded from the sitemap (astro.config.mjs).
+// Every colour swatch shows the dawn (light) value on the left and the night (dark) value on the
+// right, whatever theme is active, by forcing color-scheme on each half.
+import PageLayout from '../layouts/PageLayout.astro';
+import HorizonLine from '../components/HorizonLine.astro';
+import Callout from '../components/Callout.astro';
+import TagList from '../components/TagList.astro';
+import PostCard from '../components/PostCard.astro';
+import AuthorBox from '../components/AuthorBox.astro';
+import TalkList from '../components/TalkList.astro';
+import CodeCopy from '../components/CodeCopy.astro';
+import { Content as SamplePost } from '../components/styleguide/sample-post.md';
+import { AUTHOR_SAMPLE, TALKS_SAMPLE } from '../components/styleguide/samples';
+import { parseTokens, resolveToken } from '../styles/token-utils.mjs';
+import tokensCss from '../styles/tokens.css?raw';
+
+const tokens = parseTokens(tokensCss);
+const names = Object.keys(tokens);
+const colourGroups = [
+  { title: 'Horizon base palette', prefix: '--hz-' },
+  { title: 'Added colours (each justified in tokens.css)', prefix: /^--(night|dawn|gold-deep|paper|blue-morning|mist|ember)/ },
+  { title: 'Backgrounds', prefix: '--bg-' },
+  { title: 'Text', prefix: '--fg-' },
+  { title: 'UI and ornament', prefix: '--ui-' },
+  { title: 'Syntax (on --bg-code)', prefix: '--syntax-' },
+].map((g) => ({
+  ...g,
+  items: names
+    .filter((n) => (typeof g.prefix === 'string' ? n.startsWith(g.prefix) : g.prefix.test(n)))
+    .map((n) => {
+      let light = '';
+      let dark = '';
+      try {
+        light = resolveToken(tokens, n, 'light');
+        dark = resolveToken(tokens, n, 'dark');
+      } catch {
+        /* non-colour token */
+      }
+      return { name: n, light, dark };
+    })
+    .filter((t) => /^(#|rgb)/.test(t.light)),
+}));
+
+const typeScale = [
+  ['--text-4xl', 'Display', 'serif'],
+  ['--text-3xl', 'Post title', 'serif'],
+  ['--text-2xl', 'Heading 2', 'serif'],
+  ['--text-xl', 'Heading 3', 'serif'],
+  ['--text-lg', 'Lead', 'sans'],
+  ['--text-base', 'Body', 'sans'],
+  ['--text-sm', 'Meta, nav, captions', 'sans'],
+  ['--text-xs', 'Badges, labels', 'sans'],
+];
+const spaces = ['--space-3xs', '--space-2xs', '--space-xs', '--space-s', '--space-m', '--space-l', '--space-xl', '--space-2xl', '--space-3xl'];
+const radii = ['--radius-sm', '--radius-md', '--radius-lg', '--radius-pill'];
+const sections = [
+  ['colour', 'Colour'],
+  ['type', 'Typography'],
+  ['space', 'Space, radius, shadow'],
+  ['components', 'Components'],
+  ['talks', 'TalkList'],
+  ['sample', 'Sample post'],
+];
+---
+
+<PageLayout
+  title="Styleguide"
+  eyebrow="Design system"
+  lead="Dawn over a city skyline: a night band with one amber horizon line, a cream reading surface, navy ink and gold accents. Everything on this page is rendered from the real tokens and components."
+  prose={false}
+  noindex
+>
+  <nav class="sg-toc" aria-label="Styleguide sections">
+    <ul>
+      {sections.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}
+      <li><a href="/styleguide/sample-post/">Sample post page →</a></li>
+    </ul>
+  </nav>
+
+  <section id="colour" class="sg-section">
+    <h2>Colour</h2>
+    <p class="sg-note">
+      Left half: dawn (light). Right half: night before dawn (dark). Contrast of every text pair is proven by
+      <code>node scripts/check-contrast.mjs</code>.
+    </p>
+    {
+      colourGroups.map((g) => (
+        <>
+          <h3>{g.title}</h3>
+          <ul class="sg-swatches">
+            {g.items.map((t) => (
+              <li class="sg-swatch">
+                <span class="sg-swatch__chip" aria-hidden="true">
+                  <span style={`color-scheme: light; background: var(${t.name})`} />
+                  <span style={`color-scheme: dark; background: var(${t.name})`} />
+                </span>
+                <code class="sg-swatch__name">{t.name}</code>
+                <span class="sg-swatch__value">{t.light === t.dark ? t.light : `${t.light} / ${t.dark}`}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      ))
+    }
+  </section>
+
+  <section id="type" class="sg-section">
+    <h2>Typography</h2>
+    <div class="sg-fonts">
+      <div>
+        <p class="eyebrow">Headings</p>
+        <p class="sg-font sg-font--serif">Source Serif 4</p>
+        <p class="muted">SemiBold 600, Italic 400. A book serif for titles and quotes.</p>
+      </div>
+      <div>
+        <p class="eyebrow">Body and UI</p>
+        <p class="sg-font sg-font--sans">Inter</p>
+        <p class="muted">Regular 400, Italic 400, SemiBold 600. The sans of thehorizonproblem.com.</p>
+      </div>
+      <div>
+        <p class="eyebrow">Code</p>
+        <p class="sg-font sg-font--mono">JetBrains Mono</p>
+        <p class="muted">Regular 400, ligatures off: <code>!= =&gt; -&gt; === &lt;=</code></p>
+      </div>
+    </div>
+    <h3>Scale</h3>
+    <ul class="sg-scale">
+      {
+        typeScale.map(([token, label, family]) => (
+          <li>
+            <code>{token}</code>
+            <span class:list={['sg-scale__sample', `sg-scale__sample--${family}`]} style={`font-size: var(${token})`}>
+              {label}: Git für Dummies, trunk-based
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+    <h3>Measure</h3>
+    <div class="prose sg-measure">
+      <p>
+        The reading column is held to <code>--measure</code> (33.5em of Inter at body size), about 70 characters per
+        line. Line height is 1.7, generous enough for long technical posts that mix prose, inline <code>code</code>,
+        and links such as <a href="#type">this one</a>. Ä, ö, ü and ß are in the subset because a fifth of the
+        archive is German.
+      </p>
+    </div>
+  </section>
+
+  <section id="space" class="sg-section">
+    <h2>Space, radius, shadow</h2>
+    <ul class="sg-space">
+      {
+        spaces.map((s) => (
+          <li>
+            <code>{s}</code>
+            <span class="sg-space__bar" style={`width: var(${s})`} />
+          </li>
+        ))
+      }
+    </ul>
+    <div class="sg-radii">
+      {radii.map((r) => <div class="sg-radius" style={`border-radius: var(${r})`}><code>{r}</code></div>)}
+      <div class="sg-radius sg-shadow-sm"><code>--shadow-sm</code></div>
+      <div class="sg-radius sg-shadow-md"><code>--shadow-md</code></div>
+    </div>
+  </section>
+
+  <section id="components" class="sg-section">
+    <h2>Components</h2>
+
+    <h3>HorizonLine</h3>
+    <p class="sg-note">The band variant sits at the foot of the header on every page (with the skyline). The rule variant divides content:</p>
+    <HorizonLine />
+
+    <h3>Buttons and badges</h3>
+    <div class="sg-row">
+      <a class="button" href="#components">Primary action</a>
+      <a class="button button--secondary" href="#components">Secondary</a>
+      <span class="badge">Deutsch</span>
+      <span class="badge badge--keynote">Keynote</span>
+      <span class="badge badge--workshop">Workshop</span>
+      <span class="badge">Talk</span>
+      <span class="eyebrow">Eyebrow label</span>
+    </div>
+
+    <h3>TagList</h3>
+    <TagList tags={['GitHub Actions', 'DevOps', 'Azure', 'Git', '.NET', 'AI']} />
+    <div class="sg-gap"><TagList tags={[{ label: 'Git', href: '/category/git/' }, { label: 'DevSecOps', href: '/category/devsecops/' }]} size="md" label="Categories" /></div>
+
+    <h3>Callout</h3>
+    <div class="sg-stack sg-narrow">
+      <Callout type="note">This post is from 2014. Some of the tooling it describes has changed since.</Callout>
+      <Callout type="tip" title="Tip">Use <code>git switch -c</code> instead of <code>git checkout -b</code>; it only switches branches.</Callout>
+      <Callout type="warning">A force push rewrites history. Only use it on your own private branch.</Callout>
+    </div>
+
+    <h3>PostCard</h3>
+    <div class="sg-cards">
+      <PostCard
+        title="MyFlow: A successful git branching model for DevOps teams"
+        href="/styleguide/sample-post/"
+        date={new Date('2021-12-21')}
+        excerpt="The most popular workflow for git is still git-flow. But even its author says it is not the best workflow for cloud services, apps, or web applications. Here is a lightweight, trunk-based alternative with a name and a chart."
+        readingTime={12}
+        tags={['git', 'GitHub', 'branching']}
+        featured
+      />
+      <PostCard
+        title="TFS 2010 Teambuild für SharePoint- und Silverlight Projekte"
+        href="/2011/11/21/tfs-2010-teambuild-fur-sharepoint-und-silverlight-projekte/"
+        date={new Date('2011-11-21')}
+        excerpt="Ein Teambuild erhöht in hohem Maße die Qualität von Softwareprojekten."
+        readingTime={4}
+        lang="de"
+        tags={['TFS', 'SharePoint']}
+      />
+      <PostCard
+        title="Hotfixes upstream first"
+        href="/styleguide/sample-post/#hotfix"
+        date={new Date('2022-01-08')}
+        excerpt="Fix in main, cherry-pick into the release. A card with a cover image (explicit width and height, rendered 16:9)."
+        readingTime={3}
+        cover={{ src: '/wp-content/uploads/2021/12/b17827_11_006.png', alt: 'Diagram of the hotfix flow', width: 3771, height: 2035 }}
+      />
+    </div>
+
+    <h3>AuthorBox</h3>
+    <div class="sg-stack sg-narrow">
+      <AuthorBox {...AUTHOR_SAMPLE} headingLevel={3} />
+      <AuthorBox name="Marius Boden" bio="Guest author. Without a photo the box shows a monogram; the book line can be switched off." book={false} href="#components" headingLevel={3} />
+    </div>
+  </section>
+
+  <section id="talks" class="sg-section">
+    <h2>TalkList</h2>
+    <p class="sg-note">Field names match <code>src/data/talks.yaml</code>.</p>
+    <div class="sg-narrow">
+      <TalkList talks={TALKS_SAMPLE} headingLevel={3} />
+    </div>
+  </section>
+
+  <section id="sample" class="sg-section">
+    <h2>Sample post</h2>
+    <p class="sg-note">
+      The full post body with the prose styles. See it in <a href="/styleguide/sample-post/">PostLayout</a>.
+    </p>
+    <div class="prose sg-sample">
+      <SamplePost />
+    </div>
+  </section>
+  <CodeCopy />
+</PageLayout>
+
+<style>
+  .sg-toc ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.2rem;
+    margin: 0 0 var(--space-xl);
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+  .sg-section {
+    padding-block: var(--space-xl);
+    border-top: 1px solid var(--ui-line);
+  }
+  .sg-section > h2 {
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-s);
+  }
+  .sg-section h3 {
+    font-size: var(--text-lg);
+    margin: var(--space-l) 0 var(--space-s);
+  }
+  .sg-note {
+    margin: 0 0 var(--space-s);
+    max-width: 40rem;
+    color: var(--fg-muted);
+    font-size: var(--text-sm);
+  }
+  .sg-section :not(pre) > code {
+    font-size: 0.85em;
+  }
+
+  .sg-swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    gap: var(--space-s);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sg-swatch {
+    display: grid;
+    gap: 0.2rem;
+    min-width: 0;
+    font-size: var(--text-xs);
+  }
+  .sg-swatch__chip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 3.25rem;
+    overflow: hidden;
+    border: 1px solid var(--ui-line);
+    border-radius: var(--radius-md);
+  }
+  .sg-swatch__name {
+    font-size: 0.8rem;
+    color: var(--fg-heading);
+    overflow-wrap: anywhere;
+  }
+  .sg-swatch__value {
+    color: var(--fg-muted);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    overflow-wrap: anywhere;
+  }
+
+  .sg-fonts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-m);
+  }
+  .sg-fonts p {
+    margin: 0 0 0.25rem;
+  }
+  .sg-font {
+    font-size: 2rem;
+    line-height: 1.2;
+    color: var(--fg-heading);
+  }
+  .sg-font--serif {
+    font-family: var(--font-serif);
+    font-weight: 600;
+  }
+  .sg-font--sans {
+    font-family: var(--font-sans);
+  }
+  .sg-font--mono {
+    font-family: var(--font-mono);
+    font-size: 1.7rem;
+  }
+  .sg-scale {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sg-scale li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
+    padding-block: 0.6rem;
+    border-bottom: 1px solid var(--ui-line);
+  }
+  @media (min-width: 48rem) {
+    .sg-scale li {
+      grid-template-columns: 8rem minmax(0, 1fr);
+      align-items: baseline;
+    }
+  }
+  .sg-scale code {
+    font-size: 0.78rem;
+    color: var(--fg-muted);
+  }
+  .sg-scale__sample {
+    line-height: 1.15;
+    color: var(--fg-heading);
+    overflow-wrap: anywhere;
+  }
+  .sg-scale__sample--serif {
+    font-family: var(--font-serif);
+    font-weight: 600;
+  }
+  .sg-measure > p {
+    outline: 1px dashed color-mix(in srgb, var(--ui-accent) 60%, transparent);
+    outline-offset: 6px;
+  }
+
+  .sg-space {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0 0 var(--space-l);
+    padding: 0;
+    list-style: none;
+  }
+  .sg-space li {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    align-items: center;
+    font-size: 0.8rem;
+  }
+  .sg-space__bar {
+    display: block;
+    height: 0.6rem;
+    border-radius: 2px;
+    background: var(--ui-accent);
+  }
+  .sg-radii {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+  }
+  .sg-radius {
+    display: grid;
+    place-items: center;
+    width: 8.5rem;
+    height: 5rem;
+    border: 1px solid var(--ui-line);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    font-size: 0.75rem;
+  }
+  .sg-shadow-sm {
+    box-shadow: var(--shadow-sm);
+  }
+  .sg-shadow-md {
+    box-shadow: var(--shadow-md);
+  }
+
+  .sg-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s);
+  }
+  .sg-gap {
+    margin-top: var(--space-s);
+  }
+  .sg-stack {
+    display: grid;
+    gap: var(--space-m);
+  }
+  .sg-narrow {
+    max-width: var(--measure);
+    font-size: var(--text-base);
+  }
+  .sg-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: var(--space-m);
+    align-items: start;
+  }
+  .sg-sample {
+    padding-top: var(--space-s);
+  }
+</style>

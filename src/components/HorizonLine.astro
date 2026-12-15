@@ -1,0 +1,121 @@
+---
+/**
+ * HorizonLine: the signature element. A thin amber line with a soft glow, like the sunrise
+ * at the horizon on the book cover.
+ *
+ * variant="band"  full-width line at the foot of the night band, optionally with a city
+ *                 skyline silhouette above it (used once per page by BaseLayout).
+ * variant="rule"  short centred divider for use inside content (decorative, aria-hidden).
+ */
+interface Props {
+  variant?: 'band' | 'rule';
+  /** Draw the skyline silhouette above the line (band variant only). Default true. */
+  skyline?: boolean;
+  class?: string;
+}
+const { variant = 'rule', skyline = true, class: className } = Astro.props;
+
+// Deterministic skyline: a seeded generator so every build draws the same city.
+function buildSkyline(width = 1440, height = 56) {
+  let seed = 20111121; // the first post on writeabout.net, 2011-11-21
+  const rand = () => ((seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296);
+  let x = 0;
+  let d = `M0 ${height}`;
+  while (x < width) {
+    const w = 14 + Math.round(rand() * 42);
+    // Taller towers toward the centre-right, like the cover's skyline.
+    const centre = 1 - Math.abs(x / width - 0.62) * 1.25;
+    const h = Math.round(8 + rand() * 26 + Math.max(0, centre) * rand() * 22);
+    const top = height - Math.min(h, height - 4);
+    d += ` V${top}`;
+    if (rand() > 0.82 && w > 20) {
+      const mid = x + Math.round(w / 2);
+      d += ` H${mid - 1} V${Math.max(1, top - 7)} H${mid + 1} V${top}`;
+    }
+    d += ` H${x + w}`;
+    x += w;
+  }
+  d += ` V${height} Z`;
+  return { d, width, height };
+}
+const city = buildSkyline();
+---
+
+{
+  variant === 'band' ? (
+    <div class:list={['horizon', className]} aria-hidden="true">
+      {skyline && (
+        <svg
+          class="horizon__skyline"
+          viewBox={`0 0 ${city.width} ${city.height}`}
+          preserveAspectRatio="xMidYMax slice"
+          width={city.width}
+          height={city.height}
+          focusable="false"
+        >
+          <path d={city.d} />
+        </svg>
+      )}
+      <span class="horizon__line" />
+    </div>
+  ) : (
+    <div class:list={['horizon-rule', className]} role="presentation" aria-hidden="true">
+      <span />
+    </div>
+  )
+}
+
+<style>
+  .horizon {
+    position: relative;
+    height: 3.5rem;
+    pointer-events: none;
+  }
+  .horizon__skyline {
+    position: absolute;
+    inset: auto 0 2px 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    z-index: 1; /* buildings stand in front of the glow */
+    fill: var(--bg-skyline);
+  }
+  .horizon__line,
+  .horizon-rule span {
+    display: block;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--ui-horizon) 55%, transparent) 14%,
+      var(--ui-horizon) 38%,
+      #f6c27a 58%,
+      var(--ui-horizon) 76%,
+      color-mix(in srgb, var(--ui-horizon) 55%, transparent) 90%,
+      transparent 100%
+    );
+  }
+  .horizon__line {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 3px;
+  }
+  /* The glow: light of a sun that has not risen yet, spilling up into the sky only. */
+  .horizon__line::before {
+    content: '';
+    position: absolute;
+    inset: auto 8% 100% 8%;
+    height: 1.75rem;
+    background: radial-gradient(ellipse 50% 100% at 50% 100%, rgb(232 160 74 / 0.32), transparent 75%);
+  }
+  .horizon-rule {
+    margin: var(--space-xl) auto;
+    width: min(14rem, 60%);
+  }
+  @media (max-width: 40rem) {
+    .horizon {
+      height: 2.25rem;
+    }
+  }
+</style>

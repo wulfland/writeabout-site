@@ -1,0 +1,109 @@
+---
+/**
+ * ThemeToggle: switches between the dawn (light) and night (dark) themes and stores the choice
+ * in localStorage("theme"). Without a stored choice the page follows prefers-color-scheme.
+ * Hidden (but space-reserving) when JavaScript is off, because it could not work.
+ * The early, render-blocking part lives in BaseLayout's <head> so there is no flash.
+ */
+---
+
+<button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme">
+  <!-- Sunrise over the horizon: shown in dark mode (click for dawn) -->
+  <svg class="theme-toggle__sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+    <path d="M3 17h18" />
+    <path d="M7 17a5 5 0 0 1 10 0" />
+    <path d="M12 6.5v2.5M5.6 9.6l1.7 1.7M18.4 9.6l-1.7 1.7M3.5 13.5h1.5M19 13.5h1.5" />
+    <path d="M8 20.5h8" />
+  </svg>
+  <!-- Crescent: shown in light mode (click for night) -->
+  <svg class="theme-toggle__moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+    <path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10Z" />
+  </svg>
+</button>
+
+<script>
+  const KEY = 'theme';
+  const root = document.documentElement;
+  const media = window.matchMedia('(prefers-color-scheme: dark)');
+  const current = () => (root.dataset.theme as 'light' | 'dark' | undefined) ?? (media.matches ? 'dark' : 'light');
+
+  function sync() {
+    const next = current() === 'dark' ? 'light' : 'dark';
+    for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]')) {
+      btn.setAttribute('aria-label', next === 'dark' ? 'Switch to dark theme' : 'Switch to light theme');
+      btn.dataset.mode = current();
+    }
+    // Browser chrome matches the top of the night band (--night-850 / --night-950 in tokens.css).
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', current() === 'dark' ? '#070d18' : '#0e1a2d');
+  }
+
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]')) {
+    btn.addEventListener('click', () => {
+      const next = current() === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try {
+        localStorage.setItem(KEY, next);
+      } catch {
+        /* private mode: the choice lasts for this page view */
+      }
+      sync();
+    });
+  }
+  media.addEventListener('change', sync);
+  sync();
+</script>
+
+<style>
+  .theme-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 1px solid var(--ui-band-border);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--fg-band);
+    cursor: pointer;
+    transition: color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+  }
+  .theme-toggle:hover {
+    color: var(--fg-band-accent);
+    border-color: var(--ui-band-focus);
+  }
+  .theme-toggle svg {
+    grid-area: 1 / 1;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: opacity var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out);
+  }
+  /* Show the icon of the theme you would switch to. Mirrors the colour-scheme rules in global.css. */
+  .theme-toggle__sun {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  :global(:root[data-theme='dark']) .theme-toggle__sun {
+    opacity: 1;
+    transform: none;
+  }
+  :global(:root[data-theme='dark']) .theme-toggle__moon {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .theme-toggle__sun {
+      opacity: 1;
+      transform: none;
+    }
+    :global(:root:not([data-theme='light'])) .theme-toggle__moon {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+  :global(html:not(.js)) .theme-toggle {
+    visibility: hidden;
+  }
+</style>

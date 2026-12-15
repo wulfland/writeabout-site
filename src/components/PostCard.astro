@@ -1,0 +1,146 @@
+---
+/**
+ * PostCard: one entry in a post list (home, archive, tag, category, related posts).
+ * The whole card is clickable through the title link (stretched link); tags stay separate links.
+ */
+import TagList, { type TagItem } from './TagList.astro';
+import { formatDate, isoDate } from './format';
+
+interface Props {
+  title: string;
+  href: string;
+  date: Date;
+  excerpt?: string;
+  tags?: TagItem[];
+  /** Minutes. */
+  readingTime?: number;
+  lang?: 'en' | 'de';
+  /** Optional cover; width/height are required so the card reserves its space. Rendered 16:9. */
+  cover?: { src: string; alt: string; width: number; height: number };
+  headingLevel?: 2 | 3;
+  /** Larger type for the first item on the home page. */
+  featured?: boolean;
+}
+const { title, href, date, excerpt, tags = [], readingTime, lang = 'en', cover, headingLevel = 2, featured = false } =
+  Astro.props;
+const H = `h${headingLevel}` as 'h2' | 'h3';
+---
+
+<article class:list={['post-card', { 'post-card--featured': featured, 'post-card--cover': cover }]} lang={lang === 'de' ? 'de' : undefined}>
+  {
+    cover && (
+      <img
+        class="post-card__cover"
+        src={cover.src}
+        alt={cover.alt}
+        width={cover.width}
+        height={cover.height}
+        loading="lazy"
+        decoding="async"
+      />
+    )
+  }
+  <div class="post-card__body">
+    <p class="post-card__meta">
+      <time datetime={isoDate(date)}>{formatDate(date)}</time>
+      {readingTime && <span>{readingTime} min read</span>}
+      {lang === 'de' && <span class="badge" title="Dieser Beitrag ist auf Deutsch">Deutsch</span>}
+    </p>
+    <H class="post-card__title">
+      <a href={href}>{title}</a>
+    </H>
+    {excerpt && <p class="post-card__excerpt">{excerpt}</p>}
+    {tags.length > 0 && <TagList tags={tags} />}
+  </div>
+</article>
+
+<style>
+  .post-card {
+    position: relative;
+    display: grid;
+    gap: var(--space-s);
+    padding: var(--space-m);
+    border: 1px solid var(--ui-line);
+    border-radius: var(--radius-lg);
+    background: var(--bg-surface);
+    transition: border-color var(--duration-base) ease, box-shadow var(--duration-base) ease, transform var(--duration-base) var(--ease-out);
+  }
+  .post-card:hover {
+    border-color: color-mix(in srgb, var(--ui-accent) 60%, var(--ui-line));
+    box-shadow: var(--shadow-md);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .post-card:hover {
+      transform: translateY(-2px);
+    }
+  }
+  .post-card__cover {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+  }
+  .post-card__body > * {
+    margin: 0;
+  }
+  .post-card__body > * + * {
+    margin-top: var(--space-2xs);
+  }
+  .post-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.9rem;
+    font-size: var(--text-sm);
+    color: var(--fg-muted);
+  }
+  .post-card__meta > span:not(.badge)::before {
+    content: '·';
+    margin-right: 0.9rem;
+    color: var(--ui-accent);
+  }
+  .post-card__title {
+    font-size: var(--text-xl);
+    line-height: 1.25;
+  }
+  .post-card--featured .post-card__title {
+    font-size: var(--text-2xl);
+  }
+  .post-card__title a {
+    color: var(--fg-heading);
+    text-decoration: none;
+  }
+  /* Stretched link: the card is one big target. */
+  .post-card__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .post-card__title a:hover {
+    color: var(--fg-link-hover);
+  }
+  .post-card__title a:focus-visible {
+    outline: none;
+  }
+  .post-card:has(.post-card__title a:focus-visible) {
+    outline: 2px solid var(--ui-focus);
+    outline-offset: 3px;
+  }
+  .post-card__excerpt {
+    color: var(--fg-text);
+    font-size: 0.97em;
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .post-card :global(.tag-list) {
+    position: relative;
+    z-index: 1;
+    margin-top: var(--space-xs);
+  }
+</style>

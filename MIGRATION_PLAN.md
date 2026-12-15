@@ -438,3 +438,9 @@ no URL changes. Separate approval before pushing.
 | Feed readers flooded | Original GUIDs in RSS |
 | Talks page shows something not yet public | `Events.md` submissions excluded by rule and by build check |
 | WXR conversion quality on 2011-era posts | Similarity threshold per post, manual list for the rest |
+
+## Handouts (decided 2026-12-15)
+
+The 9 conference handout PDFs (254 MB, up to 49 MB each; Workers serves at most 25 MiB per asset) live as assets of the
+GitHub release `handouts` in `wulfland/writeabout-site` (created 2026-12-15 with Michael's OK). `public/_redirects`
+sends each old `/wp-content/uploads/…pdf` URL with a 301 to its release asset. Post links keep the old URL.

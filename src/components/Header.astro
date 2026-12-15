@@ -1,0 +1,166 @@
+---
+/**
+ * Header: site name, the "author of The Horizon Problem" cross-link, primary navigation and the
+ * theme toggle. Sits inside the night band rendered by BaseLayout.
+ */
+import ThemeToggle from './ThemeToggle.astro';
+import { NAV, LINKS, SITE } from './site';
+
+interface Props {
+  /** Path used to mark the current nav item. Defaults to the request path. */
+  currentPath?: string;
+}
+const { currentPath = Astro.url.pathname } = Astro.props;
+const isCurrent = (item: (typeof NAV)[number]) =>
+  item.match ? item.match(currentPath) : currentPath.startsWith(item.href);
+---
+
+<header class="site-header container">
+  <div class="site-header__brand">
+    <a class="site-header__name" href="/" aria-label={`${SITE.name}, home`}>
+      writeabout<span>.net</span>
+    </a>
+    <p class="site-header__byline">
+      Michael Kaufmann, author of <a href={LINKS.book.href}>{LINKS.book.label}</a>
+    </p>
+  </div>
+  <nav class="site-nav" aria-label="Main">
+    <ul>
+      {
+        NAV.map((item) => (
+          <li>
+            <a href={item.href} aria-current={isCurrent(item) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <div class="site-header__tools">
+    <ThemeToggle />
+  </div>
+</header>
+
+<style>
+  .site-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'brand tools'
+      'nav nav';
+    align-items: center;
+    column-gap: var(--space-m);
+    row-gap: var(--space-2xs);
+    padding-block: var(--space-s) var(--space-2xs);
+  }
+  @media (min-width: 56rem) {
+    .site-header {
+      grid-template-columns: auto 1fr auto;
+      grid-template-areas: 'brand nav tools';
+      padding-block: var(--space-m) var(--space-s);
+    }
+  }
+  .site-header__brand {
+    grid-area: brand;
+    min-width: 0;
+  }
+  .site-header__name {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 1.45rem;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--fg-band);
+    text-decoration: none;
+  }
+  .site-header__name span {
+    color: var(--fg-band-accent);
+  }
+  .site-header__name:hover {
+    color: var(--fg-band);
+  }
+  .site-header__byline {
+    margin: 0.15rem 0 0;
+    font-size: var(--text-xs);
+    line-height: 1.4;
+    color: var(--fg-band-muted);
+  }
+  .site-header__byline a {
+    color: var(--fg-band-muted);
+    text-decoration-color: color-mix(in srgb, var(--fg-band-accent) 70%, transparent);
+  }
+  .site-header__byline a:hover {
+    color: var(--fg-band-accent);
+  }
+
+  .site-nav {
+    grid-area: nav;
+    min-width: 0;
+  }
+  @media (min-width: 56rem) {
+    .site-nav {
+      justify-self: end;
+    }
+  }
+  .site-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem 0.25rem;
+    margin: 0 0 0 -0.6rem;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 56rem) {
+    .site-nav ul {
+      margin: 0;
+    }
+  }
+  .site-nav a {
+    position: relative;
+    display: block;
+    padding: 0.45rem 0.6rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--fg-band-muted);
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+  }
+  @media (max-width: 26rem) {
+    .site-nav ul {
+      margin-left: -0.45rem;
+      gap: 0;
+    }
+    .site-nav a {
+      padding-inline: 0.45rem;
+      font-size: 0.875rem;
+    }
+    .site-nav a[aria-current='page']::after {
+      left: 0.45rem;
+      right: 0.45rem;
+    }
+  }
+  .site-nav a:hover {
+    color: var(--fg-band);
+  }
+  .site-nav a[aria-current='page'] {
+    color: var(--fg-band);
+  }
+  /* Current item: a short amber underline, a small horizon. */
+  .site-nav a[aria-current='page']::after {
+    content: '';
+    position: absolute;
+    left: 0.6rem;
+    right: 0.6rem;
+    bottom: 0.2rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--ui-band-focus);
+  }
+  .site-header__tools {
+    grid-area: tools;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+  }
+</style>

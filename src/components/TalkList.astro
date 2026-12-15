@@ -1,0 +1,184 @@
+---
+/**
+ * TalkList: talks grouped by year, newest first. Field names match src/data/talks.yaml (A3).
+ * type "keynote" and "track-keynote" get the navy/amber keynote badge, "workshop" the gold one;
+ * every other type is shown as a neutral badge with its label.
+ */
+import { formatPartialDate } from './format';
+
+export interface Talk {
+  id?: string;
+  /** "YYYY-MM-DD", "YYYY-MM" or "YYYY". */
+  date: string;
+  event: string;
+  city?: string;
+  country?: string;
+  online?: boolean;
+  type?: string;
+  title: string;
+  language?: 'en' | 'de' | string;
+  video?: string;
+  slides?: string;
+  co_speakers?: string[];
+}
+interface Props {
+  talks: Talk[];
+  /** Group by year with a year heading. Default true. */
+  groupByYear?: boolean;
+  /** Heading level of the year headings. Default 2. */
+  headingLevel?: 2 | 3;
+}
+const { talks, groupByYear = true, headingLevel = 2 } = Astro.props;
+const H = `h${headingLevel}` as 'h2' | 'h3';
+
+const typeLabel: Record<string, string> = {
+  keynote: 'Keynote',
+  'track-keynote': 'Track keynote',
+  workshop: 'Workshop',
+  talk: 'Talk',
+  panel: 'Panel',
+  meetup: 'Meetup',
+  'track-chair': 'Track chair',
+};
+const badgeClass = (t?: string) =>
+  t === 'keynote' || t === 'track-keynote' ? 'badge badge--keynote' : t === 'workshop' ? 'badge badge--workshop' : 'badge';
+
+const sorted = [...talks].sort((a, b) => b.date.localeCompare(a.date));
+const groups = groupByYear
+  ? [...new Set(sorted.map((t) => t.date.slice(0, 4)))].map((y) => ({ year: y, items: sorted.filter((t) => t.date.startsWith(y)) }))
+  : [{ year: '', items: sorted }];
+const place = (t: Talk) => (t.online ? 'Online' : [t.city, t.country].filter(Boolean).join(', '));
+---
+
+<div class="talk-list">
+  {
+    groups.map((g) => (
+      <section class="talk-list__year" aria-labelledby={g.year ? `talks-${g.year}` : undefined}>
+        {g.year && (
+          <H class="talk-list__year-heading" id={`talks-${g.year}`}>
+            {g.year}
+          </H>
+        )}
+        <ol class="talk-list__items">
+          {g.items.map((t) => {
+            const d = formatPartialDate(t.date);
+            return (
+              <li class="talk">
+                <p class="talk__when">
+                  <time datetime={d.iso}>{d.label}</time>
+                </p>
+                <div class="talk__main">
+                  <p class="talk__event">
+                    <span class="talk__event-name">{t.event}</span>
+                    {place(t) && <span class="talk__place">{place(t)}</span>}
+                  </p>
+                  <p class="talk__title" lang={t.language && t.language !== 'en' ? t.language : undefined}>
+                    {t.title}
+                  </p>
+                  <p class="talk__tags">
+                    {t.type && <span class={badgeClass(t.type)}>{typeLabel[t.type] ?? t.type}</span>}
+                    {t.language === 'de' && <span class="badge">Deutsch</span>}
+                    {t.video && (
+                      <a class="talk__link" href={t.video}>
+                        Video<span class="visually-hidden">: {t.title}</span>
+                      </a>
+                    )}
+                    {t.slides && (
+                      <a class="talk__link" href={t.slides}>
+                        Slides<span class="visually-hidden">: {t.title}</span>
+                      </a>
+                    )}
+                  </p>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .talk-list__year + .talk-list__year {
+    margin-top: var(--space-xl);
+  }
+  .talk-list__year-heading {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    font-size: var(--text-2xl);
+    margin: 0 0 var(--space-s);
+  }
+  .talk-list__year-heading::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--ui-horizon), transparent 70%);
+  }
+  .talk-list__items {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .talk {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem var(--space-m);
+    padding-block: var(--space-s);
+    border-bottom: 1px solid var(--ui-line);
+  }
+  .talk:last-child {
+    border-bottom: 0;
+  }
+  @media (min-width: 40rem) {
+    .talk {
+      grid-template-columns: 9.5rem minmax(0, 1fr);
+    }
+  }
+  .talk p {
+    margin: 0;
+  }
+  .talk__when {
+    font-size: var(--text-sm);
+    font-variant-numeric: tabular-nums;
+    color: var(--fg-muted);
+    padding-top: 0.15rem;
+  }
+  .talk__event {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.6rem;
+    align-items: baseline;
+    font-size: var(--text-sm);
+  }
+  .talk__event-name {
+    font-weight: 600;
+    color: var(--fg-heading);
+  }
+  .talk__place {
+    color: var(--fg-muted);
+  }
+  .talk__title {
+    margin-top: 0.15rem;
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 1.1rem;
+    line-height: 1.35;
+    color: var(--fg-heading);
+  }
+  .talk__tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.6rem;
+    margin-top: 0.45rem !important;
+  }
+  .talk__link {
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+  .talk__link::after {
+    content: ' →';
+  }
+</style>

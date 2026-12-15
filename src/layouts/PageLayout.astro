@@ -1,0 +1,78 @@
+---
+/**
+ * PageLayout: static pages (About, Talks, Publications, Search, archives). Title, optional
+ * eyebrow and lead sit in the night band; the body is either prose (default) or a free layout.
+ *
+ * Slots: default (body), head (forwarded to BaseLayout), hero-extra (more content in the band).
+ */
+import BaseLayout from './BaseLayout.astro';
+import CodeCopy from '../components/CodeCopy.astro';
+
+export interface Props {
+  title: string;
+  description?: string;
+  canonical?: string;
+  /** Small caps line above the title. */
+  eyebrow?: string;
+  /** One or two sentences below the title. */
+  lead?: string;
+  /** Wrap the body in the prose column. Default true; set false for lists and grids. */
+  prose?: boolean;
+  /** Body width when prose is false: "measure" (reading column) or "wide" (default). */
+  width?: 'measure' | 'wide';
+  lang?: 'en' | 'de';
+  ogImage?: string;
+  noindex?: boolean;
+}
+const { title, description, canonical, eyebrow, lead, prose = true, width = 'wide', lang = 'en', ogImage, noindex } = Astro.props;
+---
+
+<BaseLayout title={title} description={description ?? lead} canonical={canonical} lang={lang} ogImage={ogImage} noindex={noindex}>
+  <slot name="head" slot="head" />
+  <div class="page-hero" slot="hero">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1 class="page-hero__title">{title}</h1>
+    {lead && <p class="page-hero__lead">{lead}</p>}
+    <slot name="hero-extra" />
+  </div>
+  <div class:list={['page container', prose || width === 'wide' ? 'container--wide' : 'page--measure']}>
+    {
+      prose ? (
+        <div class="prose">
+          <slot />
+        </div>
+      ) : (
+        <slot />
+      )
+    }
+  </div>
+  {prose && <CodeCopy />}
+</BaseLayout>
+
+<style>
+  .page-hero {
+    max-width: var(--measure-wide);
+    margin-inline: auto;
+  }
+  .page-hero .eyebrow {
+    margin: 0 0 var(--space-xs);
+  }
+  .page-hero__title {
+    font-size: var(--text-4xl);
+    line-height: 1.05;
+    color: var(--fg-band);
+  }
+  .page-hero__lead {
+    max-width: 36em;
+    margin: var(--space-s) 0 0;
+    font-size: var(--text-lg);
+    line-height: 1.55;
+    color: var(--fg-band-muted);
+  }
+  .page {
+    padding-top: var(--space-xl);
+  }
+  .page--measure {
+    max-width: calc(var(--measure) + 2 * var(--gutter));
+  }
+</style>

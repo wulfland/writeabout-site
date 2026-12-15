@@ -1,0 +1,189 @@
+---
+/**
+ * PostLayout: a blog post. Title and meta sit in the night band above the horizon line; the
+ * body is set in the prose column (68-72 characters), code blocks and tables may break out wider.
+ *
+ * Slots:
+ *   default  the rendered post body (Markdown <Content />)
+ *   before   above the body, e.g. <Callout> "This post is from 2014"
+ *   after    below the tags: AuthorBox, previous/next, related posts, comments
+ *   head     forwarded to BaseLayout (JSON-LD etc.)
+ */
+import BaseLayout from './BaseLayout.astro';
+import TagList, { type TagItem } from '../components/TagList.astro';
+import CodeCopy from '../components/CodeCopy.astro';
+import { formatDate, isoDate } from '../components/format';
+
+export interface Props {
+  title: string;
+  description?: string;
+  /** Exact old URL path, e.g. "/2021/12/21/myflow-a-successful-git-branching-model-for-devops-teams/". */
+  canonical?: string;
+  date: Date;
+  /** Shown only when it differs from `date` by at least one day. */
+  updated?: Date;
+  /** Minutes; see components/reading-time.ts. */
+  readingTime?: number;
+  lang?: 'en' | 'de';
+  tags?: TagItem[];
+  /** Shown as the eyebrow above the title (first one) and listed with the tags. */
+  categories?: TagItem[];
+  /** Byline for guest posts; omitted for Michael's own posts. */
+  author?: string;
+  ogImage?: string;
+  /** For the styleguide only. */
+  noindex?: boolean;
+}
+
+const { title, description, canonical, date, updated, readingTime, lang = 'en', tags = [], categories = [], author, ogImage, noindex } =
+  Astro.props;
+const showUpdated = updated && Math.abs(updated.getTime() - date.getTime()) >= 86_400_000;
+const primary = categories[0];
+const primaryItem = primary === undefined ? undefined : typeof primary === 'string' ? { label: primary, href: undefined } : primary;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  ogType="article"
+  ogImage={ogImage}
+  lang={lang}
+  noindex={noindex}
+  publishedTime={date.toISOString()}
+  modifiedTime={updated?.toISOString()}
+  currentPath={canonical}
+>
+  <slot name="head" slot="head" />
+  <div class="post-hero" slot="hero">
+    {
+      primaryItem && (
+        <p class="eyebrow post-hero__eyebrow">
+          {primaryItem.href ? <a href={primaryItem.href}>{primaryItem.label}</a> : primaryItem.label}
+        </p>
+      )
+    }
+    <h1 class="post-hero__title">{title}</h1>
+    <p class="post-hero__meta">
+      {author && <span class="post-hero__author">By {author}</span>}
+      <span><time datetime={isoDate(date)}>{formatDate(date)}</time></span>
+      {
+        showUpdated && (
+          <span>
+            Updated <time datetime={isoDate(updated!)}>{formatDate(updated!)}</time>
+          </span>
+        )
+      }
+      {readingTime && <span>{readingTime} min read</span>}
+      {
+        lang === 'de' && (
+          <span class="badge post-hero__lang" title="This post is written in German" lang="de">
+            Deutsch
+          </span>
+        )
+      }
+    </p>
+  </div>
+
+  <article class="post container container--wide" lang={lang}>
+    {
+      Astro.slots.has('before') && (
+        <div class="post__narrow post__before">
+          <slot name="before" />
+        </div>
+      )
+    }
+    <div class="prose post__body">
+      <slot />
+    </div>
+    {
+      (tags.length > 0 || categories.length > 1) && (
+        <footer class="post__narrow post__tags">
+          {categories.length > 0 && <TagList tags={categories} base="/category/" label="Categories" />}
+          {tags.length > 0 && <TagList tags={tags} label="Tags" />}
+        </footer>
+      )
+    }
+  </article>
+  {
+    Astro.slots.has('after') && (
+      <div class="container container--wide post__after">
+        <div class="post__narrow">
+          <slot name="after" />
+        </div>
+      </div>
+    )
+  }
+  <CodeCopy />
+</BaseLayout>
+
+<style>
+  .post-hero {
+    max-width: calc(var(--measure-wide));
+    margin-inline: auto;
+  }
+  .post-hero__eyebrow {
+    margin: 0 0 var(--space-xs);
+  }
+  .post-hero__eyebrow a {
+    color: var(--fg-band-accent);
+    text-decoration: none;
+  }
+  .post-hero__eyebrow a:hover {
+    text-decoration: underline;
+  }
+  .post-hero__title {
+    max-width: 22em;
+    font-size: var(--text-3xl);
+    line-height: 1.12;
+    color: var(--fg-band);
+  }
+  .post-hero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem 1rem;
+    margin: var(--space-s) 0 0;
+    font-size: var(--text-sm);
+    color: var(--fg-band-muted);
+  }
+  .post-hero__meta > span:not(.badge) + span::before {
+    content: '';
+    display: inline-block;
+    width: 0.3em;
+    height: 0.3em;
+    margin-right: 1rem;
+    border-radius: 50%;
+    vertical-align: middle;
+    background: var(--ui-band-focus);
+  }
+  .post-hero__author {
+    color: var(--fg-band);
+    font-weight: 600;
+  }
+
+  .post {
+    padding-top: var(--space-xl);
+  }
+  .post__narrow {
+    max-width: var(--measure);
+    margin-inline: auto;
+    font-size: var(--text-base);
+  }
+  .post__before {
+    margin-bottom: var(--space-l);
+  }
+  .post__tags {
+    display: grid;
+    gap: var(--space-xs);
+    margin-top: var(--space-xl);
+    padding-top: var(--space-m);
+    border-top: 1px solid var(--ui-line);
+  }
+  .post__after {
+    margin-top: var(--space-xl);
+  }
+  .post__after .post__narrow > :global(* + *) {
+    margin-top: var(--space-l);
+  }
+</style>

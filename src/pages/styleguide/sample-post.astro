@@ -1,0 +1,50 @@
+---
+// Design QA page (noindex, not in the sitemap): a real long post with code, set in PostLayout.
+// Text: "MyFlow: A successful git branching model for DevOps teams" (2021-12-21), from the
+// reference snapshot; C#, PowerShell and INI blocks added to exercise the syntax themes.
+import PostLayout from '../../layouts/PostLayout.astro';
+import AuthorBox from '../../components/AuthorBox.astro';
+import Callout from '../../components/Callout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { Content, rawContent } from '../../components/styleguide/sample-post.md';
+import { readingTime } from '../../components/reading-time';
+import { AUTHOR_SAMPLE } from '../../components/styleguide/samples';
+---
+
+<PostLayout
+  title="MyFlow: A successful git branching model for DevOps teams"
+  description="MyFlow is a lightweight, trunk-based git workflow based on pull requests, with a name and a chart."
+  canonical="/styleguide/sample-post/"
+  date={new Date('2021-12-21T10:30:00Z')}
+  updated={new Date('2022-01-08T09:00:00Z')}
+  readingTime={readingTime(rawContent())}
+  categories={[{ label: 'Git', href: '/category/git/' }, { label: 'DevOps', href: '/category/devops/' }]}
+  tags={[
+    { label: 'git-flow', href: '/tag/git-flow/' },
+    { label: 'GitHub', href: '/tag/github/' },
+    { label: 'branching', href: '/tag/branching/' },
+    { label: 'trunk-based development', href: '/tag/trunk-based-development/' },
+  ]}
+  noindex
+>
+  <Callout type="note" slot="before">
+    This is a design sample. The text comes from the 2021 post; code blocks in C#, PowerShell and INI were added to
+    test the syntax themes.
+  </Callout>
+
+  <Content />
+
+  <Fragment slot="after">
+    <AuthorBox {...AUTHOR_SAMPLE} />
+    <nav class="sample-pager" aria-label="More posts">
+      <PostCard
+        title="There is no DevOps without feature flags"
+        href="/2016/12/21/there-is-no-devops-without-feature-flags/"
+        date={new Date('2016-12-21')}
+        excerpt="Feature flags decouple deployment from release. Without them, trunk-based development and continuous delivery stay theory."
+        readingTime={6}
+        headingLevel={3}
+      />
+    </nav>
+  </Fragment>
+</PostLayout>

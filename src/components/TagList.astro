@@ -1,0 +1,68 @@
+---
+/**
+ * TagList: a row of tag or category links.
+ * Pass objects ({ label, href }) when A6 knows the exact URL (old WordPress slugs are sacred);
+ * plain strings are linked to `${base}${slug}/` with a simple slug.
+ */
+export type TagItem = string | { label: string; href: string };
+interface Props {
+  tags: TagItem[];
+  /** URL prefix for string tags. Default "/tag/". */
+  base?: string;
+  /** Accessible name of the list, e.g. "Tags" or "Categories". */
+  label?: string;
+  size?: 'sm' | 'md';
+}
+const { tags, base = '/tag/', label = 'Tags', size = 'sm' } = Astro.props;
+const slug = (s: string) =>
+  s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const items = tags.map((t) => (typeof t === 'string' ? { label: t, href: `${base}${slug(t)}/` } : t));
+---
+
+{
+  items.length > 0 && (
+    <ul class:list={['tag-list', `tag-list--${size}`]} aria-label={label}>
+      {items.map((t) => (
+        <li>
+          <a href={t.href}>{t.label}</a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tag-list a {
+    display: inline-block;
+    padding: 0.18rem 0.65rem;
+    border: 1px solid var(--ui-line);
+    border-radius: var(--radius-pill);
+    background: var(--bg-surface);
+    color: var(--fg-muted);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    line-height: 1.5;
+    text-decoration: none;
+  }
+  .tag-list a::before {
+    content: '#';
+    margin-right: 0.1em;
+    color: var(--ui-accent);
+  }
+  .tag-list a:hover {
+    color: var(--fg-link-hover);
+    border-color: var(--ui-accent);
+  }
+  .tag-list--md a {
+    padding: 0.3rem 0.85rem;
+    font-size: var(--text-sm);
+  }
+</style>

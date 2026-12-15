@@ -1,0 +1,297 @@
+{
+  "base": "http://localhost:4329",
+  "generated": "2026-12-15T17:38:59.946Z",
+  "overflow": [
+    {
+      "page": "styleguide",
+      "mode": "light",
+      "width": 360,
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "bodyScrollWidth": 360,
+      "pass": true
+    },
+    {
+      "page": "sample-post",
+      "mode": "light",
+      "width": 360,
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "bodyScrollWidth": 360,
+      "pass": true
+    },
+    {
+      "page": "styleguide",
+      "mode": "light",
+      "width": 768,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "bodyScrollWidth": 768,
+      "pass": true
+    },
+    {
+      "page": "sample-post",
+      "mode": "light",
+      "width": 768,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "bodyScrollWidth": 768,
+      "pass": true
+    },
+    {
+      "page": "styleguide",
+      "mode": "light",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "pass": true
+    },
+    {
+      "page": "sample-post",
+      "mode": "light",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "pass": true
+    },
+    {
+      "page": "styleguide",
+      "mode": "light",
+      "width": 1920,
+      "scrollWidth": 1920,
+      "clientWidth": 1920,
+      "bodyScrollWidth": 1920,
+      "pass": true
+    },
+    {
+      "page": "sample-post",
+      "mode": "light",
+      "width": 1920,
+      "scrollWidth": 1920,
+      "clientWidth": 1920,
+      "bodyScrollWidth": 1920,
+      "pass": true
+    },
+    {
+      "page": "styleguide",
+      "mode": "dark",
+      "width": 360,
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "bodyScrollWidth": 360,
+      "pass": true
+    },
+    {
+      "page": "sample-post",
+      "mode": "dark",
+      "width": 360,
+      "scrollWidth": 360,
+      "clientWidth": 360,
+      "bodyScrollWidth": 360,
+      "pass": true
+    },
+    {
+      "page": "styleguide",
+      "mode": "dark",
+      "width": 768,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "bodyScrollWidth": 768,
+      "pass": true
+    },
+    {
+      "page": "sample-post",
+      "mode": "dark",
+      "width": 768,
+      "scrollWidth": 768,
+      "clientWidth": 768,
+      "bodyScrollWidth": 768,
+      "pass": true
+    },
+    {
+      "page": "styleguide",
+      "mode": "dark",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "pass": true
+    },
+    {
+      "page": "sample-post",
+      "mode": "dark",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "pass": true
+    },
+    {
+      "page": "styleguide",
+      "mode": "dark",
+      "width": 1920,
+      "scrollWidth": 1920,
+      "clientWidth": 1920,
+      "bodyScrollWidth": 1920,
+      "pass": true
+    },
+    {
+      "page": "sample-post",
+      "mode": "dark",
+      "width": 1920,
+      "scrollWidth": 1920,
+      "clientWidth": 1920,
+      "bodyScrollWidth": 1920,
+      "pass": true
+    }
+  ],
+  "measure": {
+    "lines": 18,
+    "mean": 68.8,
+    "median": 70,
+    "min": 60,
+    "max": 76
+  },
+  "fonts": [
+    "Inter 400 normal",
+    "Inter 400 italic",
+    "Inter 600 normal",
+    "Source Serif 4 600 normal",
+    "Source Serif 4 400 italic",
+    "JetBrains Mono 400 normal",
+    "Inter Fallback normal normal",
+    "Source Serif Fallback 600 normal",
+    "Source Serif Fallback 400 italic",
+    "JetBrains Mono Fallback normal normal"
+  ],
+  "cls": [
+    {
+      "page": "styleguide",
+      "mode": "light",
+      "width": 360,
+      "cls": 0
+    },
+    {
+      "page": "sample-post",
+      "mode": "light",
+      "width": 360,
+      "cls": 0
+    },
+    {
+      "page": "styleguide",
+      "mode": "light",
+      "width": 768,
+      "cls": 0
+    },
+    {
+      "page": "sample-post",
+      "mode": "light",
+      "width": 768,
+      "cls": 0
+    },
+    {
+      "page": "styleguide",
+      "mode": "light",
+      "width": 1280,
+      "cls": 0
+    },
+    {
+      "page": "sample-post",
+      "mode": "light",
+      "width": 1280,
+      "cls": 0
+    },
+    {
+      "page": "styleguide",
+      "mode": "light",
+      "width": 1920,
+      "cls": 0.0001
+    },
+    {
+      "page": "sample-post",
+      "mode": "light",
+      "width": 1920,
+      "cls": 0
+    },
+    {
+      "page": "styleguide",
+      "mode": "dark",
+      "width": 360,
+      "cls": 0.0001
+    },
+    {
+      "page": "sample-post",
+      "mode": "dark",
+      "width": 360,
+      "cls": 0
+    },
+    {
+      "page": "styleguide",
+      "mode": "dark",
+      "width": 768,
+      "cls": 0
+    },
+    {
+      "page": "sample-post",
+      "mode": "dark",
+      "width": 768,
+      "cls": 0
+    },
+    {
+      "page": "styleguide",
+      "mode": "dark",
+      "width": 1280,
+      "cls": 0
+    },
+    {
+      "page": "sample-post",
+      "mode": "dark",
+      "width": 1280,
+      "cls": 0
+    },
+    {
+      "page": "styleguide",
+      "mode": "dark",
+      "width": 1920,
+      "cls": 0.0001
+    },
+    {
+      "page": "sample-post",
+      "mode": "dark",
+      "width": 1920,
+      "cls": 0
+    }
+  ],
+  "toggle": {
+    "before": "rgb(247, 244, 237)",
+    "afterClick": "rgb(17, 27, 43)",
+    "afterReload": "rgb(17, 27, 43)",
+    "stored": "dark",
+    "attr": "dark",
+    "label": "Switch to light theme",
+    "backToLight": "rgb(247, 244, 237)",
+    "pass": true
+  },
+  "reducedMotion": {
+    "scrollBehavior": "auto",
+    "cardTransition": "1e-05s",
+    "pass": true
+  },
+  "noJs": {
+    "pre": 8,
+    "copyButtons": 0,
+    "toggleVisibility": "hidden",
+    "overflow": false,
+    "preScrolls": true,
+    "pass": true
+  },
+  "prefersDark": "rgb(17, 27, 43)",
+  "copy": {
+    "buttons": 8,
+    "label": "Copied",
+    "clipboard": "$ git switch -c users/kaufm/42_new-feature\n$ git add .\n$ git",
+    "pass": true
+  }
+}

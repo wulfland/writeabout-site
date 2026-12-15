@@ -1,0 +1,109 @@
+---
+/**
+ * Footer: quiet sign-off on the reading surface. Links to the book site, Substack, LinkedIn,
+ * GitHub and the RSS feed.
+ */
+import { LINKS, SITE } from './site';
+
+interface Props {
+  /** Override or extend the default link list. */
+  links?: { label: string; href: string }[];
+}
+const {
+  links = [
+    { label: 'thehorizonproblem.com', href: LINKS.book.href },
+    LINKS.substack,
+    LINKS.linkedin,
+    LINKS.github,
+    LINKS.rss,
+  ],
+} = Astro.props;
+const year = new Date().getUTCFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__about">
+      <p class="site-footer__name">{SITE.name}</p>
+      <p class="site-footer__text">
+        Notes on Git, GitHub, DevOps and how software gets delivered, since 2011. By {SITE.author}, author of
+        <a href={LINKS.book.href}><cite>The Horizon Problem</cite></a>.
+      </p>
+    </div>
+    <nav aria-label="Elsewhere">
+      <ul class="site-footer__links">
+        {
+          links.map((l) => (
+            <li>
+              <a href={l.href} rel={l.href.startsWith('http') ? 'me' : undefined}>
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <p class="site-footer__legal">© 2011–{year} {SITE.author}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--space-3xl);
+    border-top: 1px solid var(--ui-line);
+    background: var(--bg-surface);
+    font-size: var(--text-sm);
+    color: var(--fg-muted);
+  }
+  .site-footer__inner {
+    display: grid;
+    gap: var(--space-m);
+    padding-block: var(--space-xl) var(--space-l);
+  }
+  @media (min-width: 48rem) {
+    .site-footer__inner {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      align-items: start;
+    }
+  }
+  .site-footer__name {
+    margin: 0 0 0.25rem;
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-size: 1.15rem;
+    color: var(--fg-heading);
+  }
+  .site-footer__text {
+    margin: 0;
+    max-width: 34rem;
+    line-height: 1.6;
+  }
+  .site-footer__text cite {
+    font-style: italic;
+  }
+  .site-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 48rem) {
+    .site-footer__links {
+      justify-content: flex-end;
+    }
+  }
+  .site-footer__links a {
+    display: inline-block;
+    padding-block: 0.3rem;
+    font-weight: 600;
+  }
+  .site-footer__legal {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding-top: var(--space-s);
+    border-top: 1px solid var(--ui-line);
+    font-size: var(--text-xs);
+  }
+</style>
