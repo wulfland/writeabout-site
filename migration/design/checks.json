@@ -1,6 +1,6 @@
 {
-  "base": "http://localhost:4329",
-  "generated": "2026-12-15T17:38:59.946Z",
+  "base": "http://localhost:8787",
+  "generated": "2026-12-15T18:20:59.587Z",
   "overflow": [
     {
       "page": "styleguide",
@@ -171,7 +171,7 @@
       "page": "styleguide",
       "mode": "light",
       "width": 360,
-      "cls": 0
+      "cls": 0.0001
     },
     {
       "page": "sample-post",
@@ -183,7 +183,7 @@
       "page": "styleguide",
       "mode": "light",
       "width": 768,
-      "cls": 0
+      "cls": 0.0003
     },
     {
       "page": "sample-post",
@@ -207,7 +207,7 @@
       "page": "styleguide",
       "mode": "light",
       "width": 1920,
-      "cls": 0.0001
+      "cls": 0
     },
     {
       "page": "sample-post",
@@ -231,7 +231,7 @@
       "page": "styleguide",
       "mode": "dark",
       "width": 768,
-      "cls": 0
+      "cls": 0.0003
     },
     {
       "page": "sample-post",
@@ -255,7 +255,7 @@
       "page": "styleguide",
       "mode": "dark",
       "width": 1920,
-      "cls": 0.0001
+      "cls": 0
     },
     {
       "page": "sample-post",
@@ -291,7 +291,7 @@
   "copy": {
     "buttons": 8,
     "label": "Copied",
-    "clipboard": "$ git switch -c users/kaufm/42_new-feature\n$ git add .\n$ git",
+    "clipboard": "git switch -c users/kaufm/42_new-feature\ngit add .\ngit commi",
     "pass": true
   }
 }

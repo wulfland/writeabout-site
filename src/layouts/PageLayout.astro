@@ -29,7 +29,7 @@ const { title, description, canonical, eyebrow, lead, prose = true, width = 'wid
 
 <BaseLayout title={title} description={description ?? lead} canonical={canonical} lang={lang} ogImage={ogImage} noindex={noindex}>
   <slot name="head" slot="head" />
-  <div class="page-hero" slot="hero">
+  <div class:list={['page-hero', { 'page-hero--column': prose || width === 'measure' }]} slot="hero">
     {eyebrow && <p class="eyebrow">{eyebrow}</p>}
     <h1 class="page-hero__title">{title}</h1>
     {lead && <p class="page-hero__lead">{lead}</p>}
@@ -53,6 +53,32 @@ const { title, description, canonical, eyebrow, lead, prose = true, width = 'wid
   .page-hero {
     max-width: var(--measure-wide);
     margin-inline: auto;
+  }
+  /* Prose and measure-width pages: the hero shares the body's text column (same grid as .prose),
+     the title may run on to the right. */
+  .page-hero--column {
+    display: grid;
+    grid-template-columns:
+      [wide-start] minmax(0, 1fr)
+      [content-start] min(var(--measure), 100%)
+      [content-end] minmax(0, 1fr)
+      [wide-end];
+    font-size: var(--text-base);
+  }
+  .page-hero--column > :global(*) {
+    grid-column: content;
+    min-width: 0;
+  }
+  .page-hero--column > .page-hero__title {
+    grid-column: content-start / wide-end;
+  }
+  @media (max-width: 37.5rem) {
+    .page {
+      padding-top: var(--space-m);
+    }
+    .page-hero__lead {
+      font-size: var(--text-base);
+    }
   }
   .page-hero .eyebrow {
     margin: 0 0 var(--space-xs);

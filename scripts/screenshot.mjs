@@ -220,7 +220,7 @@ try {
       label: await btn.innerText(),
       clipboard: (await page.evaluate(() => navigator.clipboard.readText())).slice(0, 60),
     };
-    report.copy.pass = report.copy.buttons > 0 && report.copy.label.includes('Copied') && report.copy.clipboard.startsWith('$ git');
+    report.copy.pass = report.copy.buttons > 0 && report.copy.label.includes('Copied') && report.copy.clipboard.startsWith('git switch');
     if (!report.copy.pass) failed = true;
     await page.screenshot({ path: resolve(outDir, 'sample-post-copy-1280.png'), clip: await page.locator('.code-block').first().boundingBox() });
     console.log('copy', report.copy);

@@ -1,0 +1,480 @@
+{
+  "home_light_360": {
+    "overflow": false,
+    "h1Left": 17,
+    "bodyLeft": -1,
+    "firstParaTop": -1,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": 469
+  },
+  "myflow_light_360": {
+    "overflow": false,
+    "h1Left": 17,
+    "bodyLeft": 17,
+    "firstParaTop": 327,
+    "preWidth": 360,
+    "preFont": "14.4976px",
+    "firstCardTop": 19835
+  },
+  "new2026_light_360": {
+    "overflow": false,
+    "h1Left": 17,
+    "bodyLeft": 17,
+    "firstParaTop": 359,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": 8952
+  },
+  "keystrokes_light_360": {
+    "overflow": false,
+    "h1Left": 17,
+    "bodyLeft": 43,
+    "firstParaTop": 423,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": 16720
+  },
+  "de2013_light_360": {
+    "overflow": false,
+    "h1Left": 17,
+    "bodyLeft": 17,
+    "firstParaTop": 402,
+    "preWidth": 360,
+    "preFont": "14.4976px",
+    "firstCardTop": 7884
+  },
+  "table_light_360": {
+    "overflow": false,
+    "h1Left": 17,
+    "bodyLeft": 17,
+    "firstParaTop": 464,
+    "preWidth": 360,
+    "preFont": "14.4976px",
+    "firstCardTop": 6832
+  },
+  "about_light_360": {
+    "overflow": false,
+    "h1Left": 17,
+    "bodyLeft": 17,
+    "firstParaTop": 442,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": -1
+  },
+  "publications_light_360": {
+    "overflow": false,
+    "h1Left": 17,
+    "bodyLeft": 17,
+    "firstParaTop": 259,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": -1
+  },
+  "conferences_light_360": {
+    "overflow": false,
+    "h1Left": 17,
+    "bodyLeft": -1,
+    "firstParaTop": -1,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": -1
+  },
+  "archive_light_360": {
+    "overflow": false,
+    "h1Left": 17,
+    "bodyLeft": -1,
+    "firstParaTop": -1,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": -1
+  },
+  "category_light_360": {
+    "overflow": false,
+    "h1Left": 17,
+    "bodyLeft": -1,
+    "firstParaTop": -1,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": 259
+  },
+  "search_light_360": {
+    "overflow": false,
+    "h1Left": 17,
+    "bodyLeft": -1,
+    "firstParaTop": -1,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": -1
+  },
+  "notfound_light_360": {
+    "overflow": false,
+    "h1Left": 17,
+    "bodyLeft": -1,
+    "firstParaTop": -1,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": 545
+  },
+  "home_light_1280": {
+    "overflow": false,
+    "h1Left": 224,
+    "bodyLeft": -1,
+    "firstParaTop": -1,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": 589
+  },
+  "myflow_light_1280": {
+    "overflow": false,
+    "h1Left": 339,
+    "bodyLeft": 339,
+    "firstParaTop": 488,
+    "preWidth": 832,
+    "preFont": "15.3px",
+    "firstCardTop": 17400
+  },
+  "new2026_light_1280": {
+    "overflow": false,
+    "h1Left": 339,
+    "bodyLeft": 339,
+    "firstParaTop": 488,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": 8617
+  },
+  "keystrokes_light_1280": {
+    "overflow": false,
+    "h1Left": 339,
+    "bodyLeft": 366,
+    "firstParaTop": 544,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": 12067
+  },
+  "de2013_light_1280": {
+    "overflow": false,
+    "h1Left": 339,
+    "bodyLeft": 339,
+    "firstParaTop": 501,
+    "preWidth": 832,
+    "preFont": "15.3px",
+    "firstCardTop": 7046
+  },
+  "table_light_1280": {
+    "overflow": false,
+    "h1Left": 339,
+    "bodyLeft": 339,
+    "firstParaTop": 554,
+    "preWidth": 832,
+    "preFont": "15.3px",
+    "firstCardTop": 5854
+  },
+  "about_light_1280": {
+    "overflow": false,
+    "h1Left": 339,
+    "bodyLeft": 339,
+    "firstParaTop": 625,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": -1
+  },
+  "publications_light_1280": {
+    "overflow": false,
+    "h1Left": 339,
+    "bodyLeft": 339,
+    "firstParaTop": 364,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": -1
+  },
+  "conferences_light_1280": {
+    "overflow": false,
+    "h1Left": 224,
+    "bodyLeft": -1,
+    "firstParaTop": -1,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": -1
+  },
+  "archive_light_1280": {
+    "overflow": false,
+    "h1Left": 339,
+    "bodyLeft": -1,
+    "firstParaTop": -1,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": -1
+  },
+  "category_light_1280": {
+    "overflow": false,
+    "h1Left": 224,
+    "bodyLeft": -1,
+    "firstParaTop": -1,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": 364
+  },
+  "search_light_1280": {
+    "overflow": false,
+    "h1Left": 339,
+    "bodyLeft": -1,
+    "firstParaTop": -1,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": -1
+  },
+  "notfound_light_1280": {
+    "overflow": false,
+    "h1Left": 224,
+    "bodyLeft": -1,
+    "firstParaTop": -1,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": 589
+  },
+  "home_dark_360": {
+    "overflow": false,
+    "h1Left": 17,
+    "bodyLeft": -1,
+    "firstParaTop": -1,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": 469
+  },
+  "myflow_dark_360": {
+    "overflow": false,
+    "h1Left": 17,
+    "bodyLeft": 17,
+    "firstParaTop": 327,
+    "preWidth": 360,
+    "preFont": "14.4976px",
+    "firstCardTop": 19835
+  },
+  "new2026_dark_360": {
+    "overflow": false,
+    "h1Left": 17,
+    "bodyLeft": 17,
+    "firstParaTop": 359,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": 8952
+  },
+  "keystrokes_dark_360": {
+    "overflow": false,
+    "h1Left": 17,
+    "bodyLeft": 43,
+    "firstParaTop": 423,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": 16720
+  },
+  "de2013_dark_360": {
+    "overflow": false,
+    "h1Left": 17,
+    "bodyLeft": 17,
+    "firstParaTop": 402,
+    "preWidth": 360,
+    "preFont": "14.4976px",
+    "firstCardTop": 7884
+  },
+  "table_dark_360": {
+    "overflow": false,
+    "h1Left": 17,
+    "bodyLeft": 17,
+    "firstParaTop": 464,
+    "preWidth": 360,
+    "preFont": "14.4976px",
+    "firstCardTop": 6832
+  },
+  "about_dark_360": {
+    "overflow": false,
+    "h1Left": 17,
+    "bodyLeft": 17,
+    "firstParaTop": 442,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": -1
+  },
+  "publications_dark_360": {
+    "overflow": false,
+    "h1Left": 17,
+    "bodyLeft": 17,
+    "firstParaTop": 259,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": -1
+  },
+  "conferences_dark_360": {
+    "overflow": false,
+    "h1Left": 17,
+    "bodyLeft": -1,
+    "firstParaTop": -1,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": -1
+  },
+  "archive_dark_360": {
+    "overflow": false,
+    "h1Left": 17,
+    "bodyLeft": -1,
+    "firstParaTop": -1,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": -1
+  },
+  "category_dark_360": {
+    "overflow": false,
+    "h1Left": 17,
+    "bodyLeft": -1,
+    "firstParaTop": -1,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": 259
+  },
+  "search_dark_360": {
+    "overflow": false,
+    "h1Left": 17,
+    "bodyLeft": -1,
+    "firstParaTop": -1,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": -1
+  },
+  "notfound_dark_360": {
+    "overflow": false,
+    "h1Left": 17,
+    "bodyLeft": -1,
+    "firstParaTop": -1,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": 545
+  },
+  "home_dark_1280": {
+    "overflow": false,
+    "h1Left": 224,
+    "bodyLeft": -1,
+    "firstParaTop": -1,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": 589
+  },
+  "myflow_dark_1280": {
+    "overflow": false,
+    "h1Left": 339,
+    "bodyLeft": 339,
+    "firstParaTop": 488,
+    "preWidth": 832,
+    "preFont": "15.3px",
+    "firstCardTop": 17400
+  },
+  "new2026_dark_1280": {
+    "overflow": false,
+    "h1Left": 339,
+    "bodyLeft": 339,
+    "firstParaTop": 488,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": 8617
+  },
+  "keystrokes_dark_1280": {
+    "overflow": false,
+    "h1Left": 339,
+    "bodyLeft": 366,
+    "firstParaTop": 544,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": 12067
+  },
+  "de2013_dark_1280": {
+    "overflow": false,
+    "h1Left": 339,
+    "bodyLeft": 339,
+    "firstParaTop": 501,
+    "preWidth": 832,
+    "preFont": "15.3px",
+    "firstCardTop": 7046
+  },
+  "table_dark_1280": {
+    "overflow": false,
+    "h1Left": 339,
+    "bodyLeft": 339,
+    "firstParaTop": 554,
+    "preWidth": 832,
+    "preFont": "15.3px",
+    "firstCardTop": 5854
+  },
+  "about_dark_1280": {
+    "overflow": false,
+    "h1Left": 339,
+    "bodyLeft": 339,
+    "firstParaTop": 625,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": -1
+  },
+  "publications_dark_1280": {
+    "overflow": false,
+    "h1Left": 339,
+    "bodyLeft": 339,
+    "firstParaTop": 364,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": -1
+  },
+  "conferences_dark_1280": {
+    "overflow": false,
+    "h1Left": 224,
+    "bodyLeft": -1,
+    "firstParaTop": -1,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": -1
+  },
+  "archive_dark_1280": {
+    "overflow": false,
+    "h1Left": 339,
+    "bodyLeft": -1,
+    "firstParaTop": -1,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": -1
+  },
+  "category_dark_1280": {
+    "overflow": false,
+    "h1Left": 224,
+    "bodyLeft": -1,
+    "firstParaTop": -1,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": 364
+  },
+  "search_dark_1280": {
+    "overflow": false,
+    "h1Left": 339,
+    "bodyLeft": -1,
+    "firstParaTop": -1,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": -1
+  },
+  "notfound_dark_1280": {
+    "overflow": false,
+    "h1Left": 224,
+    "bodyLeft": -1,
+    "firstParaTop": -1,
+    "preWidth": -1,
+    "preFont": null,
+    "firstCardTop": 589
+  },
+  "interactions": {
+    "keynoteFilter": {
+      "visibleTalks": 11,
+      "visibleNonKeynote": 0
+    },
+    "copy": {
+      "source": "$ git switch -c <branch-name>",
+      "clipboard": "git switch -c <branch-name>"
+    }
+  }
+}

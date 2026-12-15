@@ -79,6 +79,7 @@ const decorative = {
   '--ui-line': 'hairline dividers; content is never conveyed by the line alone',
   '--ui-horizon': 'the horizon line is a brand ornament',
   '--ui-shadow': 'shadow colour',
+  '--ui-shadow-strong': 'scroll-cue shadow on tables (the scrollbar is the functional cue)',
 };
 
 // Every syntax token on the code background.

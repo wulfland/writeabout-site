@@ -110,6 +110,7 @@
   --ui-line: light-dark(var(--hz-line), var(--night-600)); /* decorative hairlines */
   --ui-horizon: var(--dawn-amber); /* decorative horizon line */
   --ui-shadow: light-dark(rgb(17 35 63 / 0.10), rgb(0 0 0 / 0.45));
+  --ui-shadow-strong: light-dark(rgb(17 35 63 / 0.28), rgb(0 0 0 / 0.75)); /* scroll cue on tables */
 
   /* ------------------------------------------------------------------ */
   /* Syntax colours (derived from the palette, AA on --bg-code)         */
@@ -137,12 +138,12 @@
   --text-xs: 0.8125rem; /* 13px: badges, labels */
   --text-sm: 0.9375rem; /* 15px: meta, captions, nav */
   --text-base: clamp(1.0625rem, 1.03rem + 0.16vw, 1.125rem); /* 17-18px body */
-  --text-code: 0.875em; /* relative to the surrounding text */
+  --text-code: 0.9em; /* relative to the surrounding text */
   --text-lg: 1.25rem;
   --text-xl: clamp(1.3rem, 1.2rem + 0.45vw, 1.5rem); /* h3 */
   --text-2xl: clamp(1.55rem, 1.35rem + 0.9vw, 2rem); /* h2 */
   --text-3xl: clamp(2rem, 1.55rem + 2vw, 3rem); /* post title */
-  --text-4xl: clamp(2.4rem, 1.75rem + 2.9vw, 3.75rem); /* display */
+  --text-4xl: clamp(2rem, 1.4rem + 3vw, 3.75rem); /* display */
 
   --leading-body: 1.7;
   --leading-snug: 1.35;

@@ -130,7 +130,12 @@ const hasHero = Astro.slots.has('hero');
 
 <style>
   .band__hero {
-    padding-block: var(--space-l) var(--space-s);
+    padding-block: var(--space-s) var(--space-2xs);
+  }
+  @media (min-width: 37.5rem) {
+    .band__hero {
+      padding-block: var(--space-l) var(--space-s);
+    }
   }
   @media (min-width: 56rem) {
     .band__hero {

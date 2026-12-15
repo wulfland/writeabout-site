@@ -30,7 +30,7 @@ const SPECIAL: Record<string, string> = {
   spemulators: 'SPEmulators',
   releasemanagement: 'Release Management',
   technicaldept: 'Technical debt',
-  'daily-sharp': 'Daily #',
+  'daily-sharp': 'Daily Sharp',
   'visual-studio': 'Visual Studio',
   visualstudio: 'Visual Studio',
   'microsoft-visual-studio': 'Microsoft Visual Studio',

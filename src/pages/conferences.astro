@@ -13,7 +13,8 @@ const isKeynote = (t: Talk) => t.type === 'keynote' || t.type === 'track-keynote
 const keynotes = past.filter(isKeynote);
 ---
 
-<PageLayout title="Talks & Conferences" description="Talks, keynotes and workshops by Michael Kaufmann, 2016 to today, with videos and slides." canonical="/conferences/" prose={false} eyebrow="Speaking" lead={`${past.length} sessions since 2016, ${keynotes.length} of them keynotes. To invite me, see thehorizonproblem.com/speaking.`}>
+<PageLayout title="Talks & Conferences" description="Talks, keynotes and workshops by Michael Kaufmann, 2016 to today, with videos and slides." canonical="/conferences/" prose={false} eyebrow="Speaking" lead={`${past.length} sessions since 2016, ${keynotes.length} of them keynotes.`}>
+  <p class="talks-invite" slot="hero-extra">To invite me, see <a href="https://thehorizonproblem.com/speaking">thehorizonproblem.com/speaking</a>.</p>
   <div data-pagefind-body>
     {
       upcoming.length > 0 && (
@@ -53,6 +54,8 @@ const keynotes = past.filter(isKeynote);
 
 <style>
   .talks-section { margin-bottom: var(--space-xl); }
+  .talks-invite { margin: var(--space-2xs) 0 0; color: var(--fg-band-muted); font-size: var(--text-base); }
+  .talks-invite a { color: var(--fg-band-accent); }
   .talks-filter { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-s); align-items: center; margin-bottom: var(--space-l); }
   .talks-filter [role='group'] { display: flex; gap: var(--space-xs); }
   button[aria-pressed='true'] { background: var(--bg-button); color: var(--fg-button); }

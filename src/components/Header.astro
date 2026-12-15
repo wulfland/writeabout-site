@@ -86,6 +86,20 @@ const isCurrent = (item: (typeof NAV)[number]) =>
     line-height: 1.4;
     color: var(--fg-band-muted);
   }
+  /* Small screens: the byline moves out (it is in the footer and the author box) to give the
+     post title and first paragraph the space above the fold. */
+  @media (max-width: 37.5rem) {
+    .site-header__byline {
+      display: none;
+    }
+    .site-header {
+      padding-block: var(--space-xs) 0;
+      row-gap: 0;
+    }
+    .site-header__name {
+      font-size: 1.3rem;
+    }
+  }
   .site-header__byline a {
     color: var(--fg-band-muted);
     text-decoration-color: color-mix(in srgb, var(--fg-band-accent) 70%, transparent);

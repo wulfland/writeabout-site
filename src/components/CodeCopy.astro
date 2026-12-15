@@ -10,6 +10,16 @@
   const copyIcon =
     '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
 
+  // Shell-like blocks: drop a leading "$ " or "> " prompt on every line, so a pasted command runs.
+  const SHELLISH = new Set(['bash', 'sh', 'shell', 'shellscript', 'zsh', 'console', 'shellsession', 'text', 'plaintext', 'txt', 'powershell', 'ps1', 'cmd', 'bat']);
+  function stripPrompts(text: string, lang: string | undefined) {
+    if (lang && !SHELLISH.has(lang)) return text;
+    return text
+      .split('\n')
+      .map((line) => line.replace(/^(\s*)(?:\$|>)\s/, '$1'))
+      .join('\n');
+  }
+
   function enhance() {
     for (const pre of document.querySelectorAll<HTMLPreElement>('.prose pre')) {
       if (pre.parentElement?.classList.contains('code-block')) continue;
@@ -30,7 +40,7 @@
       button.addEventListener('click', async () => {
         const text = (pre.querySelector('code') ?? pre).textContent ?? '';
         try {
-          await navigator.clipboard.writeText(text.replace(/\n$/, ''));
+          await navigator.clipboard.writeText(stripPrompts(text.replace(/\n$/, ''), lang));
           label.textContent = 'Copied';
           button.dataset.copied = '';
         } catch {

@@ -68,8 +68,10 @@ const item = (p: typeof post) => ({ title: p.data.title, href: postPath(p) });
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
   {
     old && (
-      <Callout slot="before" type="note">
-        This post is from {year}; some details may be out of date.
+      <Callout slot="before" type="tip" title={lang === 'de' ? 'Aus dem Archiv' : 'From the archive'} lang={lang}>
+        {lang === 'de'
+          ? `Dieser Beitrag ist von ${year}; manche Details sind eventuell veraltet.`
+          : `This post is from ${year}; some details may be out of date.`}
       </Callout>
     )
   }

@@ -12,7 +12,7 @@ const groups = groupByYear(await allPosts());
         <h2 id={`y${year}`}><a href={`/${year}/`}>{year}</a> <span class="muted">({posts.length})</span></h2>
         <ul class="plain">
           {posts.map((p) => (
-            <li><time datetime={isoDate(p.data.date)}>{formatDate(p.data.date)}</time> <a href={postPath(p)} lang={p.data.lang}>{p.data.title}</a></li>
+            <li><time datetime={isoDate(p.data.date)}>{formatDate(p.data.date)}</time><a href={postPath(p)} lang={p.data.lang}>{p.data.title}</a></li>
           ))}
         </ul>
       </section>
@@ -24,6 +24,11 @@ const groups = groupByYear(await allPosts());
   section { margin-bottom: var(--space-l); }
   h2 { font-size: var(--text-2xl); margin-bottom: var(--space-xs); }
   h2 a { color: inherit; text-decoration: none; }
-  .plain { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.4rem; }
-  time { display: inline-block; min-width: 9.5rem; color: var(--fg-muted); font-size: var(--text-sm); }
+  .plain { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.55rem; }
+  /* Date | title grid: long titles wrap under themselves, not under the date. */
+  .plain li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0 var(--space-s); align-items: baseline; line-height: 1.45; }
+  time { color: var(--fg-muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+  @media (max-width: 30rem) {
+    .plain li { grid-template-columns: minmax(0, 1fr); }
+  }
 </style>

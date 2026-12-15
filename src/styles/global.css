@@ -62,9 +62,6 @@ h4 {
   margin: 0;
 }
 
-p,
-li,
-dd,
 figcaption,
 blockquote {
   text-wrap: pretty;
@@ -128,6 +125,11 @@ hr {
 
 button {
   font: inherit;
+}
+
+/* The hidden attribute always wins over component display rules (e.g. .talk { display: grid }). */
+[hidden] {
+  display: none !important;
 }
 
 /* Skip link: first focusable element on every page. */
@@ -207,15 +209,21 @@ button {
   overflow-wrap: anywhere; /* long URLs in prose must not widen the page */
   line-height: var(--leading-body);
 }
-.prose > * {
+/* Wrappers inside .prose (A6 wraps post bodies in <div data-pagefind-body>) must not become one
+   grid cell, or code blocks and tables could never break out of the text column. */
+.prose > :is([data-pagefind-body], .prose__flow) {
+  display: contents;
+}
+:where(.prose, .prose > [data-pagefind-body], .prose > .prose__flow) > * {
   grid-column: content;
   min-width: 0;
   margin-block: 0;
 }
-.prose > * + * {
+/* Hidden metadata spans (Pagefind) must not count as a preceding sibling. */
+:where(.prose, .prose > [data-pagefind-body], .prose > .prose__flow) > :where(:not([hidden]) ~ :not([hidden])) {
   margin-block-start: 1.15em;
 }
-.prose > :is(pre, .code-block, table, .table-scroll, figure.wide, .wide) {
+:where(.prose, .prose > [data-pagefind-body], .prose > .prose__flow) > :where(pre, .code-block, table, .table-scroll, figure.wide, .wide) {
   grid-column: wide;
   width: 100%;
   max-width: var(--measure-wide);
@@ -337,15 +345,32 @@ button {
 }
 
 /* Tables: scroll sideways inside their own box instead of widening the page. */
+/* Tables start on the text edge and may grow to the right up to the wide column. When they are
+   still too wide (mobile), they scroll inside their own box; the scroll shadows (local vs scroll
+   backgrounds) show at whichever edge has more content. */
+:where(.prose, .prose > [data-pagefind-body], .prose > .prose__flow) > table {
+  grid-column: content-start / wide-end;
+  justify-self: start;
+  width: max-content;
+  max-width: 100%;
+}
 .prose table {
   display: block;
   overflow-x: auto;
   border-collapse: collapse;
+  background:
+    linear-gradient(to right, var(--bg-page) 30%, transparent) left center / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, var(--bg-page) 30%, transparent) right center / 2.5rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, var(--ui-shadow-strong), transparent) left center / 0.9rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, var(--ui-shadow-strong), transparent) right center / 0.9rem 100% no-repeat scroll;
+  scrollbar-width: thin;
   font-size: var(--text-sm);
   line-height: 1.5;
   font-variant-numeric: tabular-nums;
 }
 .prose :is(th, td) {
+  min-width: 7rem;
+  max-width: 28rem;
   padding: 0.55em 0.9em;
   text-align: left;
   vertical-align: top;
@@ -395,8 +420,8 @@ pre {
   border-radius: var(--radius-lg);
   background: var(--bg-code) !important;
   color: var(--syntax-text) !important;
-  font-size: 0.84rem;
-  line-height: 1.65;
+  font-size: 0.85em; /* about 15 px next to 18 px body text */
+  line-height: 1.6;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
   scrollbar-color: var(--ui-border-strong) transparent;
@@ -439,13 +464,13 @@ pre {
 }
 /* At small widths code blocks run edge to edge so more of each line is visible. */
 @media (max-width: 40rem) {
-  .prose > :is(pre, .code-block) {
+  :where(.prose, .prose > [data-pagefind-body], .prose > .prose__flow) > :where(pre, .code-block) {
     width: calc(100% + 2 * var(--gutter));
     max-width: none;
     margin-inline: calc(-1 * var(--gutter));
   }
-  .prose > pre,
-  .prose > .code-block pre {
+  :where(.prose, .prose > [data-pagefind-body], .prose > .prose__flow) > pre,
+  .prose .code-block pre {
     border-radius: 0;
     border-inline: 0;
   }

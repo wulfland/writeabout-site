@@ -11,6 +11,6 @@
 | A4 About + Publications | Opus | done, awaiting G1 | 5/5 criteria pass; About 304 words; 17 questions in G1_review.md | covers and book links missing (Q5, Q6) |
 | A6 Site build | Sonnet | done 2026-12-15 | 5/5 pass; 945/945 URL checks re-run by orchestrator; 359 pages; JS 2.1 KB | 5 posts with literal <tags> worked around in build (fix at source); [G1] placeholders visible on /publications/; giscus app not installed |
 | A7 Verifier | Haiku | done 2026-12-15 | A–C pass (800/800, 144/144, ?p= 144/144); D: 6 broken internal links; E: mkaufmannblog in comments | Fixes: feed guids now http://writeabout.net/?p=ID like the old feed (orchestrator); styleguide tags (orchestrator); mentions, comment author, comment-page links → A8. 82 broken external links (report only) |
-| A8 Perf + a11y | Sonnet | running | | |
-| A9 Design review | Opus | round 1 done 2026-12-15 | Scores 9/7/6/6/5 (family/reading/code/mobile/polish); 12 must-fix in a9_review.md | Fix round → A2 after A8 finishes (shared CSS) |
+| A8 Perf + a11y | Sonnet | done 2026-12-15 | 6/6 pass; Lighthouse 100/100/100/100 on 6 pages (local); axe 0; 144/144 no overflow at 360 px; 145 alt texts | Dead alm-days logo (2016/03/11); 5 hotlinked GitHub screenshots |
+| A9 Design review | Opus | round 1 done; A2 fix round 1 running | Scores 9/7/6/6/5 (family/reading/code/mobile/polish); 12 must-fix in a9_review.md | Fix round → A2 after A8 finishes (shared CSS) |
 | A10 Pre-cutover review | Opus | todo | | |

@@ -33,7 +33,8 @@ const cover = (p: (typeof posts)[number]) => {
     </p>
   </div>
   <div class="container container--wide home">
-    <h2 class="home__heading">Latest posts</h2>
+    <section aria-labelledby="latest-title">
+    <h2 id="latest-title" class="home__heading">Latest posts</h2>
     <div class="home__list">
       {
         items.map((p, i) => (
@@ -51,6 +52,7 @@ const cover = (p: (typeof posts)[number]) => {
         ))
       }
     </div>
+    </section>
     <Pagination current={1} total={total} base="/" label="Blog pages" />
     <section class="home__topics" aria-labelledby="topics-title">
       <h2 id="topics-title" class="home__heading">Topics</h2>
@@ -73,4 +75,10 @@ const cover = (p: (typeof posts)[number]) => {
   .home__heading { font-size: var(--text-2xl); margin-bottom: var(--space-s); }
   .home__list { display: grid; gap: var(--space-m); }
   .home__topic-list { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-m); margin: 0; padding: 0; list-style: none; }
+  @media (max-width: 37.5rem) {
+    .home-hero__title { font-size: 1.85rem; line-height: 1.12; }
+    .home-hero__lead { font-size: var(--text-sm); margin-top: var(--space-xs); }
+    .home { padding-top: var(--space-m); gap: var(--space-l); }
+    .home__heading { margin-bottom: var(--space-xs); }
+  }
 </style>

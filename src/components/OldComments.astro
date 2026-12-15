@@ -1,65 +1,136 @@
 ---
-/** OldComments: the archived WordPress comments, read-only, threaded by parent. HTML is sanitised at import (A1). */
+/**
+ * OldComments: the archived WordPress comments, read-only, threaded by parent (up to three levels).
+ * HTML is sanitised at import (A1). Pingbacks (WordPress excerpts that start with "[…]") are listed
+ * separately in a collapsed "Mentioned in" block. Author names are entity-decoded.
+ */
 import { formatDate, isoDate } from './format';
-interface C { id: number; parent: number; author: string; date: string; html: string }
+interface C { id: number | string; parent: number | string; author: string; date: string; html: string }
 interface Props { comments: C[] }
-const { comments } = Astro.props;
-const kids = (id: number) => comments.filter((c) => c.parent === id);
-const known = new Set(comments.map((c) => c.id));
-const roots = comments.filter((c) => c.parent === 0 || !known.has(c.parent));
+const { comments: all } = Astro.props;
+
+const named: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '–', mdash: '—', hellip: '…', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“' };
+const decode = (s: string) =>
+  s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e: string) => {
+    if (e[0] === '#') {
+      const n = e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+      return Number.isFinite(n) ? String.fromCodePoint(n) : m;
+    }
+    return named[e.toLowerCase()] ?? m;
+  });
+
+const isPingback = (c: C) => /^\s*<p>\s*(\[(…|\.\.\.|&#8230;)\])/.test(c.html);
+const pingbacks = all.filter(isPingback);
+const comments = all.filter((c) => !isPingback(c));
+const id = (v: number | string) => String(v);
+const known = new Set(comments.map((c) => id(c.id)));
+const kids = (pid: number | string) => comments.filter((c) => id(c.parent) === id(pid));
+const roots = comments.filter((c) => id(c.parent) === '0' || !known.has(id(c.parent)));
+const view = (c: C) => ({ ...c, author: decode(c.author), d: new Date(c.date) });
 ---
 
 {
-  comments.length > 0 && (
+  all.length > 0 && (
     <section class="old-comments" aria-labelledby="old-comments-title">
-      <h2 id="old-comments-title" class="old-comments__title">Earlier comments ({comments.length})</h2>
+      <h2 id="old-comments-title" class="old-comments__title">
+        Earlier comments {comments.length > 0 && <span class="old-comments__count">({comments.length})</span>}
+      </h2>
       <p class="muted old-comments__note">Comments from the previous version of this blog, kept read-only.</p>
-      <ol class="old-comments__list">
-        {roots.map((c) => (
-          <Fragment>
-            <li class="old-comment" id={`comment-${c.id}`}>
-              <p class="old-comment__meta">
-                <strong>{c.author}</strong> <time datetime={isoDate(new Date(c.date))}>{formatDate(new Date(c.date))}</time>
-              </p>
-              <div class="old-comment__body" set:html={c.html} />
-              {kids(c.id).length > 0 && (
-                <ol class="old-comments__list old-comments__list--nested">
-                  {kids(c.id).map((k) => (
-                    <li class="old-comment" id={`comment-${k.id}`}>
-                      <p class="old-comment__meta">
-                        <strong>{k.author}</strong> <time datetime={isoDate(new Date(k.date))}>{formatDate(new Date(k.date))}</time>
-                      </p>
-                      <div class="old-comment__body" set:html={k.html} />
-                      {kids(k.id).length > 0 && (
-                        <ol class="old-comments__list old-comments__list--nested">
-                          {kids(k.id).map((g) => (
-                            <li class="old-comment" id={`comment-${g.id}`}>
-                              <p class="old-comment__meta"><strong>{g.author}</strong> <time datetime={isoDate(new Date(g.date))}>{formatDate(new Date(g.date))}</time></p>
-                              <div class="old-comment__body" set:html={g.html} />
-                            </li>
-                          ))}
-                        </ol>
-                      )}
-                    </li>
-                  ))}
-                </ol>
-              )}
-            </li>
-          </Fragment>
-        ))}
-      </ol>
+      {comments.length > 0 && (
+        <ol class="old-comments__list">
+          {roots.map((r) => {
+            const c = view(r);
+            return (
+              <li class="old-comment" id={`comment-${c.id}`}>
+                <p class="old-comment__meta">
+                  <strong>{c.author}</strong>
+                  <time datetime={isoDate(c.d)}>{formatDate(c.d)}</time>
+                </p>
+                <div class="old-comment__body" set:html={c.html} />
+                {kids(c.id).length > 0 && (
+                  <ol class="old-comments__list old-comments__list--nested">
+                    {kids(c.id).map((kr) => {
+                      const k = view(kr);
+                      return (
+                        <li class="old-comment" id={`comment-${k.id}`}>
+                          <p class="old-comment__meta">
+                            <strong>{k.author}</strong>
+                            <time datetime={isoDate(k.d)}>{formatDate(k.d)}</time>
+                          </p>
+                          <div class="old-comment__body" set:html={k.html} />
+                          {kids(k.id).length > 0 && (
+                            <ol class="old-comments__list old-comments__list--nested">
+                              {kids(k.id).map((gr) => {
+                                const g = view(gr);
+                                return (
+                                  <li class="old-comment" id={`comment-${g.id}`}>
+                                    <p class="old-comment__meta">
+                                      <strong>{g.author}</strong>
+                                      <time datetime={isoDate(g.d)}>{formatDate(g.d)}</time>
+                                    </p>
+                                    <div class="old-comment__body" set:html={g.html} />
+                                  </li>
+                                );
+                              })}
+                            </ol>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ol>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      )}
+      {pingbacks.length > 0 && (
+        <details class="old-mentions">
+          <summary>{`Mentioned in ${pingbacks.length} ${pingbacks.length === 1 ? 'page' : 'pages'}`}</summary>
+          <ul class="old-mentions__list">
+            {pingbacks.map((pr) => {
+              const p = view(pr);
+              return (
+                <li id={`comment-${p.id}`}>
+                  <span class="old-mentions__title">{p.author}</span>
+                  <time datetime={isoDate(p.d)}>{formatDate(p.d)}</time>
+                  <div class="old-mentions__excerpt" set:html={p.html} />
+                </li>
+              );
+            })}
+          </ul>
+        </details>
+      )}
     </section>
   )
 }
 
 <style>
   .old-comments__title { font-size: var(--text-xl); }
+  .old-comments__count { color: var(--fg-muted); font-weight: 400; }
   .old-comments__note { margin: 0.25rem 0 var(--space-s); font-size: var(--text-sm); }
-  .old-comments__list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-s); }
+  .old-comments__list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-m); }
   .old-comments__list--nested { margin-top: var(--space-s); padding-left: var(--space-m); border-left: 2px solid var(--ui-line); }
-  .old-comment { font-size: var(--text-sm); min-width: 0; overflow-wrap: anywhere; }
-  .old-comment__meta { margin: 0 0 0.25rem; color: var(--fg-muted); }
-  .old-comment__meta strong { color: var(--fg-heading); }
+  .old-comment { font-size: var(--text-sm); line-height: 1.6; min-width: 0; overflow-wrap: anywhere; }
+  .old-comment__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.6rem;
+    margin: 0 0 0.2rem;
+    color: var(--fg-muted);
+  }
+  .old-comment__meta strong { color: var(--fg-heading); font-weight: 600; }
+  .old-comment__meta time { font-size: var(--text-xs); }
   .old-comment__body :global(p) { margin: 0.4em 0; }
   .old-comment__body :global(pre) { overflow-x: auto; padding: 0.5rem; background: var(--bg-code); border-radius: var(--radius-sm); }
+  .old-mentions { margin-top: var(--space-m); font-size: var(--text-sm); }
+  .old-mentions summary { cursor: pointer; font-weight: 600; color: var(--fg-link); }
+  .old-mentions summary:hover { color: var(--fg-link-hover); }
+  .old-mentions__list { margin: var(--space-xs) 0 0; padding: 0 0 0 var(--space-m); border-left: 2px solid var(--ui-line); list-style: none; display: grid; gap: 0.4rem; }
+  .old-mentions__list li { display: flex; flex-wrap: wrap; gap: 0 0.6rem; align-items: baseline; overflow-wrap: anywhere; }
+  .old-mentions__list time { color: var(--fg-muted); font-size: var(--text-xs); }
+  .old-mentions__title { font-weight: 600; color: var(--fg-heading); }
+  .old-mentions__excerpt { flex-basis: 100%; color: var(--fg-muted); }
+  .old-mentions__excerpt :global(p) { margin: 0.1em 0 0; }
 </style>

@@ -1,16 +1,13 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
 import PostCard from '../components/PostCard.astro';
+import SearchBox from '../components/SearchBox.astro';
 import { allPosts, postPath, postMinutes } from '../lib/blog';
 const posts = (await allPosts()).slice(0, 5);
 ---
 
 <PageLayout title="Page not found" description="This page does not exist." canonical="/404/" prose={false} eyebrow="404" lead="This page does not exist, or it moved. Search for what you were after, or start from the newest posts." noindex>
-  <form class="search404" action="/search/" method="get" role="search">
-    <label for="q" class="visually-hidden">Search posts</label>
-    <input id="q" name="q" type="search" placeholder="Search posts" autocomplete="off" />
-    <button class="button" type="submit">Search</button>
-  </form>
+  <div class="search404"><SearchBox autofocus={false} id="search404" /></div>
   <h2>Newest posts</h2>
   <div class="list">
     {posts.map((p) => <PostCard title={p.data.title} href={postPath(p)} date={p.data.date} excerpt={p.data.excerpt} readingTime={postMinutes(p)} lang={p.data.lang} headingLevel={3} />)}
@@ -18,8 +15,7 @@ const posts = (await allPosts()).slice(0, 5);
 </PageLayout>
 
 <style>
-  .search404 { display: flex; gap: var(--space-xs); max-width: 32rem; margin-bottom: var(--space-xl); }
-  .search404 input { flex: 1; padding: 0.6rem 0.8rem; border: 1px solid var(--ui-border-strong); border-radius: var(--radius-md); background: var(--bg-surface); color: var(--fg-text); font: inherit; }
+  .search404 { max-width: var(--measure); margin-bottom: var(--space-xl); }
   h2 { margin-bottom: var(--space-s); }
   .list { display: grid; gap: var(--space-m); }
 </style>
