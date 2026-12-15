@@ -1,0 +1,41 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { readCopy } from '../lib/copy';
+import { localImageSize } from '../lib/rehype-post.mjs';
+import { SITE, LINKS } from '../components/site';
+
+const { data, html } = await readCopy('about');
+const big = localImageSize(data.image)!;
+const small = localImageSize(data.image_small)!;
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.author,
+  url: `${SITE.url}/about/`,
+  image: `${SITE.url}${data.image}`,
+  jobTitle: 'Head of GitHub Practice DACH',
+  worksFor: { '@type': 'Organization', name: 'Eficode' },
+  sameAs: [LINKS.github.href, LINKS.substack.href, 'https://thehorizonproblem.com'],
+};
+---
+
+<PageLayout title="About" description="About Michael Kaufmann: Head of GitHub Practice DACH at Eficode, Microsoft MVP and author of The Horizon Problem." canonical="/about/" eyebrow="Michael Kaufmann">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(person)} />
+  <div data-pagefind-body>
+    <img
+      class="about-photo"
+      src={data.image_small}
+      srcset={`${data.image_small} ${small.width}w, ${data.image} ${big.width}w`}
+      sizes="(min-width: 40rem) 14rem, 60vw"
+      width={small.width}
+      height={small.height}
+      alt={data.image_alt}
+      decoding="async"
+    />
+    <Fragment set:html={html} />
+  </div>
+</PageLayout>
+
+<style>
+  .about-photo { float: right; width: min(14rem, 45%); height: auto; margin: 0 0 var(--space-s) var(--space-m); border-radius: var(--radius-lg); }
+</style>

@@ -1,0 +1,9 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { readCopy } from '../lib/copy';
+const { html } = await readCopy('publications');
+---
+
+<PageLayout title="Publications" description="Books, magazine articles and online pieces by Michael Kaufmann." canonical="/publications/" eyebrow="Michael Kaufmann">
+  <div data-pagefind-body><Fragment set:html={html} /></div>
+</PageLayout>

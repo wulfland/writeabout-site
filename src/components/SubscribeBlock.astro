@@ -1,0 +1,31 @@
+---
+/** SubscribeBlock: points to the Substack newsletter (D4: no form, no Kit). */
+import { LINKS } from './site';
+interface Props { headingLevel?: 2 | 3 }
+const { headingLevel = 2 } = Astro.props;
+const H = `h${headingLevel}` as 'h2' | 'h3';
+---
+
+<section class="subscribe" aria-labelledby="subscribe-title">
+  <p class="eyebrow">Newsletter</p>
+  <H id="subscribe-title" class="subscribe__title">Follow the Three-Layer Model</H>
+  <p class="subscribe__text">
+    Essays on AI in software delivery, operating models and why transformations fail, by email on Substack.
+    New technical posts also appear here, and in the <a href="/feed/">RSS feed</a>.
+  </p>
+  <p><a class="button" href={LINKS.substack.href} rel="noopener">Subscribe on Substack</a></p>
+</section>
+
+<style>
+  .subscribe {
+    padding: var(--space-m);
+    border: 1px solid var(--ui-line);
+    border-radius: var(--radius-lg);
+    background: var(--bg-surface);
+  }
+  .subscribe > * { margin: 0; }
+  .subscribe > * + * { margin-top: var(--space-xs); }
+  .subscribe__title { font-size: var(--text-xl); }
+  .subscribe__text { max-width: var(--measure); color: var(--fg-muted); }
+  .subscribe .button { margin-top: var(--space-xs); }
+</style>

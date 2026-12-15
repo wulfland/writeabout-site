@@ -1,14 +1,76 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import Pagination from '../components/Pagination.astro';
+import SubscribeBlock from '../components/SubscribeBlock.astro';
+import { allPosts, postPath, postMinutes, taxonomy } from '../lib/blog';
+import { label } from '../lib/labels';
+import { PAGE_SIZE } from '../lib/taxonomy.mjs';
+import { localImageSize } from '../lib/rehype-post.mjs';
+import { SITE, LINKS } from '../components/site';
+
+const posts = await allPosts();
+const tax = await taxonomy();
+const total = Math.ceil(posts.length / PAGE_SIZE);
+const items = posts.slice(0, PAGE_SIZE);
+const topics = [...tax.categoryCounts]
+  .filter(([c]) => !['uncategorized', 'daily-sharp'].includes(c))
+  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+  .slice(0, 8);
+const cover = (p: (typeof posts)[number]) => {
+  const d = p.data.cover ? localImageSize(p.data.cover) : undefined;
+  return d && p.data.cover ? { src: p.data.cover, alt: '', width: d.width, height: d.height } : undefined;
+};
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <title>writeabout.net – migration in progress</title>
-  </head>
-  <body>
-    <main><h1>writeabout.net</h1><p>The new site is being built.</p></main>
-  </body>
-</html>
+
+<BaseLayout title="writeabout.net" description={SITE.description} canonical="/" currentPath="/">
+  <div slot="hero" class="home-hero">
+    <p class="eyebrow">Technical blog since 2011</p>
+    <h1 class="home-hero__title">Notes on Git, GitHub and delivering software</h1>
+    <p class="home-hero__lead">
+      I am Michael Kaufmann. This blog collects hands-on posts on Git, GitHub, DevOps, .NET and Azure, and lately on AI in
+      software delivery. My book <a href={LINKS.book.href}><cite>The Horizon Problem</cite></a> covers why transformations fail.
+    </p>
+  </div>
+  <div class="container container--wide home">
+    <h2 class="home__heading">Latest posts</h2>
+    <div class="home__list">
+      {
+        items.map((p, i) => (
+          <PostCard
+            title={p.data.title}
+            href={postPath(p)}
+            date={p.data.date}
+            excerpt={p.data.excerpt}
+            readingTime={postMinutes(p)}
+            lang={p.data.lang}
+            cover={i === 0 ? cover(p) : undefined}
+            featured={i === 0}
+            headingLevel={3}
+          />
+        ))
+      }
+    </div>
+    <Pagination current={1} total={total} base="/" label="Blog pages" />
+    <section class="home__topics" aria-labelledby="topics-title">
+      <h2 id="topics-title" class="home__heading">Topics</h2>
+      <ul class="home__topic-list">
+        {topics.map(([c, n]) => <li><a href={`/category/${c}/`}>{label(c)} <span class="muted">({n})</span></a></li>)}
+        <li><a href="/archive/">All posts by year</a></li>
+      </ul>
+    </section>
+    <SubscribeBlock />
+  </div>
+</BaseLayout>
+
+<style>
+  .home-hero { max-width: var(--measure-wide); margin-inline: auto; }
+  .home-hero .eyebrow { margin: 0 0 var(--space-xs); }
+  .home-hero__title { font-size: var(--text-4xl); line-height: 1.05; color: var(--fg-band); max-width: 16em; }
+  .home-hero__lead { max-width: 38em; margin: var(--space-s) 0 0; font-size: var(--text-lg); line-height: 1.55; color: var(--fg-band-muted); }
+  .home-hero__lead a { color: var(--fg-band-accent); }
+  .home { padding-top: var(--space-xl); display: grid; gap: var(--space-xl); }
+  .home__heading { font-size: var(--text-2xl); margin-bottom: var(--space-s); }
+  .home__list { display: grid; gap: var(--space-m); }
+  .home__topic-list { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-m); margin: 0; padding: 0; list-style: none; }
+</style>

@@ -1,0 +1,24 @@
+---
+/** Previous/next post links (chronological). */
+interface Item { title: string; href: string }
+interface Props { prev?: Item; next?: Item }
+const { prev, next } = Astro.props;
+---
+
+{
+  (prev || next) && (
+    <nav class="pager" aria-label="Previous and next post">
+      {prev ? <a class="pager__item" rel="prev" href={prev.href}><span class="eyebrow">Previous</span><span class="pager__title">{prev.title}</span></a> : <span />}
+      {next ? <a class="pager__item pager__item--next" rel="next" href={next.href}><span class="eyebrow">Next</span><span class="pager__title">{next.title}</span></a> : <span />}
+    </nav>
+  )
+}
+
+<style>
+  .pager { display: grid; gap: var(--space-s); grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+  .pager__item { display: grid; gap: 0.2rem; padding: var(--space-s); border: 1px solid var(--ui-line); border-radius: var(--radius-md); text-decoration: none; color: var(--fg-heading); }
+  .pager__item:hover { border-color: var(--ui-accent); }
+  .pager__item--next { text-align: right; }
+  .pager__title { font-family: var(--font-serif); font-size: var(--text-base); line-height: 1.3; }
+  .eyebrow { margin: 0; }
+</style>

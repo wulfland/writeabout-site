@@ -1,0 +1,106 @@
+---
+import { render } from 'astro:content';
+import { getCollection } from 'astro:content';
+import PostLayout from '../../../../layouts/PostLayout.astro';
+import AuthorBox from '../../../../components/AuthorBox.astro';
+import Callout from '../../../../components/Callout.astro';
+import PostCard from '../../../../components/PostCard.astro';
+import PostPager from '../../../../components/PostPager.astro';
+import OldComments from '../../../../components/OldComments.astro';
+import Giscus from '../../../../components/Giscus.astro';
+import SubscribeBlock from '../../../../components/SubscribeBlock.astro';
+import { allPosts, postPath, postUrl, postMinutes, catItem, relatedPosts, taxonomy, SITE_URL } from '../../../../lib/blog';
+import { readAuthorBox } from '../../../../lib/copy';
+import { SITE } from '../../../../components/site';
+
+export async function getStaticPaths() {
+  const posts = await allPosts();
+  return posts.map((post) => {
+    const [year, month, day, ...slug] = post.id.split('/');
+    return { params: { year, month, day, slug: slug.join('/') }, props: { id: post.id } };
+  });
+}
+
+const posts = await allPosts();
+const idx = posts.findIndex((p) => p.id === Astro.props.id);
+const post = posts[idx];
+const { Content } = await render(post);
+const tax = await taxonomy();
+const commentEntry = (await getCollection('comments')).find((c) => c.id === String(post.data.wpId));
+const oldComments = commentEntry?.data.comments ?? [];
+const author = await readAuthorBox();
+const related = relatedPosts(post, posts);
+const newer = posts[idx - 1];
+const older = posts[idx + 1];
+const year = Number(post.id.slice(0, 4));
+const old = new Date().getUTCFullYear() - year > 5;
+const canonical = postPath(post);
+const lang = post.data.lang;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.excerpt,
+  datePublished: post.data.date.toISOString(),
+  dateModified: post.data.updated.toISOString(),
+  inLanguage: lang,
+  mainEntityOfPage: postUrl(post),
+  url: postUrl(post),
+  image: `${SITE_URL}/og/${post.id}.png`,
+  author: { '@type': 'Person', name: SITE.author, url: `${SITE_URL}/about/` },
+  publisher: { '@type': 'Person', name: SITE.author, url: `${SITE_URL}/about/` },
+};
+const item = (p: typeof post) => ({ title: p.data.title, href: postPath(p) });
+---
+
+<PostLayout
+  title={post.data.title}
+  description={post.data.excerpt}
+  canonical={canonical}
+  date={post.data.date}
+  updated={post.data.updated}
+  readingTime={postMinutes(post)}
+  lang={lang}
+  categories={post.data.categories.map(catItem)}
+  tags={post.data.tags.filter((t) => tax.keptSet.has(t)).map(tax.tagItem)}
+  ogImage={`/og/${post.id}.png`}
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+  {
+    old && (
+      <Callout slot="before" type="note">
+        This post is from {year}; some details may be out of date.
+      </Callout>
+    )
+  }
+  <div data-pagefind-body>
+    <span hidden data-pagefind-meta="title">{post.data.title}</span>
+    <span hidden data-pagefind-meta="date">{post.data.date.toISOString().slice(0, 10)}</span>
+    <Content />
+  </div>
+
+  <Fragment slot="after">
+    <AuthorBox name={SITE.author} bio={author.bio} photo={{ src: '/images/michael-kaufmann-512.jpg', alt: 'Michael Kaufmann', width: 96, height: 96 }} book={{ title: 'The Horizon Problem', href: author.bookHref }} />
+    <PostPager prev={older && item(older)} next={newer && item(newer)} />
+    {
+      related.length > 0 && (
+        <section class="related" aria-labelledby="related-title">
+          <h2 id="related-title" class="related__title">Related posts</h2>
+          <div class="related__list">
+            {related.map((r) => (
+              <PostCard title={r.data.title} href={postPath(r)} date={r.data.date} excerpt={r.data.excerpt} lang={r.data.lang} readingTime={postMinutes(r)} headingLevel={3} />
+            ))}
+          </div>
+        </section>
+      )
+    }
+    <SubscribeBlock headingLevel={2} />
+    <OldComments comments={oldComments} />
+    <Giscus />
+  </Fragment>
+</PostLayout>
+
+<style>
+  .related__title { font-size: var(--text-xl); margin-bottom: var(--space-s); }
+  .related__list { display: grid; gap: var(--space-m); }
+</style>

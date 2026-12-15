@@ -1,0 +1,29 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { allPosts, groupByYear, postPath } from '../lib/blog';
+import { formatDate, isoDate } from '../components/format';
+const groups = groupByYear(await allPosts());
+---
+
+<PageLayout title="Archive" eyebrow="Blog" lead="Every post since 2011, by year." prose={false} width="measure" canonical="/archive/">
+  {
+    groups.map(([year, posts]) => (
+      <section aria-labelledby={`y${year}`}>
+        <h2 id={`y${year}`}><a href={`/${year}/`}>{year}</a> <span class="muted">({posts.length})</span></h2>
+        <ul class="plain">
+          {posts.map((p) => (
+            <li><time datetime={isoDate(p.data.date)}>{formatDate(p.data.date)}</time> <a href={postPath(p)} lang={p.data.lang}>{p.data.title}</a></li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</PageLayout>
+
+<style>
+  section { margin-bottom: var(--space-l); }
+  h2 { font-size: var(--text-2xl); margin-bottom: var(--space-xs); }
+  h2 a { color: inherit; text-decoration: none; }
+  .plain { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.4rem; }
+  time { display: inline-block; min-width: 9.5rem; color: var(--fg-muted); font-size: var(--text-sm); }
+</style>

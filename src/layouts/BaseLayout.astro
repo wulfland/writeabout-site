@@ -41,7 +41,7 @@ const {
   title,
   description = SITE.description,
   canonical = Astro.url.pathname,
-  ogImage,
+  ogImage = '/og/default.png',
   ogImageAlt = 'writeabout.net: a city skyline at dawn with a thin amber horizon line',
   ogType = 'website',
   lang = 'en',
@@ -103,6 +103,8 @@ const hasHero = Astro.slots.has('hero');
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     {ogImage && <meta name="twitter:image" content={abs(ogImage)} />}
+    <meta name="google-site-verification" content="9vgTeNMHGH2yGILlYz8_0UklhZQRZD3H0pI1-HCqyEk" />
+    <meta name="msvalidate.01" content="383AF3FFCCAD17437502614FDC6B1F4C" />
     <meta name="generator" content={Astro.generator} />
     <slot name="head" />
   </head>

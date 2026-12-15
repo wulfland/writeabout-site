@@ -26,7 +26,7 @@ export const NAV: NavItem[] = [
 export const LINKS = {
   book: { label: 'The Horizon Problem', href: 'https://thehorizonproblem.com' },
   substack: { label: 'Substack', href: 'https://threelayermodel.substack.com' },
-  // UNVERIFIED: confirm Michael's LinkedIn profile URL before launch.
+  // UNVERIFIED and not used in the footer until Michael confirms the profile URL (gate G1).
   linkedin: { label: 'LinkedIn', href: 'https://www.linkedin.com/in/mikaufmann/' },
   github: { label: 'GitHub', href: 'https://github.com/wulfland' },
   rss: { label: 'RSS', href: '/feed/' },

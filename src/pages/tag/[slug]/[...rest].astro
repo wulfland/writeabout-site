@@ -1,0 +1,35 @@
+---
+import PageLayout from '../../../layouts/PageLayout.astro';
+import PostCard from '../../../components/PostCard.astro';
+import Pagination from '../../../components/Pagination.astro';
+import { allPosts, postPath, postMinutes, paginate } from '../../../lib/blog';
+import { label } from '../../../lib/labels';
+import { LIST_SIZE, keptTagSlugs } from '../../../lib/taxonomy.mjs';
+
+export async function getStaticPaths() {
+  const posts = await allPosts();
+  const flat = posts.map((p) => ({ id: p.id, categories: p.data.categories, tags: p.data.tags }));
+  return keptTagSlugs(flat).flatMap((slug) => {
+    const pages = paginate(posts.filter((p) => p.data.tags.includes(slug)), LIST_SIZE);
+    return pages.map((items, i) => ({
+      params: { slug, rest: i === 0 ? undefined : `page/${i + 1}` },
+      props: { items, current: i + 1, total: pages.length, count: pages.flat().length },
+    }));
+  });
+}
+const { slug } = Astro.params;
+const { items, current, total } = Astro.props;
+const name = label(slug!);
+const path = `/tag/${slug}/` + (current > 1 ? `page/${current}/` : '');
+---
+
+<PageLayout title={current > 1 ? `${name}, page ${current}` : name} eyebrow="Tag" description={`Posts tagged ${name} on writeabout.net.`} canonical={path} prose={false}>
+  <div class="list">
+    {items.map((p) => <PostCard title={p.data.title} href={postPath(p)} date={p.data.date} excerpt={p.data.excerpt} readingTime={postMinutes(p)} lang={p.data.lang} headingLevel={2} />)}
+  </div>
+  <Pagination current={current} total={total} base={`/tag/${slug}/`} label={`${name} pages`} />
+</PageLayout>
+
+<style>
+  .list { display: grid; gap: var(--space-m); }
+</style>

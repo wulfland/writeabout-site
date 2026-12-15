@@ -1,0 +1,65 @@
+---
+/** OldComments: the archived WordPress comments, read-only, threaded by parent. HTML is sanitised at import (A1). */
+import { formatDate, isoDate } from './format';
+interface C { id: number; parent: number; author: string; date: string; html: string }
+interface Props { comments: C[] }
+const { comments } = Astro.props;
+const kids = (id: number) => comments.filter((c) => c.parent === id);
+const known = new Set(comments.map((c) => c.id));
+const roots = comments.filter((c) => c.parent === 0 || !known.has(c.parent));
+---
+
+{
+  comments.length > 0 && (
+    <section class="old-comments" aria-labelledby="old-comments-title">
+      <h2 id="old-comments-title" class="old-comments__title">Earlier comments ({comments.length})</h2>
+      <p class="muted old-comments__note">Comments from the previous version of this blog, kept read-only.</p>
+      <ol class="old-comments__list">
+        {roots.map((c) => (
+          <Fragment>
+            <li class="old-comment" id={`comment-${c.id}`}>
+              <p class="old-comment__meta">
+                <strong>{c.author}</strong> <time datetime={isoDate(new Date(c.date))}>{formatDate(new Date(c.date))}</time>
+              </p>
+              <div class="old-comment__body" set:html={c.html} />
+              {kids(c.id).length > 0 && (
+                <ol class="old-comments__list old-comments__list--nested">
+                  {kids(c.id).map((k) => (
+                    <li class="old-comment" id={`comment-${k.id}`}>
+                      <p class="old-comment__meta">
+                        <strong>{k.author}</strong> <time datetime={isoDate(new Date(k.date))}>{formatDate(new Date(k.date))}</time>
+                      </p>
+                      <div class="old-comment__body" set:html={k.html} />
+                      {kids(k.id).length > 0 && (
+                        <ol class="old-comments__list old-comments__list--nested">
+                          {kids(k.id).map((g) => (
+                            <li class="old-comment" id={`comment-${g.id}`}>
+                              <p class="old-comment__meta"><strong>{g.author}</strong> <time datetime={isoDate(new Date(g.date))}>{formatDate(new Date(g.date))}</time></p>
+                              <div class="old-comment__body" set:html={g.html} />
+                            </li>
+                          ))}
+                        </ol>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </li>
+          </Fragment>
+        ))}
+      </ol>
+    </section>
+  )
+}
+
+<style>
+  .old-comments__title { font-size: var(--text-xl); }
+  .old-comments__note { margin: 0.25rem 0 var(--space-s); font-size: var(--text-sm); }
+  .old-comments__list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-s); }
+  .old-comments__list--nested { margin-top: var(--space-s); padding-left: var(--space-m); border-left: 2px solid var(--ui-line); }
+  .old-comment { font-size: var(--text-sm); }
+  .old-comment__meta { margin: 0 0 0.25rem; color: var(--fg-muted); }
+  .old-comment__meta strong { color: var(--fg-heading); }
+  .old-comment__body :global(p) { margin: 0.4em 0; }
+  .old-comment__body :global(pre) { overflow-x: auto; padding: 0.5rem; background: var(--bg-code); border-radius: var(--radius-sm); }
+</style>

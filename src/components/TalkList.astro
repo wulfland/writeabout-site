@@ -23,12 +23,14 @@ export interface Talk {
 }
 interface Props {
   talks: Talk[];
+  /** Prefix for the year heading ids when more than one list is on a page. */
+  idPrefix?: string;
   /** Group by year with a year heading. Default true. */
   groupByYear?: boolean;
   /** Heading level of the year headings. Default 2. */
   headingLevel?: 2 | 3;
 }
-const { talks, groupByYear = true, headingLevel = 2 } = Astro.props;
+const { talks, groupByYear = true, headingLevel = 2, idPrefix = 'talks' } = Astro.props;
 const H = `h${headingLevel}` as 'h2' | 'h3';
 
 const typeLabel: Record<string, string> = {
@@ -53,9 +55,9 @@ const place = (t: Talk) => (t.online ? 'Online' : [t.city, t.country].filter(Boo
 <div class="talk-list">
   {
     groups.map((g) => (
-      <section class="talk-list__year" aria-labelledby={g.year ? `talks-${g.year}` : undefined}>
+      <section class="talk-list__year" aria-labelledby={g.year ? `${idPrefix}-${g.year}` : undefined}>
         {g.year && (
-          <H class="talk-list__year-heading" id={`talks-${g.year}`}>
+          <H class="talk-list__year-heading" id={`${idPrefix}-${g.year}`}>
             {g.year}
           </H>
         )}
@@ -63,7 +65,7 @@ const place = (t: Talk) => (t.online ? 'Online' : [t.city, t.country].filter(Boo
           {g.items.map((t) => {
             const d = formatPartialDate(t.date);
             return (
-              <li class="talk">
+              <li class="talk" data-keynote={t.type === 'keynote' || t.type === 'track-keynote' ? '' : undefined}>
                 <p class="talk__when">
                   <time datetime={d.iso}>{d.label}</time>
                 </p>

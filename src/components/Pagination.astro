@@ -1,0 +1,39 @@
+---
+/** Pagination: previous/next plus page numbers. `href(n)` builds the URL of page n (page 1 included). */
+interface Props { current: number; total: number; base: string; label?: string }
+const { current, total, base, label = 'Pages' } = Astro.props;
+const href = (n: number) => (n === 1 ? base : `${base}page/${n}/`);
+const pages = Array.from({ length: total }, (_, i) => i + 1).filter((n) => n === 1 || n === total || Math.abs(n - current) <= 2);
+---
+
+{
+  total > 1 && (
+    <nav class="pagination" aria-label={label}>
+      {current > 1 ? <a rel="prev" href={href(current - 1)}>Newer posts</a> : <span aria-hidden="true" />}
+      <ol>
+        {pages.map((n, i) => (
+          <>
+            {i > 0 && n - pages[i - 1] > 1 && <li aria-hidden="true">…</li>}
+            <li>{n === current ? <span aria-current="page">{n}</span> : <a href={href(n)}>{n}</a>}</li>
+          </>
+        ))}
+      </ol>
+      {current < total ? <a rel="next" href={href(current + 1)}>Older posts</a> : <span aria-hidden="true" />}
+    </nav>
+  )
+}
+
+<style>
+  .pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s) var(--space-m);
+    align-items: center;
+    justify-content: space-between;
+    margin-top: var(--space-xl);
+    font-size: var(--text-sm);
+  }
+  ol { display: flex; gap: 0.25rem; margin: 0; padding: 0; list-style: none; }
+  li a, li span { display: inline-block; min-width: 2.25rem; padding: 0.35rem 0.5rem; text-align: center; border-radius: var(--radius-sm); }
+  li span[aria-current] { background: var(--bg-button); color: var(--fg-button); font-weight: 600; }
+</style>

@@ -1,6 +1,8 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import siteBuild from './src/integrations/site-build.mjs';
+import { rehypeDemoteHeadings, rehypeImages, remarkLiteralUnknownTags } from './src/lib/rehype-post.mjs';
 import { horizonDawn, horizonNight } from './src/styles/shiki-themes.mjs';
 
 export default defineConfig({
@@ -8,12 +10,15 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory' },
   integrations: [
+    siteBuild(),
     sitemap({
       // The design styleguide is internal (noindex) and must not be in the sitemap.
-      filter: (page) => !new URL(page).pathname.startsWith('/styleguide/'),
+      filter: (page) => !/^\/(styleguide|search|404)\//.test(new URL(page).pathname),
     }),
   ],
   markdown: {
+    remarkPlugins: [remarkLiteralUnknownTags],
+    rehypePlugins: [rehypeDemoteHeadings, rehypeImages],
     shikiConfig: {
       // Generated from src/styles/tokens.css; global.css switches between them with light-dark().
       themes: { light: horizonDawn, dark: horizonNight },

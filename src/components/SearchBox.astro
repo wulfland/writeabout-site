@@ -1,0 +1,38 @@
+---
+/** SearchBox: the Pagefind UI, loaded from /pagefind/ only on the search page (after build, not in dev). */
+---
+
+<div id="search" class="search"></div>
+<noscript><p>Search needs JavaScript. You can browse the <a href="/archive/">archive</a> instead.</p></noscript>
+
+<script is:inline>
+  (function () {
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = '/pagefind/pagefind-ui.css';
+    document.head.appendChild(link);
+    var s = document.createElement('script');
+    s.src = '/pagefind/pagefind-ui.js';
+    s.onload = function () {
+      var ui = new PagefindUI({ element: '#search', showSubResults: false, showImages: false, resetStyles: false, autofocus: true });
+      var q = new URLSearchParams(location.search).get('q');
+      if (q) ui.triggerSearch(q);
+    };
+    document.head.appendChild(s);
+  })();
+</script>
+
+<style is:global>
+  .search {
+    --pagefind-ui-scale: 1;
+    --pagefind-ui-primary: var(--fg-link);
+    --pagefind-ui-text: var(--fg-text);
+    --pagefind-ui-background: var(--bg-surface);
+    --pagefind-ui-border: var(--ui-border-strong);
+    --pagefind-ui-tag: var(--bg-surface);
+    --pagefind-ui-border-width: 1px;
+    --pagefind-ui-border-radius: 8px;
+    --pagefind-ui-font: var(--font-sans);
+  }
+  .search mark { background: var(--bg-selection); color: inherit; }
+</style>

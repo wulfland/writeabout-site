@@ -1,0 +1,59 @@
+---
+import fs from 'node:fs';
+import { parse } from 'yaml';
+import PageLayout from '../layouts/PageLayout.astro';
+import TalkList, { type Talk } from '../components/TalkList.astro';
+
+const talks = (parse(fs.readFileSync('src/data/talks.yaml', 'utf8')) as Talk[]).map((t) => ({ ...t, date: String(t.date) }));
+const today = new Date().toISOString().slice(0, 10);
+// "Upcoming" only renders when entries have a date in the future.
+const upcoming = talks.filter((t) => t.date.padEnd(10, '-31') > today);
+const past = talks.filter((t) => !upcoming.includes(t));
+const isKeynote = (t: Talk) => t.type === 'keynote' || t.type === 'track-keynote';
+const keynotes = past.filter(isKeynote);
+---
+
+<PageLayout title="Talks & Conferences" description="Talks, keynotes and workshops by Michael Kaufmann, 2016 to today, with videos and slides." canonical="/conferences/" prose={false} eyebrow="Speaking" lead={`${past.length} sessions since 2016, ${keynotes.length} of them keynotes. To invite me, see thehorizonproblem.com/speaking.`}>
+  <div data-pagefind-body>
+    {
+      upcoming.length > 0 && (
+        <section class="talks-section" aria-labelledby="upcoming">
+          <h2 id="upcoming">Upcoming</h2>
+          <TalkList talks={upcoming} groupByYear={false} headingLevel={3} />
+        </section>
+      )
+    }
+    <div class="talks-filter" data-talks-filter hidden>
+      <span id="filter-label" class="muted">Show:</span>
+      <div role="group" aria-labelledby="filter-label">
+        <button type="button" class="button button--secondary" data-filter="all" aria-pressed="true">All talks</button>
+        <button type="button" class="button button--secondary" data-filter="keynote" aria-pressed="false">Keynotes only ({keynotes.length})</button>
+      </div>
+    </div>
+    <div data-talks-all><TalkList talks={past} headingLevel={2} /></div>
+  </div>
+</PageLayout>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-talks-filter]');
+  if (bar) {
+    bar.hidden = false;
+    const root = document.querySelector<HTMLElement>('[data-talks-all]')!;
+    const buttons = bar.querySelectorAll<HTMLButtonElement>('button');
+    const apply = (mode: string) => {
+      root.querySelectorAll<HTMLElement>('.talk').forEach((li) => (li.hidden = mode === 'keynote' && !li.hasAttribute('data-keynote')));
+      root.querySelectorAll<HTMLElement>('.talk-list__year').forEach((sec) => (sec.hidden = !sec.querySelector('.talk:not([hidden])')));
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === mode)));
+      history.replaceState(null, '', mode === 'keynote' ? '#keynotes' : location.pathname);
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter!)));
+    if (location.hash === '#keynotes') apply('keynote');
+  }
+</script>
+
+<style>
+  .talks-section { margin-bottom: var(--space-xl); }
+  .talks-filter { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-s); align-items: center; margin-bottom: var(--space-l); }
+  .talks-filter [role='group'] { display: flex; gap: var(--space-xs); }
+  button[aria-pressed='true'] { background: var(--bg-button); color: var(--fg-button); }
+</style>

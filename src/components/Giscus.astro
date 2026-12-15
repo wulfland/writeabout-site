@@ -1,0 +1,71 @@
+---
+/**
+ * Giscus: new comments through GitHub Discussions (D3). The script loads only when the section scrolls
+ * into view, and the giscus theme follows the site's light/dark toggle (postMessage).
+ */
+interface Props { term?: string }
+---
+
+<section class="giscus-section" aria-labelledby="giscus-title" data-giscus>
+  <h2 id="giscus-title" class="giscus-section__title">Comments</h2>
+  <p class="muted giscus-section__note">Comments use GitHub Discussions. Sign in with GitHub to take part.</p>
+  <div class="giscus"></div>
+  <noscript><p class="muted">Comments need JavaScript.</p></noscript>
+</section>
+
+<script>
+  const section = document.querySelector<HTMLElement>('[data-giscus]');
+  const dark = () => {
+    const r = document.documentElement;
+    return r.dataset.theme === 'dark' || (!r.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+  };
+  const theme = () => (dark() ? 'dark' : 'light');
+  const send = () => {
+    const frame = document.querySelector<HTMLIFrameElement>('iframe.giscus-frame');
+    frame?.contentWindow?.postMessage({ giscus: { setConfig: { theme: theme() } } }, 'https://giscus.app');
+  };
+  function load() {
+    const s = document.createElement('script');
+    s.src = 'https://giscus.app/client.js';
+    s.async = true;
+    s.crossOrigin = 'anonymous';
+    const attrs: Record<string, string> = {
+      'data-repo': 'wulfland/writeabout-site',
+      'data-repo-id': 'R_kgDOWUN8xQ',
+      'data-category': 'Announcements',
+      'data-category-id': 'DIC_kwDOWUN8xc4DNhXi',
+      'data-mapping': 'pathname',
+      'data-strict': '0',
+      'data-reactions-enabled': '1',
+      'data-emit-metadata': '0',
+      'data-input-position': 'top',
+      'data-theme': theme(),
+      'data-lang': 'en',
+      'data-loading': 'lazy',
+    };
+    for (const [k, v] of Object.entries(attrs)) s.setAttribute(k, v);
+    section?.querySelector('.giscus')?.appendChild(s);
+    new MutationObserver(send).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', send);
+  }
+  if (section) {
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            io.disconnect();
+            load();
+          }
+        },
+        { rootMargin: '300px' },
+      );
+      io.observe(section);
+    }
+  }
+</script>
+
+<style>
+  .giscus-section__title { font-size: var(--text-xl); }
+  .giscus-section__note { margin: 0.25rem 0 var(--space-s); font-size: var(--text-sm); }
+  .giscus-section { min-height: 8rem; }
+</style>

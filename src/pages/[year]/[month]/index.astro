@@ -1,0 +1,26 @@
+---
+import PageLayout from '../../../layouts/PageLayout.astro';
+import PostCard from '../../../components/PostCard.astro';
+import { allPosts, postPath, postMinutes, MONTHS } from '../../../lib/blog';
+
+export async function getStaticPaths() {
+  const posts = await allPosts();
+  const keys = [...new Set(posts.map((p) => p.id.slice(0, 7)))];
+  return keys.map((k) => ({ params: { year: k.slice(0, 4), month: k.slice(5, 7) }, props: { posts: posts.filter((p) => p.id.startsWith(k + '/')) } }));
+}
+const { year, month } = Astro.params;
+const { posts } = Astro.props;
+const name = `${MONTHS[Number(month) - 1]} ${year}`;
+---
+
+<PageLayout title={name} eyebrow="Archive" lead={`${posts.length} post${posts.length === 1 ? '' : 's'}.`} prose={false} canonical={`/${year}/${month}/`}>
+  <div class="list">
+    {posts.map((p) => <PostCard title={p.data.title} href={postPath(p)} date={p.data.date} excerpt={p.data.excerpt} readingTime={postMinutes(p)} lang={p.data.lang} headingLevel={2} />)}
+  </div>
+  <p class="more"><a href={`/${year}/`}>All of {year}</a> · <a href="/archive/">Archive</a></p>
+</PageLayout>
+
+<style>
+  .list { display: grid; gap: var(--space-m); }
+  .more { margin-top: var(--space-l); }
+</style>
