@@ -57,7 +57,7 @@ const roots = comments.filter((c) => c.parent === 0 || !known.has(c.parent));
   .old-comments__note { margin: 0.25rem 0 var(--space-s); font-size: var(--text-sm); }
   .old-comments__list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-s); }
   .old-comments__list--nested { margin-top: var(--space-s); padding-left: var(--space-m); border-left: 2px solid var(--ui-line); }
-  .old-comment { font-size: var(--text-sm); }
+  .old-comment { font-size: var(--text-sm); min-width: 0; overflow-wrap: anywhere; }
   .old-comment__meta { margin: 0 0 0.25rem; color: var(--fg-muted); }
   .old-comment__meta strong { color: var(--fg-heading); }
   .old-comment__body :global(p) { margin: 0.4em 0; }

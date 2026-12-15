@@ -73,7 +73,7 @@ Die Stereotypen haben folgende Syntax:
 </stereotype>
 ```
 
-Die metaclassMoniker verweisen auf die metaclasses. Wichtig ist, dass diese die Form */<name\_profile>/<name\_metaclass>* aufweisen. Diese geben an, auf welche Objekte der Stereotype angewendet wird.
+Die metaclassMoniker verweisen auf die metaclasses. Wichtig ist, dass diese die Form */\<name\_profile>/\<name\_metaclass>* aufweisen. Diese geben an, auf welche Objekte der Stereotype angewendet wird.
 
 Unter “properties” kann man dann eigen Eigenschaften anlegen. Die Syntax der “externalMoniker” ist dieselbe wie bei den Metaklassen.
 

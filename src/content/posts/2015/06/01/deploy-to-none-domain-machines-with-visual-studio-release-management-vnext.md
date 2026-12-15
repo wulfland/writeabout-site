@@ -15,7 +15,7 @@ There is a lot of documentation on how to deploy to machines outside your domain
 
 If you deploy to server outside your domain you get the following error messge:
 
-Connecting to remote server <name> failed with the following error message : WinRM cannot process the request. The following error with errorcode 0x80090311 occurred while using Kerberos authentication: There are currently no logon servers available to service the logon request.
+Connecting to remote server \<name> failed with the following error message : WinRM cannot process the request. The following error with errorcode 0x80090311 occurred while using Kerberos authentication: There are currently no logon servers available to service the logon request.
 
 ```text
 System.Reflection.TargetInvocationException: Exception has been thrown by the target of an invocation. ---&gt; System.AggregateException: One or more errors occurred. ---&gt; Microsoft.TeamFoundation.Release.Common.Helpers.OperationFailedException: Failed to establish remote power shell session to the deployment machine L&lt;name&gt; on the port:5985 due to unexpected exception. Error Message:

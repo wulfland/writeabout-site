@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import siteBuild from './src/integrations/site-build.mjs';
-import { rehypeDemoteHeadings, rehypeImages, remarkLiteralUnknownTags } from './src/lib/rehype-post.mjs';
+import { rehypeDemoteHeadings, rehypeHeadingOrder, rehypeTcoImages, rehypeImages } from './src/lib/rehype-post.mjs';
 import { horizonDawn, horizonNight } from './src/styles/shiki-themes.mjs';
 
 export default defineConfig({
@@ -17,8 +17,7 @@ export default defineConfig({
     }),
   ],
   markdown: {
-    remarkPlugins: [remarkLiteralUnknownTags],
-    rehypePlugins: [rehypeDemoteHeadings, rehypeImages],
+    rehypePlugins: [rehypeDemoteHeadings, rehypeHeadingOrder, rehypeTcoImages, rehypeImages],
     shikiConfig: {
       // Generated from src/styles/tokens.css; global.css switches between them with light-dark().
       themes: { light: horizonDawn, dark: horizonNight },

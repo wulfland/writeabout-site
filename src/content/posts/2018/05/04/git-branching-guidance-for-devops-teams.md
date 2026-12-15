@@ -139,7 +139,7 @@ The advantage of this approach is, that you always have all dependencies in one 
 
 The second approach is especially for teams that embrace microservices. The problem here is not the folder structure inside the repo – the problem is the organization of a big amount of repositories. You should adopt a good naming strategy for the repos here. For example:
 
-***–<interface/type>-module***
+***–\<interface/type>-module***
 
 | team | A **prefix** for all repos that keep them together in your local repo folder. |
 | --- | --- |

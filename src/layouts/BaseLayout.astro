@@ -114,9 +114,9 @@ const hasHero = Astro.slots.has('hero');
       <Header currentPath={currentPath} />
       {
         hasHero && (
-          <div class="band__hero container">
+          <section class="band__hero container" aria-label="Page header">
             <slot name="hero" />
-          </div>
+          </section>
         )
       }
       <HorizonLine variant="band" />

@@ -1,10 +1,14 @@
 // Rehype plugins for post bodies (kept out of src/content on purpose).
 //  1. rehypeDemoteHeadings: the post title is the only h1; if the body uses h1, shift every heading down one level.
-//  2. rehypeImages: width/height for /wp-content/uploads images (read from public/), lazy loading except the first image.
+//  2. rehypeImages: width/height for /wp-content/uploads images (read from public/) and for remote images (static map in
+//     src/data/remote-image-sizes.json), alt text from src/data/alt-text.json where the WordPress alt is empty ("" there = decorative),
+//     lazy loading except the first image.
 import fs from 'node:fs';
 import path from 'node:path';
 import { visit } from 'unist-util-visit';
 import { imageSize } from 'image-size';
+import ALT from '../data/alt-text.json' with { type: 'json' };
+import REMOTE_SIZES from '../data/remote-image-sizes.json' with { type: 'json' };
 
 const HEADING = /^h([1-6])$/;
 
@@ -19,6 +23,32 @@ export function rehypeDemoteHeadings() {
     visit(tree, 'element', (n) => {
       const m = HEADING.exec(n.tagName);
       if (m) n.tagName = `h${Math.min(6, Number(m[1]) + 1)}`;
+    });
+  };
+}
+
+// Heading levels never skip (WCAG 1.3.1 / Lighthouse heading-order): the title is the h1, so the body starts at h2 and
+// each heading is at most one level below the previous one.
+export function rehypeHeadingOrder() {
+  return (tree) => {
+    let prev = 1;
+    visit(tree, 'element', (n) => {
+      const m = HEADING.exec(n.tagName);
+      if (!m) return;
+      const level = Math.min(Number(m[1]), prev + 1);
+      n.tagName = `h${level}`;
+      prev = level;
+    });
+  };
+}
+
+// A t.co link used as an image source is a tracking redirect that sets third-party cookies; show it as a plain link instead.
+export function rehypeTcoImages() {
+  return (tree) => {
+    visit(tree, 'element', (n, i, parent) => {
+      if (n.tagName !== 'img' || !parent || i === undefined || !/^https?:\/\/t\.co\//.test(String(n.properties?.src ?? ''))) return;
+      const href = String(n.properties.src);
+      parent.children[i] = { type: 'element', tagName: 'a', properties: { href }, children: [{ type: 'text', value: href.replace(/^https?:\/\//, '') }] };
     });
   };
 }
@@ -42,6 +72,13 @@ export function localImageSize(src) {
 
 export function rehypeImages() {
   return (tree) => {
+    visit(tree, 'element', (n) => {
+      if (n.tagName !== 'img') return;
+      const p = (n.properties ??= {});
+      const known = ALT[String(p.src ?? '')];
+      if (known !== undefined && !String(p.alt ?? '').trim()) p.alt = known;
+      else if (p.alt === undefined) p.alt = '';
+    });
     let first = true;
     visit(tree, 'element', (n) => {
       // A link whose only content is an image with empty alt needs a name (WCAG H30).
@@ -50,7 +87,7 @@ export function rehypeImages() {
       }
       if (n.tagName !== 'img') return;
       const props = (n.properties ??= {});
-      const dims = localImageSize(String(props.src ?? ''));
+      const dims = localImageSize(String(props.src ?? '')) ?? REMOTE_SIZES[String(props.src ?? '')];
       if (dims && props.width === undefined) {
         props.width = dims.width;
         props.height = dims.height;
@@ -61,22 +98,6 @@ export function rehypeImages() {
         props.loading = 'lazy';
         props.decoding = 'async';
       }
-    });
-  };
-}
-
-// Remark plugin: prose such as "http://<siteurl>/x" or "AreEqual<string>(...)" is parsed as raw HTML by Markdown.
-// Turn raw tags that are not real HTML elements back into literal text (the source of truth stays untouched).
-const KNOWN = new Set(('a abbr address article aside audio b blockquote br button caption cite code col colgroup dd del details dfn div dl dt em ' +
-  'figcaption figure footer h1 h2 h3 h4 h5 h6 header hr i iframe img input ins kbd label li main mark nav ol p picture pre q s samp section small ' +
-  'source span strong sub summary sup table tbody td tfoot th thead time tr u ul var video wbr center font tt strike big u embed object param ' +
-  'script style noscript svg path').split(' '));
-export function remarkLiteralUnknownTags() {
-  return (tree) => {
-    visit(tree, 'html', (node, index, parent) => {
-      if (!parent || index === undefined) return;
-      const m = /^<\/?([A-Za-z][A-Za-z0-9-]*)(\s[^>]*)?\/?>$/.exec(node.value.trim());
-      if (m && !KNOWN.has(m[1].toLowerCase()) && !m[1].includes('-')) parent.children[index] = { type: 'text', value: node.value };
     });
   };
 }

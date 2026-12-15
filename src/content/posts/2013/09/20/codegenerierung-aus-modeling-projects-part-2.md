@@ -19,7 +19,7 @@ Die Auswahl der T4-Templates erfolgt über die Eigenschaft “Text Template Bind
 | --- | --- |
 | Name | Name des Templates |
 | Overwrite | Gibt an ob die Zieldateien überschrieben werden. |
-| ProjectPath | Name des VS-Zielprojektes. Ist das Projekt nicht vorhanden, dann wird es erstellt. Hier sollte man immer das Projekt ändern, da der Standard <name\_model\_project>Lib.csproj nicht wirklich Sinn macht. |
+| ProjectPath | Name des VS-Zielprojektes. Ist das Projekt nicht vorhanden, dann wird es erstellt. Hier sollte man immer das Projekt ändern, da der Standard \<name\_model\_project>Lib.csproj nicht wirklich Sinn macht. |
 | Target Directory | Der Zielordner der Klasse. Hier kann ein fester Pfad verwendet werden. es kann aber auch die Variable {PackageStructure} verwendet werden |
 | Target Name | Der Name des erstellten Objeks. Die Variable {Name} nimmt den Name aus dem UML. |
 | Template File Path | Der Pfad zur T4-Datei. |

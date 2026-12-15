@@ -109,7 +109,7 @@ Das ist jetzt auch schon der ganze Zauber. Wir haben die Abhängigkeit der Kompo
 
 Unity ist ein leichtgewichtiger DI Container von Microsoft Patterns & Practices. Die [Seite im MSDN](http://msdn.microsoft.com/en-us/library/ff647202.aspx) ist sehr gut gemacht und hat auch viele Informationen zu DI allgemein. Ich kann diese Seite nur jedem empfehlen.
 
-Die Installation von Unity erfolgt ganz einfach per NuGet. Danach kann man einfach einen UnityContainer erstellen und die entsprechenden Implementierungen für die entsprechenden Interfaces registrieren (Zeile 5). Über die Methode Resolve<T> des Container kann man dann die Objekte mit allen aufgelösten Abhängigkeiten erstellen lassen (Zeile 7).
+Die Installation von Unity erfolgt ganz einfach per NuGet. Danach kann man einfach einen UnityContainer erstellen und die entsprechenden Implementierungen für die entsprechenden Interfaces registrieren (Zeile 5). Über die Methode Resolve\<T> des Container kann man dann die Objekte mit allen aufgelösten Abhängigkeiten erstellen lassen (Zeile 7).
 
 ```csharp
 [TestMethod]
@@ -162,7 +162,7 @@ public class ServiceLocator
 }
 ```
 
-Der SL ist einfach nur ein Singelton, über den ich meine Interfaces zu bestimmten Implementierungen mappe. Über Lazy<T> könnte ich einfach auch noch ein Lazy-Loading implementieren. Für Tests kann man ganz einfach über eine Methode “Inject” Fake-Objekte injizieren.
+Der SL ist einfach nur ein Singelton, über den ich meine Interfaces zu bestimmten Implementierungen mappe. Über Lazy\<T> könnte ich einfach auch noch ein Lazy-Loading implementieren. Für Tests kann man ganz einfach über eine Methode “Inject” Fake-Objekte injizieren.
 
 Für Cross-Cutting Belange finde ich dieses Pattern eine einfache und leichtgewichtige Lösung.
 

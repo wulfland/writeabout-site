@@ -9,7 +9,7 @@
   {
     "id": 1252,
     "parent": 1251,
-    "author": "mkaufmannblog",
+    "author": "Michael Kaufmann",
     "date": "2016-04-26T13:13:57+00:00",
     "html": "<p>Do you get the build first with GET, update it and then post it back with PUT?</p>"
   },

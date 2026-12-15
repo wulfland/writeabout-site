@@ -68,11 +68,11 @@ If Visual Studio is connected to GitHub, you can create a new repository in Team
 
 # Create a Visual Studio Project and Solution
 
-In Team Explorer under Home / Solutions click “New…” and select under Templates / Other Languages / PowerShell the “PowerShell Script Project”. I prefer to have my tests in a separate Project then the production code – so I create the test project first. The name for the project should be <you desired project name>.Tests.
+In Team Explorer under Home / Solutions click “New…” and select under Templates / Other Languages / PowerShell the “PowerShell Script Project”. I prefer to have my tests in a separate Project then the production code – so I create the test project first. The name for the project should be \<you desired project name>.Tests.
 
 [![image](/wp-content/uploads/2016/01/image_thumb3.png "image")](/wp-content/uploads/2016/01/image3.png)
 
-In the Solution Explorer Delete the default script and add a test by right clicking the new project and selecting Add / New Item. In the dialog select “PowerShell Test”. Give the test a name that meets the Pester naming conventions (<your desired script name>.tests.ps1).
+In the Solution Explorer Delete the default script and add a test by right clicking the new project and selecting Add / New Item. In the dialog select “PowerShell Test”. Give the test a name that meets the Pester naming conventions (\<your desired script name>.tests.ps1).
 
 [![image](/wp-content/uploads/2016/01/image_thumb4.png "image")](/wp-content/uploads/2016/01/image4.png)
 

@@ -95,7 +95,7 @@ $ git config --global help.autocorrect 20
 
 > [#GitVent](https://twitter.com/hashtag/GitVent?src=hash&ref_src=twsrc%5Etfw) #4
 >
-> Often mistype your [#git](https://twitter.com/hashtag/git?src=hash&ref_src=twsrc%5Etfw) commands and get the message 'did you mean <real command>'?
+> Often mistype your [#git](https://twitter.com/hashtag/git?src=hash&ref_src=twsrc%5Etfw) commands and get the message 'did you mean \<real command>'?
 >
 > You can use help.autocorrect to automatically have git call the correct command. The timeout is in 0.1 seconds – so 20 are two seconds. [pic.twitter.com/kNRtksqgH8](https://t.co/kNRtksqgH8)
 >
@@ -185,7 +185,7 @@ $ git rebase --exec "dotnet test" --root
 >
 > If you are not squashing your changes when merging pull requests, every commit should be valid. If you have played around with your history can test every individual commit with:
 >
-> $ git rebase –exec <test command> <ref>
+> $ git rebase –exec \<test command> \<ref>
 >
 > i.e.
 > $ git rebase –exec "dotnet test" main [pic.twitter.com/q4iqNzX8Yu](https://t.co/q4iqNzX8Yu)
@@ -235,7 +235,7 @@ $ git push origin +<branch-name>
 >
 > You can Force-Push (push –force) to a single branch using the + sign:
 >
-> $ git push origin +<branch-name>
+> $ git push origin +\<branch-name>
 >
 > Make sure nobody had pulled from that branch and created his on commits on top of it.
 >
@@ -253,13 +253,13 @@ In this tweet I mistyped the hashtag. Thats why I could not find my tweet and I 
 >
 > Messed up you working directory? Restore files with:
 >
-> $ git restore <filename>
+> $ git restore \<filename>
 >
 > You can restore files using a wildcard "\*" or all files ".".
 >
 > Individual changes can be restored using -p.
 >
-> If you want to reset from another branch use –source <ref>. [pic.twitter.com/xXqeV7xmK8](https://t.co/xXqeV7xmK8)
+> If you want to reset from another branch use –source \<ref>. [pic.twitter.com/xXqeV7xmK8](https://t.co/xXqeV7xmK8)
 >
 > — Michael Kaufmann (@mike\_kaufmann) [December 14, 2020](https://twitter.com/mike_kaufmann/status/1338412412194709506?ref_src=twsrc%5Etfw)
 

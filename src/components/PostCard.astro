@@ -57,6 +57,7 @@ const H = `h${headingLevel}` as 'h2' | 'h3';
 <style>
   .post-card {
     position: relative;
+    min-width: 0;
     display: grid;
     gap: var(--space-s);
     padding: var(--space-m);
@@ -80,6 +81,10 @@ const H = `h${headingLevel}` as 'h2' | 'h3';
     aspect-ratio: 16 / 9;
     object-fit: cover;
     border-radius: var(--radius-md);
+  }
+  .post-card__body {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
   .post-card__body > * {
     margin: 0;

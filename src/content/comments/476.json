@@ -9,7 +9,7 @@
   {
     "id": 350,
     "parent": 348,
-    "author": "mkaufmannblog",
+    "author": "Michael Kaufmann",
     "date": "2015-01-12T09:31:47+00:00",
     "html": "<p>Thanks 🙂</p>"
   },
@@ -30,7 +30,7 @@
   {
     "id": 480,
     "parent": 479,
-    "author": "mkaufmannblog",
+    "author": "Michael Kaufmann",
     "date": "2015-03-26T19:47:40+00:00",
     "html": "<p>Thanks. Please contact me if you have problems getting it to work. There are some gotchas regarding permissions (like SPShellAdmin, Policies etc.)</p>"
   },
@@ -51,7 +51,7 @@
   {
     "id": 506,
     "parent": 505,
-    "author": "mkaufmannblog",
+    "author": "Michael Kaufmann",
     "date": "2015-04-08T07:13:19+00:00",
     "html": "<p>Under which account runs your winmgm service? If it is “Local System” you have to create a policy in the web application that allows the System account full access to all sites. You also have to make local system a SPShellAdmin. For provisioning lists and items you can also use xSharePointProvisioning (<a href=\"https://github.com/wulfland/xSharePointProvisioning\" rel=\"nofollow ugc\">https://github.com/wulfland/xSharePointProvisioning</a>) DSC module. This module uses CSOM instead of SharePoint PowerShell.</p>"
   },
@@ -65,7 +65,7 @@
   {
     "id": 509,
     "parent": 508,
-    "author": "mkaufmannblog",
+    "author": "Michael Kaufmann",
     "date": "2015-04-09T07:19:32+00:00",
     "html": "<p>I’m sorry that you’re having problems getting it to work. I will write a short post on SPAdministration and security today and add some screenshots how I set up my farms with the resource.<br>\nThe issue with xListItem is from the module <a href=\"https://github.com/wulfland/xSharePointProvisioning\" rel=\"nofollow ugc\">xSharePointProvisioning  </a>right? Do you pass in credentials or do you use it without credentials? (The credentials are currently set up for O365 and you would have to change this for on premise). I’m also writing on a post for that module – but I can’t promise that I’ll get it done toda. I’ll try.</p>"
   },
@@ -79,7 +79,7 @@
   {
     "id": 511,
     "parent": 508,
-    "author": "mkaufmannblog",
+    "author": "Michael Kaufmann",
     "date": "2015-04-09T10:47:55+00:00",
     "html": "<p>As I pointed out in my new post – I can reproduce the error on a farm here. I’m trying somethings – but I had no luck so far. I let you know, if I figure out something. Please use xSharePointProvisioning for xWeb and XList in the meantime. I’ll create a branch and change the credentials to NetWorkCredentials so that you can use an explicit account.</p>"
   }

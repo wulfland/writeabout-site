@@ -36,7 +36,7 @@ private SPUser GetUser(string user)
 }
 ```
 
-Hier wäre es viel sinnvoller gewesen <NULL> zurückzugeben. Oder das Null-Pattern zu verwenden… Microsoft selber schreibt übrigens auch, dass man das nicht tun soll: [http://msdn.microsoft.com/en-us/library/ms173163.aspx](http://msdn.microsoft.com/en-us/library/ms173163.aspx):
+Hier wäre es viel sinnvoller gewesen \<NULL> zurückzugeben. Oder das Null-Pattern zu verwenden… Microsoft selber schreibt übrigens auch, dass man das nicht tun soll: [http://msdn.microsoft.com/en-us/library/ms173163.aspx](http://msdn.microsoft.com/en-us/library/ms173163.aspx):
 
 ## Things to avoid when throwing exceptions
 

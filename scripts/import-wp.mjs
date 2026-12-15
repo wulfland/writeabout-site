@@ -79,7 +79,7 @@ function rewriteHref(href) {
       log.internalUnmapped.push(href);
       return href;
     }
-    return rest;
+    return rest.replace(/\/comment-page-\d+\/?(#comment-\d+)/, '/$1');
   }
   return href;
 }
@@ -169,6 +169,8 @@ function cleanHtml(post) {
   });
   $('a[href]').each((_, el) => {
     const h = $(el).attr('href');
+    if (/[<>]|%3[CE]/i.test(h)) { $(el).replaceWith($(el).contents()); return; } // placeholder URL such as http://<siteurl>/x is not a link
+    if (/^(https?:\/\/[^/]*)?\/mentions\/[^/]+\/?$/.test(h)) { $(el).replaceWith($(el).contents()); return; } // WordPress @-mention: plain text
     $(el).attr('href', rewriteHref(h));
     for (const a of ['rel', 'target', 'class', 'style']) $(el).removeAttr(a);
   });
@@ -189,6 +191,9 @@ function cleanHtml(post) {
 function makeTurndown() {
   const td = new TurndownService({ headingStyle: 'atx', codeBlockStyle: 'fenced', bulletListMarker: '-', emDelimiter: '*', strongDelimiter: '**', hr: '---', linkStyle: 'inlined' });
   td.use(gfm);
+  // Literal text such as <siteurl>, Resolve<T> or <string> in prose and link text must not become raw HTML (code is not escaped by turndown).
+  const baseEscape = td.escape.bind(td);
+  td.escape = (s) => baseEscape(s).replace(/<(?=[A-Za-z\/!?])/g, '\\<');
   td.addRule('fencedCodeLang', {
     filter: (n) => n.nodeName === 'PRE',
     replacement: (_c, n) => {
@@ -304,7 +309,8 @@ function cleanComment(html) {
       el.tagName = t; el.name = t;
       for (const a of Object.keys(el.attribs)) $(el).removeAttr(a);
       if (t === 'a') {
-        if (href && /^(https?:|mailto:|\/)/i.test(href)) { $(el).attr('href', rewriteHref(href)); $(el).attr('rel', 'nofollow ugc'); }
+        if (href && /\/mentions\/[^/]+\/?$/.test(href)) $(el).replaceWith($(el).contents());
+        else if (href && /^(https?:|mailto:|\/)/i.test(href)) { $(el).attr('href', rewriteHref(href)); $(el).attr('rel', 'nofollow ugc'); }
         else $(el).replaceWith($(el).contents());
       }
     });
@@ -318,7 +324,7 @@ for (const c of comments) {
   if (c.status && c.status !== 'approved') { commentsSkipped++; continue; }
   if (!byId.has(c.post.ID) || c.post.type !== 'post') { commentsSkipped++; continue; }
   const arr = byPost.get(c.post.ID) || [];
-  arr.push({ id: c.ID, parent: c.parent ? c.parent.ID : 0, author: (c.author && c.author.name) || 'Anonymous', date: c.date, html: cleanComment(c.content) });
+  arr.push({ id: c.ID, parent: c.parent ? c.parent.ID : 0, author: ((c.author && c.author.name) || 'Anonymous') === 'mkaufmannblog' ? 'Michael Kaufmann' : (c.author && c.author.name) || 'Anonymous', date: c.date, html: cleanComment(c.content) });
   byPost.set(c.post.ID, arr);
 }
 let commentCount = 0;

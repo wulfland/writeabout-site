@@ -16,14 +16,14 @@
   {
     "id": 141,
     "parent": 140,
-    "author": "mkaufmannblog",
+    "author": "Michael Kaufmann",
     "date": "2014-07-01T17:05:49+00:00",
     "html": "<p>I can create a new build with 4.5. I will publish it until next week.</p>"
   },
   {
     "id": 142,
     "parent": 139,
-    "author": "mkaufmannblog",
+    "author": "Michael Kaufmann",
     "date": "2014-07-01T17:07:00+00:00",
     "html": "<p>Could this also be a Problem of the .net framwork Version? The current build is on 4.5.1. I will create a new package for 4.5 this week.</p>"
   },
@@ -37,14 +37,14 @@
   {
     "id": 144,
     "parent": 143,
-    "author": "mkaufmannblog",
+    "author": "Michael Kaufmann",
     "date": "2014-07-02T05:13:34+00:00",
     "html": "<p>I tried to change the framework to 4.5. But it seems all my dev machines on azure are on 4.5.1 and I get a build error, if I try to change the framework version of the project. I will spend some time on it this weekend.</p>"
   },
   {
     "id": 146,
     "parent": 140,
-    "author": "mkaufmannblog",
+    "author": "Michael Kaufmann",
     "date": "2014-07-03T13:53:23+00:00",
     "html": "<p>I created a package for .net 4.5: <a href=\"https://www.nuget.org/packages/SPEmulators/1.0.0.1-pre\" rel=\"nofollow ugc\">https://www.nuget.org/packages/SPEmulators/1.0.0.1-pre</a></p>\n<p>Since I had no time to test itproperly I added it as a prerelease to nuget.org.</p>"
   },

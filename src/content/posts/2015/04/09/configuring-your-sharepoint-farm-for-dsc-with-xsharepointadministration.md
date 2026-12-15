@@ -39,7 +39,7 @@ If you want to deploy farm solutions as DSC resources you have to make the user 
 
 # Database
 
-If your sql server is on a different machine then your deployment server you also have to add the computer account of your deployment server (<domain>\\<computername>$) as a login to your sql server. You can grant premissions for each data base – but the easiest way is to make the account sysadmin.
+If your sql server is on a different machine then your deployment server you also have to add the computer account of your deployment server (\<domain>\\\<computername>$) as a login to your sql server. You can grant premissions for each data base – but the easiest way is to make the account sysadmin.
 
 # Policies
 

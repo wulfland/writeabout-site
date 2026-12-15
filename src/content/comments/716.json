@@ -9,7 +9,7 @@
   {
     "id": 1185,
     "parent": 1184,
-    "author": "mkaufmannblog",
+    "author": "Michael Kaufmann",
     "date": "2016-02-18T11:05:05+00:00",
     "html": "<p>This is pure Visual Studio 2015 Update 1. Everything is inculded in the Team Explorer. You don’t need any extensions.</p>"
   },
@@ -23,7 +23,7 @@
   {
     "id": 1191,
     "parent": 1190,
-    "author": "mkaufmannblog",
+    "author": "Michael Kaufmann",
     "date": "2016-02-22T18:12:59+00:00",
     "html": "<p>You’re welcome. There are so many Features coming – it’s hard to keep track of all of them.</p>"
   },
@@ -37,7 +37,7 @@
   {
     "id": 1196,
     "parent": 1195,
-    "author": "mkaufmannblog",
+    "author": "Michael Kaufmann",
     "date": "2016-02-25T09:14:21+00:00",
     "html": "<p>I think this is still on the backlog. You can vote it up in user voice: <a href=\"https://visualstudio.uservoice.com/forums/330519-team-services/suggestions/10189500-support-the-ability-to-push-git-tags-to-remote\" rel=\"nofollow ugc\">https://visualstudio.uservoice.com/forums/330519-team-services/suggestions/10189500-support-the-ability-to-push-git-tags-to-remote</a> 🙂</p>"
   },

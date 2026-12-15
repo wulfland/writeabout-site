@@ -36,7 +36,8 @@ export async function GET(context: APIContext) {
       content: html,
       categories: post.data.categories,
       author: SITE.author,
-      customData: `<guid isPermaLink="false">${post.data.wpGuid}</guid>`,
+      // Exactly the guid the old WordPress feed used (http://, ?p=<wpId>), so subscribed readers see no duplicates.
+      customData: `<guid isPermaLink="false">http://writeabout.net/?p=${post.data.wpId}</guid>`,
     });
   }
   return rss({

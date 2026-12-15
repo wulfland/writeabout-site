@@ -204,6 +204,7 @@ button {
     [content-end] minmax(0, 1fr)
     [wide-end];
   font-size: var(--text-base);
+  overflow-wrap: anywhere; /* long URLs in prose must not widen the page */
   line-height: var(--leading-body);
 }
 .prose > * {

@@ -12,7 +12,7 @@ tags: ["azure","azure-devops","ci","code-analysis","code-coverage","code-quality
 excerpt: "This is an article about how to integrate Azure DevOps with SonarCloud. The author demonstrates a pull request workflow utilizing SonarCloud quality gates as status checks by setting the right…"
 cover: "/wp-content/uploads/2023/08/main2-1.jpg"
 ---
-I recently had a conversation with a customer who is working with Azure DevOps and wants to implement SonarCloud. My colleague [@mkaufmannblog](/mentions/mkaufmannblog/) had an [article](/2019/04/18/use-pull-request-decoration-in-azure-devops-with-sonarcloud/comment-page-1/#comment-9127) about that 4 years ago, but tools continue to evolve so here’s an update on that.
+I recently had a conversation with a customer who is working with Azure DevOps and wants to implement SonarCloud. My colleague @mkaufmannblog had an [article](/2019/04/18/use-pull-request-decoration-in-azure-devops-with-sonarcloud/#comment-9127) about that 4 years ago, but tools continue to evolve so here’s an update on that.
 
 SonarCloud did an amazing job on guiding you through setup on their side (see the [docs](https://docs.sonarcloud.io/getting-started/azure-devops/#:~:text=Connect%20your%20Azure%20DevOps%20organization%20with%20SonarCloud&text=To%20create%20the%20token%2C%20go,Create%20to%20generate%20the%20token.)). However, there is a gap in what you need to do on the Azure DevOps side. My goal is to fill this gap.
 

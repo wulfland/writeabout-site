@@ -114,7 +114,7 @@ Nach dem Deployment sollte dann auch der entsprechende Ordner mit der SVC-Datei 
 
 Hat man wie oben beschrieben die MultipleBaseAddressBasicHttpBindingServiceHostFactory verwendet, dann erhält man einen SOAP-Dienst. Um zu testen, ob der Dienst verfügbar ist, kann man im Browser folgende URL eingeben:
 
-[http://<sitecollectionurl>/\_vti\_bin/SharePointProject1/TestService.svc/mex](http://\<sitecollectionurl\>/_vti_bin/SharePointProject1/TestService.svc/mex)
+http://\<sitecollectionurl>/\_vti\_bin/SharePointProject1/TestService.svc/mex
 
 Es sollte dann ein XML angezeigt werden. Die URL ohne mex (ebenso mit ?wsdl oder /wsdl) ergibt einen Fehler. Wird kein XML angezeigt, dann ist mit dem Deployment etwas schief gegangen.
 
@@ -360,7 +360,7 @@ public string GetUrl()
 
 Nach dem Deployment kann die Methode über den Browser getestet werden. Dabei ist der Methodennamen an die SVC-Datei anzuhängen.
 
-[http://<siteurl>/\_vti\_bin/SharePointProject1/RestService.svc/geturl](http://\<siteurl\>/_vti_bin/SharePointProject1/RestService.svc/geturl)
+http://\<siteurl>/\_vti\_bin/SharePointProject1/RestService.svc/geturl
 
 Um die Methode zu Testen kann man einen WebRequest verwenden. Wichtig ist, die URL wieder mit der Methode anzugeben. Außerdem muss die Methode und der ContentType festgelegt werden. UseDefaultCredentials sendet die Windowsanmeldung mit zum Server.
 
@@ -416,7 +416,7 @@ public void UpdateWeb(string info)
 
 Dies kann ebenfalls über die URL im Browser getestet werden:
 
-[http://<siteurl>/subsite/\_vti\_bin/SharePointProject1/RestService.svc/updateWeb?info=](http://\<siteurl\>/subsite/_vti_bin/SharePointProject1/RestService.svc/updateWeb?info=){“Description”:”New Description”,”Title”:”New Title”}
+http://\<siteurl>/subsite/\_vti\_bin/SharePointProject1/RestService.svc/updateWeb?info={“Description”:”New Description”,”Title”:”New Title”}
 
 Nachdem die URL aufgerufen wurde muss sich der Titel des entsprechenden Subwebs geändert haben.
 

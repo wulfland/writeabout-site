@@ -302,7 +302,7 @@ Das das Aufrufen eines Skriptes mit Parametern in einem geplanten Task ja nicht 
 
 Program/script: **%SystemRoot%\\system32\\WindowsPowerShell\\v1.0\\powershell.exe**
 
-Add arguments (optional): **\-Command “& c:\\scripts\\Import-ProfileImage.ps1 –path <p> –url <url> –userProfilePropertyName <name> –userProfilePropertyFormatString <format>”**
+Add arguments (optional): **\-Command “& c:\\scripts\\Import-ProfileImage.ps1 –path \<p> –url \<url> –userProfilePropertyName \<name> –userProfilePropertyFormatString \<format>”**
 
 Start in: **C:\\scripts**
 
