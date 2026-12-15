@@ -67,7 +67,7 @@ For example:
 
 Create your first modifications and commit and push them to the server. It does not matter what you modify – you could just add a blank line to a file. You can overwrite the change later anyway. Add, commit, and push the change:
 
-```text
+```bash
 $ git add .
 $ git commit
 $ git push --set-upstream origin <branch-name>
@@ -85,11 +85,9 @@ Note that I did not specify the `-m` parameter in `git commit` to specify the co
 
 Now you create a pull request in draft mode. This way the team knows that you are working on that specific topic. A quick view on the list of open pull requests should give you a nice overview on the topics the team is currently working on.
 
-```text
-Note that I use the GitHub CLI to interact with pull requests as I find it easier to read and understand than to use screenshots of the web UI. You can do the same using the web UI.
-```
+> Note that I use the [GitHub CLI](https://cli.github.com/) to interact with pull requests as I find it easier to read and understand than to use screenshots of the web UI. You can do the same using the web UI.
 
-```text
+```bash
 $ gh pr create --fill --draft
 ```
 
@@ -117,13 +115,13 @@ $ git commit
 
 If you want complete freedom to rearrange and squash all your commits you can use interactive rebase:
 
-```text
+```bash
 $ git rebase -i main
 ```
 
 To push the changes to the server you use the following command:
 
-```text
+```bash
 $ git push origin +<branch>
 ```
 
@@ -133,7 +131,7 @@ In our example:
 
 The plus before the branch name causes a force push to the specific branch only. If you are not messing with your branch history, you can perform a normal `git push` without specifying origin and the branch name. If your branches are well protected and you know what you are doing a normal force push might be more convenient:
 
-```text
+```bash
 $ git push -f
 ```
 
@@ -141,7 +139,7 @@ If you want help or opinions of your teammates on your code at that stage, you c
 
 Whenever you feel your work is ready, you change the state of your pull request from draft to ready and activate auto-merge:
 
-```text
+```bash
 $ gh pr ready
 $ gh pr merge --auto --delete-branch --rebase
 ```
@@ -152,7 +150,7 @@ Your reviewers can still create suggestions in their comments, and you can keep 
 
 If your pull request has been merged and the branch has been deleted, you clean up your local environment:
 
-```text
+```bash
 $ git switch main
 $ git pull --prune
 ```
@@ -181,15 +179,13 @@ But, if you have to maintain multiple versions in the wild and provide hotfixes 
 
 See [https://semver.org/](https://semver.org/) for the complete specification.
 
-```text
-You can use the Conventional Commits specification to provide information in your commit messages what kind of change the commit contains. This way you can use GitVersion to automatically create semantic versions of your commit using a special configuration.
-```
+> You can use the [Conventional Commits](https://www.conventionalcommits.org/) specification to provide information in your commit messages what kind of change the commit contains. This way you can use [GitVersion](https://gitversion.net/docs/) to automatically create semantic versions of your commit using a [special configuration](https://gitversion.net/docs/reference/version-increments).
 
 ### Create your release
 
 Create a release with the tag containing your semantic version and release notes:
 
-```text
+```bash
 $ gh release create <tag> --notes "<release notes>"
 ```
 
@@ -241,7 +237,7 @@ You can find a complete example of a release workflow [here](https://github.com/
 
 If you have to provide a hotfix for an older release, you create a new hotfix branch based on the tag of the release:
 
-```text
+```bash
 $ git switch -c <hotfix-branch> <tag>
 $ git push --set-upstream origin <branch>
 ```
@@ -252,7 +248,7 @@ For example:
 
 Now switch back to main and fix the bug in a normal, private topic branch (for example `users/kaufm/666_fix-bug`). We fix bugs using the **upstream first** principle. If you’re finished, `cherry-pick` the commit with the fix to the hotfix branch:
 
-```text
+```bash
 $ git switch <hotfix-branch>
 $ git cherry-pick <commit SHA>
 $ git push
@@ -278,7 +274,7 @@ Adjust the workflow to your needs here.
 
 If you have a workflow with naming conventions, there are certain sequences of commands that you use very often. To reduce typos and simplify your workflow, you can automate these using `git aliases`. The best way to do this is to edit your `.gitconfig` in the editor of your choice:
 
-```text
+```bash
 $ git config --global --edit
 ```
 
@@ -296,7 +292,7 @@ Add a section `[alias]` if it does not exist yet and add an alias like this:
 
 This alias is called `mfstart` and would be called specifying the username, issue id, and topic:
 
-```text
+```bash
 $ git mfstart kaufm 42 new-feature
 ```
 

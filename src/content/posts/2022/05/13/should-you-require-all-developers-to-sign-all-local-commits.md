@@ -29,7 +29,7 @@ This always scares a lot of customer if they see that it is so easy to fake the 
 
 To sign your commits and tags locally you need a GPG key. If you don’t have one yet, you can create one using `gpg --full-gen-key` (see [generating a new GPG key](https://docs.github.com/en/authentication/managing-commit-signature-verification/generating-a-new-gpg-key)):
 
-```text
+```bash
 $ gpg --full-gen-key
 ```
 
@@ -37,7 +37,7 @@ Follow the instructions or have a look at the documentation. Make sure to use yo
 
 If they generation of the key was successful, display your keys and note the keyid:
 
-```text
+```bash
 $ gpg --list-secret-keys --keyid-format short
 ```
 
@@ -45,14 +45,14 @@ $ gpg --list-secret-keys --keyid-format short
 
 If you are using multiple email addresses you can edit the key and add them:
 
-```text
+```bash
 $ gpg --edit-key <keyid>
 $ gpg> adduid
 ```
 
 Enter name, email address and **o** for OK. You also have to trust the new uid:
 
-```text
+```bash
 $ gpg> uid 2
 $ gpg> trust
 $ gpg> 5 #ultimate
@@ -61,27 +61,27 @@ $ gpg> save
 
 Now you can configure git to use your key for signing:
 
-```text
+```bash
 $ git config --global user.signingkey <key-id>
 ```
 
 To sign your commits or tags you have to use the `-S` option:
 
-```text
+```bash
 $ git commit -S
 $ git tag -S Tag-Name
 ```
 
 Since people tend to forget this, you can also configure git to always sign commits or tags:
 
-```text
+```bash
 $ git config --global commit.gpgSign true
 $ git config --global tag.gpgSign true
 ```
 
 For GitHub to verify your signature, you have to upload your public key to [SSH und GPG keys](https://github.com/settings/keys). You can export the public key using the following command:
 
-```text
+```bash
 $ gpg --armor --export <keyid>
 ```
 

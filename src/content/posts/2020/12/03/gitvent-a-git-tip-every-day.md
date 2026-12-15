@@ -417,7 +417,7 @@ Install [Filter-Repo](https://github.com/newren/git-filter-repo) with the packag
 
 To remove text like passwords inside your code files you can use expressions. Just write your password inside a expressions.txt file and call filter-repo like this:
 
-```text
+```bash
 $ git filter-repo --replace-text expressions.txt
 ```
 
@@ -470,7 +470,7 @@ $ git config --global init.defaultBranch main
 
 If you want to rename your branch in existing repositories use the `git branch -m` command:
 
-```text
+```bash
 $ git branch -m master main
 $ git push -u origin main
 ```

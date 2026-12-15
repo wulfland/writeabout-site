@@ -27,4 +27,4 @@ Ich freu mich schon euch alle dort zu sehen!
 
 [![ALM Days](/wp-content/uploads/2016/03/almdays_fb_1200x628_cta-01.jpg "ALM Days")](http://alm-days.de/ "ALM Days 2016")
 
-[![Alegri](https://alm-days.de/assets/img/sponsor/alegri-logo.jpg)](http://www.alegri.eu "Alegri")
+[![Alegri](/images/archive/alegri-logo.jpg)](http://www.alegri.eu "Alegri")

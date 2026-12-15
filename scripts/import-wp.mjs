@@ -132,6 +132,11 @@ function cleanHtml(post) {
     const $el = $(el);
     if ($el.find('pre').length) { $el.replaceWith($el.html()); return; } // wrapper pre of the Live Writer code plugin
   });
+  // WordPress "preformatted" blocks that contain links are boxed prose, not code: render as a quote, keep links.
+  $('pre.wp-block-preformatted').each((_, el) => {
+    const $el = $(el);
+    if ($el.find('a').length) $el.replaceWith($('<blockquote></blockquote>').append($('<p></p>').html($el.html())));
+  });
   $('pre').each((_, el) => {
     const $el = $(el);
     const lang = langOf($el.attr('class'));
@@ -187,6 +192,11 @@ function cleanHtml(post) {
   return $.html();
 }
 
+// Remote images that no longer load at their origin (copy fetched from web.archive.org, 2026-12-15).
+const ARCHIVED_IMAGES = {
+  'https://alm-days.de/assets/img/sponsor/alegri-logo.jpg': '/images/archive/alegri-logo.jpg',
+};
+
 // ---------- turndown ----------
 function makeTurndown() {
   const td = new TurndownService({ headingStyle: 'atx', codeBlockStyle: 'fenced', bulletListMarker: '-', emDelimiter: '*', strongDelimiter: '**', hr: '---', linkStyle: 'inlined' });
@@ -197,8 +207,13 @@ function makeTurndown() {
   td.addRule('fencedCodeLang', {
     filter: (n) => n.nodeName === 'PRE',
     replacement: (_c, n) => {
-      const lang = n.getAttribute('data-lang') || 'text';
+      let lang = n.getAttribute('data-lang') || 'text';
       const code = n.textContent.replace(/\n+$/, '');
+      // Unlabelled blocks of shell commands ("$ git …"): label them bash so they get highlighting and a label.
+      if (lang === 'text') {
+        const lines = code.split('\n').filter((l) => l.trim());
+        if (lines.length && lines.filter((l) => /^\$ /.test(l)).length / lines.length >= 0.5) lang = 'bash';
+      }
       const runs = code.match(/`{3,}/g) || [];
       const fence = '`'.repeat(Math.max(3, ...runs.map((r) => r.length + 1)));
       return `\n\n${fence}${lang}\n${code}\n${fence}\n\n`;
@@ -289,6 +304,8 @@ for (const p of sorted) {
   ].join('\n');
   const file = path.join(OUT_POSTS, Y, M, D, slug + '.md');
   fs.mkdirSync(path.dirname(file), { recursive: true });
+  // Remote images whose origin is gone: served from an archived copy in public/images/archive/.
+  for (const [remote, local] of Object.entries(ARCHIVED_IMAGES)) md = md.split(remote).join(local);
   fs.writeFileSync(file, fm + md + '\n');
   meta.push({ wpId: p.ID, slug, key });
 }

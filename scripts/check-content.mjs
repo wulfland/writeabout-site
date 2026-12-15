@@ -92,7 +92,9 @@ for (const r of ref) {
   // The reference counts every `<pre`, including the outer wrapper <pre style="white-space:normal"> of the Live Writer
   // code plugin, which nests the real <pre class="brush:...">. Expected = reference minus those wrappers.
   const wrappers = $('pre').filter((_, e) => $(e).children('pre').length > 0).length;
-  const expected = r.code_blocks - wrappers;
+  // WordPress "preformatted" blocks with links are boxed prose and imported as quotes, not code.
+  const boxedProse = $('pre.wp-block-preformatted').filter((_, e) => $(e).find('a').length > 0).length;
+  const expected = r.code_blocks - wrappers - boxedProse;
   if (wrappers) nestedPosts++;
   if (codes.length !== expected) codeBad.push(`${fm.slug}: md ${codes.length} vs ref ${r.code_blocks} (minus ${wrappers} wrappers)`);
   const srcCodeText = $('pre').map((_, e) => $(e).children('pre').length ? '' : $(e).text()).get().join('\n');

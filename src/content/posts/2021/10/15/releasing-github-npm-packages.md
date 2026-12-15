@@ -32,9 +32,7 @@ A formal convention for specifying version numbers for software is **Semantic ve
 
 See [https://semver.org/](https://semver.org/) for the complete specification.
 
-```text
-You can use the Conventional Commits specification to provide information in your commit messages what kind of change the commit contains.
-```
+> You can use the [Conventional Commits](https://www.conventionalcommits.org/) specification to provide information in your commit messages what kind of change the commit contains.
 
 ## Step-by-step to a release workflow
 
@@ -68,9 +66,7 @@ test command: exit 0
 ...
 ```
 
-```text
-If you don't have npm installed and just care about the release part you manually create a file package.json and package-lock.json in the root of your repo and copy the content from my repository to it. You have to edit the content and replace my username with yours.
-```
+> If you don't have npm installed and just care about the release part you manually create a file [package.json](https://github.com/wulfland/package-demo/blob/main/package.json) and [package-lock.json](https://github.com/wulfland/package-demo/blob/main/package-lock.json) in the root of your repo and copy the content from my repository to it. You have to edit the content and replace my username with yours.
 
 5.  Commit and push your files:
 
