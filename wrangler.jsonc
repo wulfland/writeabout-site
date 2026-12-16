@@ -3,6 +3,11 @@
   "name": "writeabout",
   "main": "src/worker.ts",
   "compatibility_date": "2026-12-15",
+  // Live since the cutover on 2026-12-16. Rollback: migration/rollback_dns.md
+  "routes": [
+    { "pattern": "writeabout.net", "custom_domain": true },
+    { "pattern": "www.writeabout.net", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",

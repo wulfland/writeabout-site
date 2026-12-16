@@ -1,0 +1,10 @@
+MX 0 writeabout-net.mail.protection.outlook.com. 
+TXT "v=spf1 include:spf.protection.outlook.com -all" "MS=ms35817416" 
+CNAME autodiscover autodiscover.outlook.com.
+CNAME enterpriseenrollment enterpriseenrollment.manage.microsoft.com.
+CNAME enterpriseregistration enterpriseregistration.windows.net.
+CNAME lyncdiscover webdir.online.lync.com.
+CNAME msoid clientconfig.microsoftonline-p.net.
+CNAME sip sipdir.online.lync.com.
+SRV _sip._tls 100 1 443 sipdir.online.lync.com.
+SRV _sipfederationtls._tcp 100 1 5061 sipfed.online.lync.com.
